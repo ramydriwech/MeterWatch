@@ -6,11 +6,11 @@
 Deep learning triage · Retrieval-augmented LLM agents · LLM-as-a-Judge · Fusion agent
 
 [![CI](https://github.com/ramydriwech/MeterWatch/actions/workflows/ci.yml/badge.svg)](https://github.com/ramydriwech/MeterWatch/actions/workflows/ci.yml)
-[![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://STREAMLIT_APP_URL)
+[![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://meterwatch.streamlit.app)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-[**Live demo**](https://STREAMLIT_APP_URL) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Documentation](docs/)
+[**Live demo**](https://meterwatch.streamlit.app) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Documentation](docs/)
 
 </div>
 
