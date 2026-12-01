@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "analysis_id": "run_001",
+  "revision": 0,
+  "status": "initialized",
+  "created_at": "2026-07-26T08:52:43.460505+00:00",
+  "updated_at": "2026-07-26T08:52:43.460523+00:00",
+  "request": {
+    "product": "volta",
+    "meter_ids": [
+      "MTR1030712345671"
+    ],
+    "meter_type": "MX100",
+    "time_range": {
+      "start": null,
+      "end": null,
+      "timezone": null
+    },
+    "raw_input_files": [],
+    "user_goal": "Detect and explain anomalies",
+    "options": {}
+  },
+  "orchestrator": {
+    "current_phase": "initialization",
+    "current_node": null,
+    "requested_action": null,
+    "iteration": 0,
+    "max_conflict_iterations": 3,
+    "routing_history": []
+  },
+  "preprocessing": {
+    "rag": {
+      "status": "pending",
+      "report_path": null,
+      "artifact_ids": [],
+      "summary": {},
+      "last_error": null,
+      "updated_at": null
+    },
+    "dl": {
+      "status": "pending",
+      "report_path": null,
+      "artifact_ids": [],
+      "summary": {},
+      "last_error": null,
+      "updated_at": null
+    }
+  },
+  "detections": {
+    "dl": {
+      "status": "pending",
+      "report_path": null,
+      "artifact_ids": [],
+      "anomaly_count": null,
+      "verdict": null,
+      "confidence": null,
+      "summary": {},
+      "candidates": [],
+      "last_error": null,
+      "updated_at": null
+    },
+    "rag": {
+      "status": "pending",
+      "report_path": null,
+      "artifact_ids": [],
+      "anomaly_count": null,
+      "verdict": null,
+      "confidence": null,
+      "summary": {},
+      "candidates": [],
+      "last_error": null,
+      "updated_at": null
+    }
+  },
+  "retrieval": {
+    "active_question": null,
+    "plans": [],
+    "searches": [],
+    "faiss_results": [],
+    "jira_results": [],
+    "context_expansions": [],
+    "rerank_results": [],
+    "selected_evidence": [],
+    "evidence_sufficient": null,
+    "iteration": 0
+  },
+  "knowledge_agent": {
+    "status": "idle",
+    "current_goal": null,
+    "iteration": 0,
+    "max_iterations": 3,
+    "selected_paths": [],
+    "last_decision": null,
+    "notes": []
+  },
+  "conflict_resolution": {
+    "status": "not_started",
+    "conflict_detected": null,
+    "reason": null,
+    "iteration": 0,
+    "max_iterations": 3,
+    "targeted_dl_reanalysis": [],
+    "history": [],
+    "unresolved": false
+  },
+  "final_decision": {
+    "status": "pending",
+    "label": null,
+    "confidence": null,
+    "rationale": null,
+    "evidence_refs": [],
+    "needs_review": false,
+    "decided_at": null
+  },
+  "artifacts": [],
+  "tool_runs": [],
+  "errors": [],
+  "events": [],
+  "extensions": {}
+}

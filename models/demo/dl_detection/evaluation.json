@@ -1,0 +1,41 @@
+{
+  "units": 78,
+  "anomalous_units": 35,
+  "roc_auc": 0.9455149501661129,
+  "average_precision": 0.9395708397346998,
+  "precision_at_k": 0.8285714285714286,
+  "per_meter": [
+    {
+      "meter_id": "MTR1000000000101",
+      "title": "Unstable supply",
+      "units": 23,
+      "anomalous_units": 13,
+      "mean_score_anomalous": 197.33950805664062,
+      "mean_score_normal": 1.1416250467300415
+    },
+    {
+      "meter_id": "MTR1000000000102",
+      "title": "Firmware and clock faults",
+      "units": 17,
+      "anomalous_units": 9,
+      "mean_score_anomalous": 60274843648.0,
+      "mean_score_normal": 38021.734375
+    },
+    {
+      "meter_id": "MTR1000000000103",
+      "title": "Tampering and intrusion",
+      "units": 21,
+      "anomalous_units": 13,
+      "mean_score_anomalous": 106892312576.0,
+      "mean_score_normal": 0.4295673966407776
+    },
+    {
+      "meter_id": "MTR1000000000104",
+      "title": "Healthy reference meter",
+      "units": 17,
+      "anomalous_units": 0,
+      "mean_score_anomalous": null,
+      "mean_score_normal": 1.0491054058074951
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "analysis_001",
+  "analysis_unit_id": "seq_00042",
+  "sequence_index": 42,
+  "start_event_index": 210,
+  "end_event_index": 229,
+  "event_indices": [
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229
+  ],
+  "iteration": 1,
+  "status": "success",
+  "score": {
+    "reconstruction_error": 0.4812,
+    "score_kind": "reconstruction_mse",
+    "higher_is_more_anomalous": true
+  },
+  "decision": {
+    "is_anomaly": true,
+    "threshold": 0.4458,
+    "threshold_mode": "percentile",
+    "threshold_percentile": 95.0
+  },
+  "model": {
+    "architecture": "lstm_transformer",
+    "checkpoint_sha256": "8065f4cc396ded38a61dc0061e129e48b3d8e9b73935639bc0c64e13e3b9b339"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "created_with": "scripts/train_demo_model.py (synthetic VOLTA data)",
+  "scaler_features": 386,
+  "numeric_features": 66,
+  "embedding_features": 5,
+  "raw_embedding_dimension": 384,
+  "pca_dimension_per_embedding": 64,
+  "window_size": 20,
+  "stride": 5,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "files": {
+    "le_event.pkl": {
+      "size_bytes": 5787,
+      "sha256": "14a31f5485b25388c1aac6bc525e14f8621d15d43a3b4d7f9e7bc9b6945715d0"
+    },
+    "le_log.pkl": {
+      "size_bytes": 903,
+      "sha256": "c4873fcb4fb14bab8f2878f3a0a8a3c5a09e7daff4124fc7aba86fdb272bdc05"
+    },
+    "le_meter.pkl": {
+      "size_bytes": 367,
+      "sha256": "f072310a15ee89136e31e674749f03386d8fc8bcae24de68380ae9e4431c5578"
+    },
+    "pca_objects.pkl": {
+      "size_bytes": 505521,
+      "sha256": "db472fbab87006e3437465512ed253dff3e2f86ce6e356e343eaba6bc52b6225"
+    },
+    "scaler.pkl": {
+      "size_bytes": 9879,
+      "sha256": "dd491a3ed9cba661672194af882209747b091649111306339b23342098ac1d6b"
+    }
+  }
+}

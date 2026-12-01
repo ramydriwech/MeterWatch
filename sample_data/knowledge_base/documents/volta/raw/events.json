@@ -1,0 +1,294 @@
+{
+  "Standard Event Log": [
+    {
+      "Event ID": "1",
+      "Event Name": "Power Down",
+      "Description": "The meter detected the loss of supply voltage on all phases and is shutting down.",
+      "Trigger & Possible causes": "Grid outage, main breaker tripped, upstream fuse blown.",
+      "Impact & Required Actions": "A Power Up (2) must be recorded when supply returns. Two Power Down events without a Power Up in between indicate a lost record. Related requirements: VOLTA-REQ-PWR-01: Every Power Down (1) shall be followed by a Power Up (2) in the Standard Event Log once the supply is restored. Two consecutive Power Down events without a Power Up in between indicate a lost record. VOLTA-REQ-PWR-02: More than 5 Power Down (1) events within 15 minutes shall be considered supply instability (power flapping) and reported as an anomaly. VOLTA-REQ-PWR-03: On single-phase meters a Power Down (1) shall be accompanied by Missing voltage L1 (82) in the Power Quality Log, and the Power Up (2) by Voltage L1 normal (85).",
+      "Configuration Objects": "Standard event log, power failure counters"
+    },
+    {
+      "Event ID": "2",
+      "Event Name": "Power Up",
+      "Description": "Supply voltage is back and the meter restarted its metrology.",
+      "Trigger & Possible causes": "End of a grid outage or breaker re-closed.",
+      "Impact & Required Actions": "Closes the outage opened by the previous Power Down (1). Duration = Power Up time - Power Down time. Related requirements: VOLTA-REQ-PWR-01: Every Power Down (1) shall be followed by a Power Up (2) in the Standard Event Log once the supply is restored. Two consecutive Power Down events without a Power Up in between indicate a lost record. VOLTA-REQ-PWR-03: On single-phase meters a Power Down (1) shall be accompanied by Missing voltage L1 (82) in the Power Quality Log, and the Power Up (2) by Voltage L1 normal (85).",
+      "Configuration Objects": "Standard event log"
+    },
+    {
+      "Event ID": "4",
+      "Event Name": "Clock adjusted (old date/time)",
+      "Description": "Time stamp before a clock adjustment.",
+      "Trigger & Possible causes": "Clock synchronisation by the head-end system or a local tool.",
+      "Impact & Required Actions": "Always logged together with event 5. Only a 4/5 pair may move the clock backwards. Related requirements: VOLTA-REQ-CLK-01: The meter clock shall never move backwards except through a Clock adjusted (4) / Clock adjusted (5) pair. An event whose timestamp precedes the previous event without such a pair indicates a clock rollback.",
+      "Configuration Objects": "Clock object"
+    },
+    {
+      "Event ID": "5",
+      "Event Name": "Clock adjusted (new date/time)",
+      "Description": "Time stamp after a clock adjustment.",
+      "Trigger & Possible causes": "Clock synchronisation by the head-end system or a local tool.",
+      "Impact & Required Actions": "Always logged together with event 4. Related requirements: VOLTA-REQ-CLK-01: The meter clock shall never move backwards except through a Clock adjusted (4) / Clock adjusted (5) pair. An event whose timestamp precedes the previous event without such a pair indicates a clock rollback.",
+      "Configuration Objects": "Clock object"
+    },
+    {
+      "Event ID": "6",
+      "Event Name": "Clock invalid",
+      "Description": "The real-time clock lost its time reference.",
+      "Trigger & Possible causes": "Long outage with depleted backup capacitor, RTC fault.",
+      "Impact & Required Actions": "Critical. Events logged until the next resynchronisation carry an unreliable timestamp (often 01/01/2000). Related requirements: VOLTA-REQ-CLK-02: After Clock invalid (6) the meter shall be resynchronised (events 4/5) at the next remote communication session. Events time-stamped before 01/01/2015 are considered to have an invalid clock.",
+      "Configuration Objects": "Clock object, Error register bit 0"
+    },
+    {
+      "Event ID": "11",
+      "Event Name": "Error register cleared",
+      "Description": "The error register was reset.",
+      "Trigger & Possible causes": "Maintenance action or head-end command.",
+      "Impact & Required Actions": "Informational.",
+      "Configuration Objects": "Error register"
+    },
+    {
+      "Event ID": "12",
+      "Event Name": "Program memory error",
+      "Description": "Checksum error detected in program memory.",
+      "Trigger & Possible causes": "Corrupted firmware image, hardware defect.",
+      "Impact & Required Actions": "Critical. The meter must be investigated and probably replaced. Related requirements: VOLTA-REQ-SELF-01: Self-check errors Program memory error (12), RAM error (13), NV memory error (14), Watchdog error (15) and Measurement system error (16) are critical and require a meter investigation.",
+      "Configuration Objects": "Error register bit 8"
+    },
+    {
+      "Event ID": "13",
+      "Event Name": "RAM error",
+      "Description": "Self-test detected a RAM fault.",
+      "Trigger & Possible causes": "Hardware defect.",
+      "Impact & Required Actions": "Critical. Measurement data may be unreliable. Related requirements: VOLTA-REQ-SELF-01: Self-check errors Program memory error (12), RAM error (13), NV memory error (14), Watchdog error (15) and Measurement system error (16) are critical and require a meter investigation.",
+      "Configuration Objects": "Error register bit 9"
+    },
+    {
+      "Event ID": "14",
+      "Event Name": "NV memory error",
+      "Description": "Non-volatile memory write or read failure.",
+      "Trigger & Possible causes": "Flash wear-out, hardware defect.",
+      "Impact & Required Actions": "Critical. Billing and profile data may be lost. Related requirements: VOLTA-REQ-SELF-01: Self-check errors Program memory error (12), RAM error (13), NV memory error (14), Watchdog error (15) and Measurement system error (16) are critical and require a meter investigation.",
+      "Configuration Objects": "Error register bit 10"
+    },
+    {
+      "Event ID": "15",
+      "Event Name": "Watchdog error",
+      "Description": "The firmware watchdog reset the microcontroller.",
+      "Trigger & Possible causes": "Firmware deadlock, electromagnetic disturbance.",
+      "Impact & Required Actions": "Critical when repeated. Related requirements: VOLTA-REQ-SELF-01: Self-check errors Program memory error (12), RAM error (13), NV memory error (14), Watchdog error (15) and Measurement system error (16) are critical and require a meter investigation.",
+      "Configuration Objects": "Error register bit 11"
+    },
+    {
+      "Event ID": "16",
+      "Event Name": "Measurement system error",
+      "Description": "The metrology chip reported an internal error.",
+      "Trigger & Possible causes": "Hardware defect.",
+      "Impact & Required Actions": "Critical. Energy registers may be wrong. Related requirements: VOLTA-REQ-SELF-01: Self-check errors Program memory error (12), RAM error (13), NV memory error (14), Watchdog error (15) and Measurement system error (16) are critical and require a meter investigation.",
+      "Configuration Objects": "Error register bit 12"
+    },
+    {
+      "Event ID": "17",
+      "Event Name": "Firmware ready for activation",
+      "Description": "A new firmware image was received and verified, waiting for activation.",
+      "Trigger & Possible causes": "Remote firmware upgrade campaign.",
+      "Impact & Required Actions": "Must be followed by Firmware activated (18) within 24 hours. Related requirements: VOLTA-REQ-FW-01: Firmware ready for activation (17) shall be followed by Firmware activated (18) within 24 hours.",
+      "Configuration Objects": "Image transfer object"
+    },
+    {
+      "Event ID": "18",
+      "Event Name": "Firmware activated",
+      "Description": "The new firmware image is running.",
+      "Trigger & Possible causes": "Activation of a verified image.",
+      "Impact & Required Actions": "Closes the upgrade started with event 17. Related requirements: VOLTA-REQ-FW-01: Firmware ready for activation (17) shall be followed by Firmware activated (18) within 24 hours.",
+      "Configuration Objects": "Firmware version"
+    },
+    {
+      "Event ID": "21",
+      "Event Name": "Power failure grid",
+      "Description": "Supply loss attributed to the distribution grid.",
+      "Trigger & Possible causes": "Recorded together with Power Down (1) when the outage is upstream of the meter.",
+      "Impact & Required Actions": "Informational, used for quality-of-supply statistics.",
+      "Configuration Objects": "Power failure counters"
+    },
+    {
+      "Event ID": "68",
+      "Event Name": "Firmware verification failed",
+      "Description": "The received firmware image failed the signature or CRC verification.",
+      "Trigger & Possible causes": "Corrupted transfer, wrong image, tampering attempt.",
+      "Impact & Required Actions": "Critical. The image is rejected; the meter must keep its previous firmware and the campaign must be retried. Related requirements: VOLTA-REQ-FW-02: Firmware verification failed (68) is a critical error: the image is rejected, the meter keeps its previous firmware and the upgrade campaign shall be retried.",
+      "Configuration Objects": "Image transfer object"
+    },
+    {
+      "Event ID": "200",
+      "Event Name": "Configuration locally modified",
+      "Description": "A configuration object was written through the optical port.",
+      "Trigger & Possible causes": "Field technician intervention.",
+      "Impact & Required Actions": "Informational, must match a work order.",
+      "Configuration Objects": "Configuration objects"
+    }
+  ],
+  "Fraud Event Log": [
+    {
+      "Event ID": "40",
+      "Event Name": "Terminal cover removed",
+      "Description": "The terminal cover switch opened.",
+      "Trigger & Possible causes": "Installation work or tampering attempt.",
+      "Impact & Required Actions": "Must be followed by Terminal cover closed (41). An open cover longer than one hour is a fraud suspicion. Related requirements: VOLTA-REQ-FRD-01: Terminal cover removed (40) shall be followed by Terminal cover closed (41). A cover left open for more than one hour is a fraud suspicion.",
+      "Configuration Objects": "Fraud event log"
+    },
+    {
+      "Event ID": "41",
+      "Event Name": "Terminal cover closed",
+      "Description": "The terminal cover switch closed.",
+      "Trigger & Possible causes": "End of installation work.",
+      "Impact & Required Actions": "Closes event 40. Related requirements: VOLTA-REQ-FRD-01: Terminal cover removed (40) shall be followed by Terminal cover closed (41). A cover left open for more than one hour is a fraud suspicion.",
+      "Configuration Objects": "Fraud event log"
+    },
+    {
+      "Event ID": "42",
+      "Event Name": "Strong DC field detected",
+      "Description": "A strong magnetic field was detected near the meter.",
+      "Trigger & Possible causes": "Magnet placed on the meter to slow down metering.",
+      "Impact & Required Actions": "Fraud attempt. Must be reported to the revenue-protection team. Related requirements: VOLTA-REQ-FRD-02: Strong DC field detected (42) is a fraud attempt and shall be reported to the revenue-protection team.",
+      "Configuration Objects": "Fraud event log"
+    },
+    {
+      "Event ID": "43",
+      "Event Name": "No strong DC field anymore",
+      "Description": "The magnetic field disappeared.",
+      "Trigger & Possible causes": "Magnet removed.",
+      "Impact & Required Actions": "Closes event 42.",
+      "Configuration Objects": "Fraud event log"
+    },
+    {
+      "Event ID": "46",
+      "Event Name": "Association authentication failure",
+      "Description": "A client failed to authenticate on a DLMS association.",
+      "Trigger & Possible causes": "Wrong keys, misconfigured tool, brute-force attempt.",
+      "Impact & Required Actions": "More than 3 failures within one hour indicate a brute-force attempt. Related requirements: VOLTA-REQ-SEC-01: More than 3 Association authentication failure (46) events within one hour indicate a brute-force attempt; the association shall be locked.",
+      "Configuration Objects": "Security setup"
+    }
+  ],
+  "Power Quality Log": [
+    {
+      "Event ID": "76",
+      "Event Name": "Under voltage L1",
+      "Description": "Voltage on L1 dropped below 207 V (230 V - 10 %).",
+      "Trigger & Possible causes": "Overloaded feeder, long line.",
+      "Impact & Required Actions": "Quality-of-supply indicator.",
+      "Configuration Objects": "Voltage thresholds"
+    },
+    {
+      "Event ID": "79",
+      "Event Name": "Over voltage L1",
+      "Description": "Voltage on L1 exceeded 253 V (230 V + 10 %).",
+      "Trigger & Possible causes": "Transformer tap setting, neutral loss, distributed generation.",
+      "Impact & Required Actions": "Can damage customer equipment; must be investigated when sustained.",
+      "Configuration Objects": "Voltage thresholds"
+    },
+    {
+      "Event ID": "82",
+      "Event Name": "Missing voltage L1",
+      "Description": "No voltage on L1.",
+      "Trigger & Possible causes": "Outage, blown fuse.",
+      "Impact & Required Actions": "Expected together with a Power Down on single-phase meters. Related requirements: VOLTA-REQ-PWR-03: On single-phase meters a Power Down (1) shall be accompanied by Missing voltage L1 (82) in the Power Quality Log, and the Power Up (2) by Voltage L1 normal (85).",
+      "Configuration Objects": "Voltage thresholds"
+    },
+    {
+      "Event ID": "85",
+      "Event Name": "Voltage L1 normal",
+      "Description": "Voltage on L1 is back inside the nominal range.",
+      "Trigger & Possible causes": "End of a voltage event.",
+      "Impact & Required Actions": "Closes events 76, 79 and 82. Related requirements: VOLTA-REQ-PWR-03: On single-phase meters a Power Down (1) shall be accompanied by Missing voltage L1 (82) in the Power Quality Log, and the Power Up (2) by Voltage L1 normal (85).",
+      "Configuration Objects": "Voltage thresholds"
+    }
+  ],
+  "Communication Log": [
+    {
+      "Event ID": "28",
+      "Event Name": "Communication start on local interface",
+      "Description": "A session started on the optical port.",
+      "Trigger & Possible causes": "Field intervention.",
+      "Impact & Required Actions": "Must be closed by event 29.",
+      "Configuration Objects": "Communication log"
+    },
+    {
+      "Event ID": "29",
+      "Event Name": "Communication end on local interface",
+      "Description": "The optical-port session ended.",
+      "Trigger & Possible causes": "End of field intervention.",
+      "Impact & Required Actions": "Closes event 28.",
+      "Configuration Objects": "Communication log"
+    },
+    {
+      "Event ID": "30",
+      "Event Name": "Communication start on remote interface",
+      "Description": "A session with the head-end system started.",
+      "Trigger & Possible causes": "Scheduled daily reading.",
+      "Impact & Required Actions": "Must be closed by event 31. Related requirements: VOLTA-REQ-COM-01: Each remote session start (30) shall be closed by a remote session end (31).",
+      "Configuration Objects": "Communication log"
+    },
+    {
+      "Event ID": "31",
+      "Event Name": "Communication end on remote interface",
+      "Description": "The head-end session ended.",
+      "Trigger & Possible causes": "End of reading.",
+      "Impact & Required Actions": "Closes event 30. Related requirements: VOLTA-REQ-COM-01: Each remote session start (30) shall be closed by a remote session end (31).",
+      "Configuration Objects": "Communication log"
+    }
+  ],
+  "Disconnector Control Log": [
+    {
+      "Event ID": "60",
+      "Event Name": "Manual disconnection",
+      "Description": "The customer opened the disconnector with the push button.",
+      "Trigger & Possible causes": "Customer action.",
+      "Impact & Required Actions": "Informational.",
+      "Configuration Objects": "Disconnect control object"
+    },
+    {
+      "Event ID": "61",
+      "Event Name": "Manual connection",
+      "Description": "The customer closed the disconnector with the push button.",
+      "Trigger & Possible causes": "Customer action.",
+      "Impact & Required Actions": "Informational.",
+      "Configuration Objects": "Disconnect control object"
+    },
+    {
+      "Event ID": "62",
+      "Event Name": "Remote disconnection",
+      "Description": "The head-end system opened the disconnector.",
+      "Trigger & Possible causes": "Unpaid bill, safety request.",
+      "Impact & Required Actions": "Must match a disconnection order.",
+      "Configuration Objects": "Disconnect control object"
+    },
+    {
+      "Event ID": "63",
+      "Event Name": "Remote connection",
+      "Description": "The head-end system closed the disconnector.",
+      "Trigger & Possible causes": "Reconnection order.",
+      "Impact & Required Actions": "Must match a reconnection order.",
+      "Configuration Objects": "Disconnect control object"
+    }
+  ],
+  "Security Event Log": [
+    {
+      "Event ID": "225",
+      "Event Name": "Successful authentication",
+      "Description": "A client authenticated successfully.",
+      "Trigger & Possible causes": "Normal head-end or tool session.",
+      "Impact & Required Actions": "Informational.",
+      "Configuration Objects": "Security setup"
+    },
+    {
+      "Event ID": "226",
+      "Event Name": "Authentication failure",
+      "Description": "A client failed to authenticate.",
+      "Trigger & Possible causes": "Wrong keys or attack.",
+      "Impact & Required Actions": "See rule on repeated failures.",
+      "Configuration Objects": "Security setup"
+    }
+  ]
+}

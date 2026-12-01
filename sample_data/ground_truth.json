@@ -1,0 +1,117 @@
+[
+  {
+    "file": "meters/MTR1000000000101_MX100_VOLTA.json",
+    "title": "Unstable supply",
+    "meter_id": "MTR1000000000101",
+    "meter_type": "MX100",
+    "product": "VOLTA",
+    "anomalies": [
+      {
+        "scenario": "power_flapping",
+        "block": "Standard Event Log",
+        "start": "11/01/2026 14:21:07",
+        "end": "11/01/2026 14:34:00",
+        "description": "Burst of Power Down/Power Up pairs within a few minutes (supply instability).",
+        "rule_id": "VOLTA-REQ-PWR-02"
+      },
+      {
+        "scenario": "missing_power_up",
+        "block": "Standard Event Log",
+        "start": "18/01/2026 14:01:28",
+        "end": "18/01/2026 19:14:28",
+        "description": "Two consecutive Power Down events without a Power Up in between.",
+        "rule_id": "VOLTA-REQ-PWR-01"
+      },
+      {
+        "scenario": "over_voltage",
+        "block": "Load Profile With Period 3",
+        "start": "15/01/2026 11:00:00",
+        "end": "15/01/2026 14:00:00",
+        "description": "Maximum L1 voltage above 253 V for several hours.",
+        "rule_id": "VOLTA-REQ-PQ-01"
+      }
+    ]
+  },
+  {
+    "file": "meters/MTR1000000000102_MX100_VOLTA.json",
+    "title": "Firmware and clock faults",
+    "meter_id": "MTR1000000000102",
+    "meter_type": "MX100",
+    "product": "VOLTA",
+    "anomalies": [
+      {
+        "scenario": "clock_rollback",
+        "block": "Standard Event Log",
+        "start": "10/01/2026 14:30:07",
+        "end": "10/01/2026 19:30:07",
+        "description": "Clock invalid after restart: events stamped 01/01/2000 before resynchronisation.",
+        "rule_id": "VOLTA-REQ-CLK-01"
+      },
+      {
+        "scenario": "firmware_failure",
+        "block": "Standard Event Log",
+        "start": "14/01/2026 14:10:04",
+        "end": "14/01/2026 17:10:04",
+        "description": "Firmware ready for activation followed by Firmware verification failed, never activated.",
+        "rule_id": "VOLTA-REQ-FW-02"
+      },
+      {
+        "scenario": "load_profile_gap",
+        "block": "Load Profile With Period 1",
+        "start": "13/01/2026 09:00:00",
+        "end": "13/01/2026 15:00:00",
+        "description": "Six hours of missing 15-minute records without any recorded outage.",
+        "rule_id": "VOLTA-REQ-LP-01"
+      }
+    ]
+  },
+  {
+    "file": "meters/MTR1000000000103_MX300_VOLTA.json",
+    "title": "Tampering and intrusion",
+    "meter_id": "MTR1000000000103",
+    "meter_type": "MX300",
+    "product": "VOLTA",
+    "anomalies": [
+      {
+        "scenario": "self_test_error",
+        "block": "Standard Event Log",
+        "start": "07/01/2026 14:07:31",
+        "end": "07/01/2026 14:37:31",
+        "description": "NV memory error followed by repeated watchdog resets.",
+        "rule_id": "VOLTA-REQ-SELF-01"
+      },
+      {
+        "scenario": "auth_bruteforce",
+        "block": "Fraud Event Log",
+        "start": "20/01/2026 14:09:08",
+        "end": "20/01/2026 14:15:43",
+        "description": "Repeated association authentication failures within minutes (brute-force pattern).",
+        "rule_id": "VOLTA-REQ-SEC-01"
+      },
+      {
+        "scenario": "tamper",
+        "block": "Fraud Event Log",
+        "start": "21/01/2026 14:21:51",
+        "end": "23/01/2026 06:21:51",
+        "description": "Terminal cover removed and never closed, strong magnetic field detected.",
+        "rule_id": "VOLTA-REQ-FRD-02"
+      },
+      {
+        "scenario": "energy_register_decrease",
+        "block": "Load Profile With Period 2",
+        "start": "13/01/2026 00:00:00",
+        "end": "13/01/2026 00:00:00",
+        "description": "Cumulative Active Energy Import Total decreased between two daily records.",
+        "rule_id": "VOLTA-REQ-LP-02"
+      }
+    ]
+  },
+  {
+    "file": "meters/MTR1000000000104_MX100_VOLTA.json",
+    "title": "Healthy reference meter",
+    "meter_id": "MTR1000000000104",
+    "meter_type": "MX100",
+    "product": "VOLTA",
+    "anomalies": []
+  }
+]

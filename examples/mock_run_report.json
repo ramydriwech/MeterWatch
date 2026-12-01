@@ -1,0 +1,114 @@
+{
+  "status": "success",
+  "tool": "LLM_Reasoning",
+  "tool_version": "1.0.0",
+  "mode": "independent_detection",
+  "analysis_id": "local_e2e",
+  "analysis_unit_id": "seq_00042",
+  "sequence_index": 42,
+  "meter_id": "MTR1030712345671",
+  "product": "volta",
+  "meter_type": "MX100",
+  "sequence_bounds": {
+    "start_event_index": 205,
+    "end_event_index": 208,
+    "start_timestamp": "2026-07-15T10:00:00+01:00",
+    "end_timestamp": "2026-07-15T10:00:10+01:00"
+  },
+  "independence": {
+    "dl_output_used": false,
+    "purpose": "independent branch result for later comparison by Evaluate_Detection"
+  },
+  "verdict": "anomaly_detected",
+  "confidence": 0.91,
+  "summary": "The sequence contains a timestamp rollback after the power-up event.",
+  "evidence_sufficient": true,
+  "knowledge_sufficient": true,
+  "candidates": [
+    {
+      "span": {
+        "start_event_index": 206,
+        "end_event_index": 207,
+        "start_timestamp": "2026-07-15T10:00:05+01:00",
+        "end_timestamp": "2026-07-15T09:59:59+01:00"
+      },
+      "anomaly_type": "temporal_anomaly",
+      "title": "Timestamp rolls back after power up",
+      "explanation": "The timestamp moves backwards after power up and contradicts the retrieved chronological-order rule.",
+      "anomaly_status": "unknown",
+      "matched_jira_keys": [],
+      "violated_rules": [
+        "RULE_CLOCK_MONOTONIC"
+      ],
+      "possible_causes": [],
+      "recommended_actions": [
+        "Inspect clock-adjustment handling around the power cycle."
+      ],
+      "severity": "medium",
+      "confidence": 0.91,
+      "evidence": [
+        {
+          "source": "meter",
+          "ref_id": "meter:event:207",
+          "quote": "2026-07-15T09:59:59+01:00",
+          "supports": "The event timestamp is earlier than the preceding event timestamp."
+        },
+        {
+          "source": "rule",
+          "ref_id": "RULE_CLOCK_MONOTONIC",
+          "quote": "Event timestamps must remain chronologically ordered within a meter event log.",
+          "supports": "The retrieved rule requires chronological ordering."
+        }
+      ],
+      "uncertainties": [],
+      "candidate_id": "llm_candidate_643334e0b8db30b77ca62def",
+      "source": "llm_reasoning",
+      "analysis_unit_id": "seq_00042",
+      "sequence_index": 42,
+      "meter_id": "MTR1030712345671"
+    }
+  ],
+  "requests": {
+    "more_knowledge": false,
+    "knowledge_question": null,
+    "extended_context": false,
+    "context_reason": null
+  },
+  "results": {
+    "candidate_count": 1,
+    "known_count": 0,
+    "unknown_count": 1,
+    "uncertain_count": 0
+  },
+  "knowledge_input": {
+    "selected_evidence_count": 2,
+    "summary": {
+      "status": "success",
+      "evidence_sufficient": true,
+      "warnings": [],
+      "final_grade": null,
+      "clarification_required": false
+    }
+  },
+  "runtime": {
+    "backend": "ollama",
+    "host": "http://localhost:11434",
+    "models": [
+      "mock-model"
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "success": true,
+        "model_used": "mock-model",
+        "duration_s": 0.0,
+        "switch_log": [],
+        "last_error": null
+      }
+    ],
+    "reasoning_status": "ok",
+    "validation_errors": []
+  },
+  "started_at": "2026-08-03T14:06:08.147945+00:00",
+  "generated_at": "2026-08-03T14:06:08.149562+00:00"
+}

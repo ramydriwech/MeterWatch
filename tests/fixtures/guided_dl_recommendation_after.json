@@ -1,0 +1,9 @@
+{
+  "reason": "The unresolved signal is close to the end of the source window.",
+  "focus_event_indices": [18, 19],
+  "need_context_before": false,
+  "need_context_after": true,
+  "context_before_events": 0,
+  "context_after_events": 5,
+  "context_reason": "Five following canonical events can change the temporal interpretation."
+}

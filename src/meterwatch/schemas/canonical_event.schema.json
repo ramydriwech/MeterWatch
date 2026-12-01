@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "event_index": {
+      "minimum": 0,
+      "title": "Event Index",
+      "type": "integer"
+    },
+    "event_uid": {
+      "minLength": 1,
+      "title": "Event Uid",
+      "type": "string"
+    },
+    "log_type": {
+      "minLength": 1,
+      "title": "Log Type",
+      "type": "string"
+    },
+    "event_timestamp": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Timestamp"
+    },
+    "event_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Id"
+    },
+    "event_name": {
+      "minLength": 1,
+      "title": "Event Name",
+      "type": "string"
+    },
+    "source_position": {
+      "minimum": 0,
+      "title": "Source Position",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "event_index",
+    "event_uid",
+    "log_type",
+    "event_name",
+    "source_position"
+  ],
+  "title": "CanonicalEvent",
+  "type": "object"
+}

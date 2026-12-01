@@ -1,0 +1,5 @@
+Issue key,Issue id,Reporter,Priority,Labels,Labels.1,Description,Summary
+METERVOLTA-68,1001,user1,High,Events,MX100_VOLTA,"Event code 68: firmware verification failed after restart on MX100.","[VOLTA][MX100] Firmware verification failed"
+METERVOLTA-680,1002,user2,Medium,Events,MX100_VOLTA,"Event code 680 indicates a maintenance test.","[VOLTA][MX100] Maintenance event 680"
+METERVOLTA-200,1003,user3,High,Clock,MX100_VOLTA,"After power restoration, the meter clock moved backwards and created an invalid timestamp.","[VOLTA][MX100] Clock rollback after power failure"
+METERNORDA-10,1004,user4,Low,Communication,NORDA,"Communication link loss on a MX500 meter.","[NORDA][MX500] Communication failure"

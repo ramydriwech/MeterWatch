@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "analysis_id": "analysis_001",
+  "revision": 0,
+  "status": "running",
+  "request": {
+    "product": "volta",
+    "meter_id": "MTR1030712345671",
+    "meter_ids": [
+      "MTR1030712345671"
+    ],
+    "meter_type": "MX100",
+    "goal": "Detect and explain anomalies"
+  },
+  "canonical_data": {
+    "manifest_path": "data/processed/analysis_001/shared/canonical_manifest.json",
+    "events_path": "data/processed/analysis_001/shared/canonical_events.jsonl",
+    "occurrences_path": "data/processed/analysis_001/shared/event_occurrences.jsonl",
+    "analysis_units_path": "data/processed/analysis_001/shared/analysis_units.jsonl",
+    "event_count": 2840,
+    "sequence_count": 565,
+    "window_size": 20,
+    "stride": 5
+  },
+  "workflow": {
+    "status": "running",
+    "active_analysis_unit_id": "seq_00042"
+  },
+  "analysis_units": {
+    "seq_00042": {
+      "sequence": {
+        "analysis_unit_id": "seq_00042",
+        "sequence_index": 42,
+        "start_event_index": 205,
+        "end_event_index": 224
+      },
+      "status": "evaluating",
+      "current_iteration": 1,
+      "iterations": [
+        {
+          "iteration": 1,
+          "phase": "phase1",
+          "status": "running",
+          "dl": {
+            "status": "completed",
+            "output_ref": "dl/seq_00042_i1.json"
+          },
+          "rag": {
+            "query_builder": {
+              "status": "completed"
+            },
+            "knowledge_agent": {
+              "status": "completed",
+              "evidence_sufficient": false
+            },
+            "llm_reasoning": {
+              "status": "completed"
+            }
+          },
+          "fusion": {
+            "status": "completed",
+            "fusion_status": "reanalysis_required",
+            "requested_action": "rag_reanalysis"
+          }
+        }
+      ],
+      "final_result": null
+    }
+  },
+  "global_evaluation": {},
+  "final_incidents": []
+}

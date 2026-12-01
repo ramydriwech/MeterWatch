@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "analysis_001",
+  "source": {
+    "raw_file": "MTR1030712345671_MX100_VOLTA.json"
+  },
+  "meter": {
+    "meter_id": "MTR1030712345671",
+    "meter_type": "MX100",
+    "product": "VOLTA"
+  },
+  "canonicalization": {
+    "event_count": 2840
+  }
+}

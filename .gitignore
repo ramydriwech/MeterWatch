@@ -1,0 +1,50 @@
+# --- Confidential material: NEVER commit -----------------------------------
+# Internal data, specs, trained models, report, branding and local config
+# live in private/ (local only).
+private/
+.env
+.env.*
+!.env.example
+*.pdf
+*.mp4
+*.docx
+*.xlsx
+
+# --- Runtime outputs -------------------------------------------------------
+/data/
+/runs/
+/knowledge_base/
+/models/*
+!/models/demo/
+/models/demo/*.tmp
+.cache/
+
+# --- Streamlit secrets -----------------------------------------------------
+.streamlit/secrets.toml
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Editors / OS ----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Generated knowledge-base artefacts (rebuilt automatically) ------------
+sample_data/knowledge_base/.build/
+sample_data/knowledge_base/vector_db/
+sample_data/knowledge_base/documents/*/md/

@@ -1,0 +1,13 @@
+[
+  {
+    "LR Event Log": [],
+    "Device ID1": "ANONYMIZED_DEVICE",
+    "Destination Power Down": "0.0.0.0:0000",
+    "Product": "VOLTA",
+    "MeterType": "MX100",
+    "Standard Event Log": [
+      ["01/01/2026 10:00:00", "1:Power Down"],
+      ["01/01/2026 10:01:00", "2:Power Up"]
+    ]
+  }
+]

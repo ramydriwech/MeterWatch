@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "CanonicalizationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "event_count": {
+          "minimum": 0,
+          "title": "Event Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_count"
+      ],
+      "title": "CanonicalizationInfo",
+      "type": "object"
+    },
+    "MeterInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "meter_id": {
+          "minLength": 1,
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "meter_type": {
+          "minLength": 1,
+          "title": "Meter Type",
+          "type": "string"
+        },
+        "product": {
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        }
+      },
+      "required": [
+        "meter_id",
+        "meter_type",
+        "product"
+      ],
+      "title": "MeterInfo",
+      "type": "object"
+    },
+    "SourceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_file": {
+          "minLength": 1,
+          "title": "Raw File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw_file"
+      ],
+      "title": "SourceInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "analysis_id": {
+      "minLength": 1,
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceInfo"
+    },
+    "meter": {
+      "$ref": "#/$defs/MeterInfo"
+    },
+    "canonicalization": {
+      "$ref": "#/$defs/CanonicalizationInfo"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "source",
+    "meter",
+    "canonicalization"
+  ],
+  "title": "CanonicalManifest",
+  "type": "object"
+}

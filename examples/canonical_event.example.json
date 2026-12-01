@@ -1,0 +1,9 @@
+{
+  "event_index": 205,
+  "event_uid": "evt_a13f",
+  "log_type": "Standard Event Log",
+  "event_timestamp": "2024-05-22T19:22:35",
+  "event_id": 21,
+  "event_name": "Power failure grid",
+  "source_position": 247
+}

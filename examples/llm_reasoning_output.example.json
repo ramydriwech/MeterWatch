@@ -1,0 +1,57 @@
+{
+  "status": "success",
+  "tool": "LLM_Reasoning",
+  "tool_version": "1.0.0",
+  "mode": "independent_detection",
+  "analysis_id": "local_e2e",
+  "analysis_unit_id": "seq_00042",
+  "sequence_index": 42,
+  "meter_id": "MTR1030712345671",
+  "verdict": "anomaly_detected",
+  "confidence": 0.91,
+  "summary": "The sequence contains a timestamp rollback after the power-up event.",
+  "candidates": [
+    {
+      "candidate_id": "llm_candidate_<stable_hash>",
+      "source": "llm_reasoning",
+      "analysis_unit_id": "seq_00042",
+      "sequence_index": 42,
+      "meter_id": "MTR1030712345671",
+      "span": {
+        "start_event_index": 206,
+        "end_event_index": 207,
+        "start_timestamp": "2026-07-15T10:00:05+01:00",
+        "end_timestamp": "2026-07-15T09:59:59+01:00"
+      },
+      "anomaly_type": "temporal_anomaly",
+      "title": "Timestamp rolls back after power up",
+      "explanation": "The timestamp moves backwards from 10:00:05 to 09:59:59, contradicting the retrieved chronological-order rule.",
+      "anomaly_status": "unknown",
+      "matched_jira_keys": [],
+      "violated_rules": [
+        "RULE_CLOCK_MONOTONIC"
+      ],
+      "possible_causes": [],
+      "recommended_actions": [
+        "Inspect clock-adjustment handling around the power cycle."
+      ],
+      "severity": "medium",
+      "confidence": 0.91,
+      "evidence": [
+        {
+          "source": "meter",
+          "ref_id": "meter:event:207",
+          "quote": "2026-07-15T09:59:59+01:00",
+          "supports": "The event timestamp is earlier than the preceding event timestamp."
+        },
+        {
+          "source": "rule",
+          "ref_id": "RULE_CLOCK_MONOTONIC",
+          "quote": "Event timestamps must remain chronologically ordered within a meter event log.",
+          "supports": "The retrieved rule requires chronological ordering."
+        }
+      ],
+      "uncertainties": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0",
+  "request_id": "sqr_seq_00042_i1_example",
+  "analysis_id": "analysis_001",
+  "analysis_unit_id": "seq_00042",
+  "sequence_index": 42,
+  "mode": "independent",
+  "iteration": 1,
+  "question": "For product VOLTA and meter type MX100, what is the expected relationship and ordering between event 1 (Power Down), event 21 (Power failure grid), and event 2 (Power Up) during a power-loss and restoration cycle?",
+  "goal": "Understand the expected product behavior connecting the explicitly named power-loss and restoration events.",
+  "context_facts": {
+    "product": "VOLTA",
+    "meter_type": "MX100",
+    "event_ids": [1, 21, 2],
+    "event_names": ["Power Down", "Power failure grid", "Power Up"],
+    "log_types": ["Standard Event Log"],
+    "observations": {
+      "repeated_event_ids": {},
+      "repeated_event_names": {},
+      "timestamp_order_decreases": [],
+      "same_timestamp_groups": []
+    },
+    "core_text": "...",
+    "context_before_text": "...",
+    "context_after_text": "...",
+    "device_context": {"App Fw Version": "04.22"},
+    "auxiliary_context_refs": []
+  },
+  "query_generation": {
+    "llm_backend": "ollama",
+    "llm_model": "qwen3:4b-instruct",
+    "attempts": 1,
+    "fallback_used": false
+  },
+  "guidance": null
+}

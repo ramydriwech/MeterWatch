@@ -1,0 +1,5 @@
+# Streamlit Community Cloud installs this file.
+# CPU-only PyTorch keeps the image small (no CUDA wheels).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2,<3
+.[dl,rag,app]

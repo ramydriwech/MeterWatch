@@ -1,0 +1,92 @@
+[
+  {
+    "requirement": "VOLTA-REQ-PWR-01: Every Power Down (1) shall be followed by a Power Up (2) in the Standard Event Log once the supply is restored. Two consecutive Power Down events without a Power Up in between indicate a lost record.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.1 Power failure management",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "4"
+  },
+  {
+    "requirement": "VOLTA-REQ-PWR-02: More than 5 Power Down (1) events within 15 minutes shall be considered supply instability (power flapping) and reported as an anomaly.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.1 Power failure management",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "4"
+  },
+  {
+    "requirement": "VOLTA-REQ-PWR-03: On single-phase meters a Power Down (1) shall be accompanied by Missing voltage L1 (82) in the Power Quality Log, and the Power Up (2) by Voltage L1 normal (85).",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.1 Power failure management",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "4"
+  },
+  {
+    "requirement": "VOLTA-REQ-CLK-01: The meter clock shall never move backwards except through a Clock adjusted (4) / Clock adjusted (5) pair. An event whose timestamp precedes the previous event without such a pair indicates a clock rollback.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.2 Clock management",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "4"
+  },
+  {
+    "requirement": "VOLTA-REQ-CLK-02: After Clock invalid (6) the meter shall be resynchronised (events 4/5) at the next remote communication session. Events time-stamped before 01/01/2015 are considered to have an invalid clock.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.2 Clock management",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "5"
+  },
+  {
+    "requirement": "VOLTA-REQ-FW-01: Firmware ready for activation (17) shall be followed by Firmware activated (18) within 24 hours.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.3 Firmware upgrade",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "5"
+  },
+  {
+    "requirement": "VOLTA-REQ-FW-02: Firmware verification failed (68) is a critical error: the image is rejected, the meter keeps its previous firmware and the upgrade campaign shall be retried.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.3 Firmware upgrade",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "5"
+  },
+  {
+    "requirement": "VOLTA-REQ-SELF-01: Self-check errors Program memory error (12), RAM error (13), NV memory error (14), Watchdog error (15) and Measurement system error (16) are critical and require a meter investigation.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.4 Self-diagnostics",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "5"
+  },
+  {
+    "requirement": "VOLTA-REQ-FRD-01: Terminal cover removed (40) shall be followed by Terminal cover closed (41). A cover left open for more than one hour is a fraud suspicion.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.5 Fraud detection",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "6"
+  },
+  {
+    "requirement": "VOLTA-REQ-FRD-02: Strong DC field detected (42) is a fraud attempt and shall be reported to the revenue-protection team.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.5 Fraud detection",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "6"
+  },
+  {
+    "requirement": "VOLTA-REQ-SEC-01: More than 3 Association authentication failure (46) events within one hour indicate a brute-force attempt; the association shall be locked.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.6 Security",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "6"
+  },
+  {
+    "requirement": "VOLTA-REQ-PQ-01: The supply voltage shall stay within 230 V +/- 10 % (207 V to 253 V). Load profile values above 253 V are over-voltages and values below 207 V are under-voltages.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.7 Power quality",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "6"
+  },
+  {
+    "requirement": "VOLTA-REQ-LP-01: Load Profile 1 is captured every 15 minutes. Missing records (gaps in the Clock column) are only allowed during a recorded power outage.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.8 Load profiles",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "7"
+  },
+  {
+    "requirement": "VOLTA-REQ-LP-02: Cumulative energy registers (Active Energy Import Total) shall never decrease between two consecutive records.",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.8 Load profiles",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "7"
+  },
+  {
+    "requirement": "VOLTA-REQ-COM-01: Each remote session start (30) shall be closed by a remote session end (31).",
+    "citation": "VOLTA-SPEC-001 Functional specification, section 4.9 Communication",
+    "document_name": "VOLTA-SPEC-001 Functional specification",
+    "page": "7"
+  }
+]

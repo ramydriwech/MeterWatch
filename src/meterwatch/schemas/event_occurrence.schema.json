@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "SourceOccurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_document_index": {
+          "minimum": 0,
+          "title": "Snapshot Document Index",
+          "type": "integer"
+        },
+        "snapshot_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Timestamp"
+        },
+        "source_block": {
+          "minLength": 1,
+          "title": "Source Block",
+          "type": "string"
+        },
+        "source_position": {
+          "minimum": 0,
+          "title": "Source Position",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot_document_index",
+        "source_block",
+        "source_position"
+      ],
+      "title": "SourceOccurrence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "event_uid": {
+      "minLength": 1,
+      "title": "Event Uid",
+      "type": "string"
+    },
+    "occurrences": {
+      "items": {
+        "$ref": "#/$defs/SourceOccurrence"
+      },
+      "minItems": 1,
+      "title": "Occurrences",
+      "type": "array"
+    }
+  },
+  "required": [
+    "event_uid",
+    "occurrences"
+  ],
+  "title": "EventOccurrence",
+  "type": "object"
+}

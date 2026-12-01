@@ -1,0 +1,132 @@
+{
+  "model_config": {
+    "architecture": "lstm_transformer",
+    "window_size": 20,
+    "input_dim": 386,
+    "latent_dim": 64,
+    "lstm_units": [
+      128,
+      64
+    ],
+    "num_heads": 4,
+    "ff_dim": 128,
+    "n_transformer_layers": 2,
+    "dropout_rate": 0.1
+  },
+  "training": {
+    "sequences": 709,
+    "epochs": 20,
+    "best_val_mse": 0.7980723977088928,
+    "history": [
+      {
+        "epoch": 1,
+        "train_mse": 0.9818133771419525,
+        "val_mse": 0.9375750422477722
+      },
+      {
+        "epoch": 2,
+        "train_mse": 0.9745787143707275,
+        "val_mse": 0.9251517057418823
+      },
+      {
+        "epoch": 3,
+        "train_mse": 0.9641289174556732,
+        "val_mse": 0.9196838736534119
+      },
+      {
+        "epoch": 4,
+        "train_mse": 0.9612519204616546,
+        "val_mse": 0.9185155034065247
+      },
+      {
+        "epoch": 5,
+        "train_mse": 0.9590300738811492,
+        "val_mse": 0.9167489409446716
+      },
+      {
+        "epoch": 6,
+        "train_mse": 0.9560063004493713,
+        "val_mse": 0.913283109664917
+      },
+      {
+        "epoch": 7,
+        "train_mse": 0.9515147924423217,
+        "val_mse": 0.9062306880950928
+      },
+      {
+        "epoch": 8,
+        "train_mse": 0.9447826385498047,
+        "val_mse": 0.8985311388969421
+      },
+      {
+        "epoch": 9,
+        "train_mse": 0.9456648588180542,
+        "val_mse": 0.8983975052833557
+      },
+      {
+        "epoch": 10,
+        "train_mse": 0.9368214130401611,
+        "val_mse": 0.8913049697875977
+      },
+      {
+        "epoch": 11,
+        "train_mse": 0.9281758368015289,
+        "val_mse": 0.8851764798164368
+      },
+      {
+        "epoch": 12,
+        "train_mse": 0.9229193449020385,
+        "val_mse": 0.8710188865661621
+      },
+      {
+        "epoch": 13,
+        "train_mse": 0.9160347700119018,
+        "val_mse": 0.8455798029899597
+      },
+      {
+        "epoch": 14,
+        "train_mse": 0.9332531869411469,
+        "val_mse": 0.8873243927955627
+      },
+      {
+        "epoch": 15,
+        "train_mse": 0.9334754705429077,
+        "val_mse": 0.8790374994277954
+      },
+      {
+        "epoch": 16,
+        "train_mse": 0.9099408268928528,
+        "val_mse": 0.9274197220802307
+      },
+      {
+        "epoch": 17,
+        "train_mse": 0.9163892686367034,
+        "val_mse": 0.8511313796043396
+      },
+      {
+        "epoch": 18,
+        "train_mse": 0.8890883207321167,
+        "val_mse": 0.8476386070251465
+      },
+      {
+        "epoch": 19,
+        "train_mse": 0.8679855406284332,
+        "val_mse": 0.8759493231773376
+      },
+      {
+        "epoch": 20,
+        "train_mse": 0.8629742503166199,
+        "val_mse": 0.7980723977088928
+      }
+    ],
+    "data": "synthetic healthy VOLTA meters (scripts/train_demo_model.py)"
+  },
+  "best_lstm_transformer.pt": {
+    "sha256": "484fe4ab950c9e4af114b3c7467dea1a066f67bad2c7443a6b78180801058c51",
+    "size_bytes": 2842322
+  },
+  "final_lstm_transformer.pt": {
+    "sha256": "c30ea65825cf3ad980cd79c3942bbd855ba413b3a3d1596db550b5c85ecb1406",
+    "size_bytes": 2843977
+  }
+}

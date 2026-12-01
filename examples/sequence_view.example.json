@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "analysis_001",
+  "analysis_unit_id": "seq_00042",
+  "sequence_index": 42,
+  "core": {
+    "start_event_index": 210,
+    "end_event_index": 229,
+    "event_indices": [
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229
+    ],
+    "events": [
+      "... CanonicalEvent-derived structured events ..."
+    ]
+  },
+  "context": {
+    "before_event_indices": [
+      205,
+      206,
+      207,
+      208,
+      209
+    ],
+    "before_events": [
+      "..."
+    ],
+    "after_event_indices": [
+      230,
+      231,
+      232,
+      233,
+      234
+    ],
+    "after_events": [
+      "..."
+    ]
+  },
+  "representations": {
+    "core_text": "...",
+    "context_before_text": "...",
+    "context_after_text": "...",
+    "combined_text": "..."
+  },
+  "observed_terms": {
+    "event_ids": [
+      1,
+      21,
+      2
+    ],
+    "event_names": [
+      "Power Down",
+      "Power failure grid",
+      "Power Up"
+    ],
+    "log_types": [
+      "Standard Event Log"
+    ],
+    "repeated_event_ids": {},
+    "repeated_event_names": {}
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "AnalysisContext": {
+      "additionalProperties": false,
+      "properties": {
+        "before_event_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Before Event Indices",
+          "type": "array"
+        },
+        "after_event_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "After Event Indices",
+          "type": "array"
+        }
+      },
+      "title": "AnalysisContext",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "analysis_id": {
+      "minLength": 1,
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "analysis_unit_id": {
+      "minLength": 1,
+      "title": "Analysis Unit Id",
+      "type": "string"
+    },
+    "sequence_index": {
+      "minimum": 0,
+      "title": "Sequence Index",
+      "type": "integer"
+    },
+    "start_event_index": {
+      "minimum": 0,
+      "title": "Start Event Index",
+      "type": "integer"
+    },
+    "end_event_index": {
+      "minimum": 0,
+      "title": "End Event Index",
+      "type": "integer"
+    },
+    "event_indices": {
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1,
+      "title": "Event Indices",
+      "type": "array"
+    },
+    "window_size": {
+      "exclusiveMinimum": 0,
+      "title": "Window Size",
+      "type": "integer"
+    },
+    "stride": {
+      "exclusiveMinimum": 0,
+      "title": "Stride",
+      "type": "integer"
+    },
+    "context": {
+      "$ref": "#/$defs/AnalysisContext"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "analysis_unit_id",
+    "sequence_index",
+    "start_event_index",
+    "end_event_index",
+    "event_indices",
+    "window_size",
+    "stride"
+  ],
+  "title": "AnalysisUnit",
+  "type": "object"
+}

@@ -1,0 +1,3 @@
+issue key,Summary,RAG_TEXT
+METERVOLTA-200,"[VOLTA][MX100] Clock rollback after power failure","issue key:METERVOLTA-200 priority:High description:After a four minute power failure, the MX100 clock rolled backward. Resolution: synchronize clock and verify power failure event log. summary:[VOLTA][MX100] Clock rollback after power failure"
+METERVOLTA-300,"[VOLTA][MX300] No power failure record","issue key:METERVOLTA-300 priority:Medium description:No record was added to the power failure event log after power down. summary:[VOLTA][MX300] No power failure record"

@@ -1,0 +1,14 @@
+[
+  {
+    "COSEM Logical Device Name": "MTR1030712345671",
+    "MeterType": "MX100",
+    "Product": "VOLTA",
+    "Standard Event Log": [
+      ["01/01/2026 10:00:00", "1:Power Down"],
+      ["01/01/2026 10:01:00", "2:Power Up"]
+    ],
+    "Load Profile": [
+      {"timestamp": "01/01/2026 10:00:00", "value": 10, "unit": "kWh"}
+    ]
+  }
+]

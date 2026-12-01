@@ -1,0 +1,1702 @@
+{
+  "$defs": {
+    "AnalysisIteration": {
+      "additionalProperties": true,
+      "properties": {
+        "iteration": {
+          "minimum": 1,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "phase": {
+          "default": "phase1",
+          "enum": [
+            "phase1",
+            "guided_reanalysis"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "status": {
+          "default": "running",
+          "title": "Status",
+          "type": "string"
+        },
+        "dl": {
+          "$ref": "#/$defs/StageState"
+        },
+        "rag": {
+          "$ref": "#/$defs/RAGIterationState"
+        },
+        "fusion": {
+          "$ref": "#/$defs/FusionStageState"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "iteration"
+      ],
+      "title": "AnalysisIteration",
+      "type": "object"
+    },
+    "AnalysisRequest": {
+      "additionalProperties": true,
+      "properties": {
+        "product": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product"
+        },
+        "meter_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meter Id"
+        },
+        "meter_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Meter Ids",
+          "type": "array"
+        },
+        "meter_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meter Type"
+        },
+        "time_range": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "raw_input_files": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Input Files",
+          "type": "array"
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Goal"
+        },
+        "user_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Goal"
+        },
+        "options": {
+          "additionalProperties": true,
+          "title": "Options",
+          "type": "object"
+        }
+      },
+      "title": "AnalysisRequest",
+      "type": "object"
+    },
+    "AnalysisUnitRef": {
+      "additionalProperties": true,
+      "properties": {
+        "analysis_unit_id": {
+          "title": "Analysis Unit Id",
+          "type": "string"
+        },
+        "sequence_index": {
+          "minimum": 0,
+          "title": "Sequence Index",
+          "type": "integer"
+        },
+        "start_event_index": {
+          "minimum": 0,
+          "title": "Start Event Index",
+          "type": "integer"
+        },
+        "end_event_index": {
+          "minimum": 0,
+          "title": "End Event Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "analysis_unit_id",
+        "sequence_index",
+        "start_event_index",
+        "end_event_index"
+      ],
+      "title": "AnalysisUnitRef",
+      "type": "object"
+    },
+    "AnalysisUnitState": {
+      "additionalProperties": true,
+      "properties": {
+        "sequence": {
+          "$ref": "#/$defs/AnalysisUnitRef"
+        },
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "phase1_running",
+            "evaluating",
+            "rag_reanalysis_required",
+            "llm_reanalysis_required",
+            "dl_reanalysis_required",
+            "extended_context_required",
+            "needs_review",
+            "completed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "current_iteration": {
+          "default": 0,
+          "title": "Current Iteration",
+          "type": "integer"
+        },
+        "iterations": {
+          "items": {
+            "$ref": "#/$defs/AnalysisIteration"
+          },
+          "title": "Iterations",
+          "type": "array"
+        },
+        "final_result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UnitFinalResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "sequence"
+      ],
+      "title": "AnalysisUnitState",
+      "type": "object"
+    },
+    "ArtifactRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "analysis_unit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Unit Id"
+        },
+        "iteration": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iteration"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "tool_name",
+        "kind",
+        "path"
+      ],
+      "title": "ArtifactRecord",
+      "type": "object"
+    },
+    "CanonicalDataState": {
+      "additionalProperties": true,
+      "properties": {
+        "manifest_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest Path"
+        },
+        "events_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Events Path"
+        },
+        "occurrences_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occurrences Path"
+        },
+        "analysis_units_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Units Path"
+        },
+        "event_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Event Count",
+          "type": "integer"
+        },
+        "sequence_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Sequence Count",
+          "type": "integer"
+        },
+        "window_size": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window Size"
+        },
+        "stride": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stride"
+        }
+      },
+      "title": "CanonicalDataState",
+      "type": "object"
+    },
+    "ComponentState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "running",
+            "success",
+            "completed",
+            "failed",
+            "skipped",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "report_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Path"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "title": "Summary",
+          "type": "object"
+        },
+        "last_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        }
+      },
+      "title": "ComponentState",
+      "type": "object"
+    },
+    "ConflictResolutionState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "not_started",
+          "enum": [
+            "not_started",
+            "running",
+            "resolved",
+            "unresolved",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "conflict_detected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conflict Detected"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "iteration": {
+          "default": 0,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "max_iterations": {
+          "default": 3,
+          "title": "Max Iterations",
+          "type": "integer"
+        },
+        "targeted_dl_reanalysis": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Targeted Dl Reanalysis",
+          "type": "array"
+        },
+        "history": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "History",
+          "type": "array"
+        },
+        "unresolved": {
+          "default": false,
+          "title": "Unresolved",
+          "type": "boolean"
+        }
+      },
+      "title": "ConflictResolutionState",
+      "type": "object"
+    },
+    "DetectionBranchState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "running",
+            "success",
+            "completed",
+            "failed",
+            "skipped",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "report_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Path"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "anomaly_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anomaly Count"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verdict"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "title": "Summary",
+          "type": "object"
+        },
+        "candidates": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "last_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        }
+      },
+      "title": "DetectionBranchState",
+      "type": "object"
+    },
+    "DetectionsState": {
+      "additionalProperties": true,
+      "properties": {
+        "dl": {
+          "$ref": "#/$defs/DetectionBranchState"
+        },
+        "rag": {
+          "$ref": "#/$defs/DetectionBranchState"
+        }
+      },
+      "title": "DetectionsState",
+      "type": "object"
+    },
+    "ErrorRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "error_id": {
+          "title": "Error Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "recoverable": {
+          "default": true,
+          "title": "Recoverable",
+          "type": "boolean"
+        },
+        "analysis_unit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Unit Id"
+        },
+        "iteration": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iteration"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "error_id",
+        "source",
+        "message"
+      ],
+      "title": "ErrorRecord",
+      "type": "object"
+    },
+    "EventRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "analysis_unit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Unit Id"
+        },
+        "iteration": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iteration"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "source"
+      ],
+      "title": "EventRecord",
+      "type": "object"
+    },
+    "FinalDecisionState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "ready",
+            "needs_review",
+            "completed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "needs_review": {
+          "default": false,
+          "title": "Needs Review",
+          "type": "boolean"
+        },
+        "decided_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decided At"
+        }
+      },
+      "title": "FinalDecisionState",
+      "type": "object"
+    },
+    "FusionStageState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "running",
+            "success",
+            "completed",
+            "failed",
+            "skipped",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "output_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Ref"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "title": "Summary",
+          "type": "object"
+        },
+        "last_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "fusion_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fusion Status"
+        },
+        "requested_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Action"
+        },
+        "actions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Actions",
+          "type": "array"
+        }
+      },
+      "title": "FusionStageState",
+      "type": "object"
+    },
+    "KnowledgeAgentState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "idle",
+          "enum": [
+            "idle",
+            "planning",
+            "retrieving",
+            "grading",
+            "completed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "current_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Goal"
+        },
+        "iteration": {
+          "default": 0,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "max_iterations": {
+          "default": 3,
+          "title": "Max Iterations",
+          "type": "integer"
+        },
+        "selected_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Selected Paths",
+          "type": "array"
+        },
+        "last_decision": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Decision"
+        },
+        "notes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "KnowledgeAgentState",
+      "type": "object"
+    },
+    "KnowledgeStageState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "running",
+            "success",
+            "completed",
+            "failed",
+            "skipped",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "output_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Ref"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "title": "Summary",
+          "type": "object"
+        },
+        "last_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "evidence_sufficient": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sufficient"
+        }
+      },
+      "title": "KnowledgeStageState",
+      "type": "object"
+    },
+    "OrchestratorState": {
+      "additionalProperties": true,
+      "properties": {
+        "current_phase": {
+          "default": "initialization",
+          "title": "Current Phase",
+          "type": "string"
+        },
+        "current_node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Node"
+        },
+        "requested_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requested Action"
+        },
+        "iteration": {
+          "default": 0,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "max_conflict_iterations": {
+          "default": 3,
+          "title": "Max Conflict Iterations",
+          "type": "integer"
+        },
+        "routing_history": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Routing History",
+          "type": "array"
+        }
+      },
+      "title": "OrchestratorState",
+      "type": "object"
+    },
+    "PreprocessingState": {
+      "additionalProperties": true,
+      "properties": {
+        "rag": {
+          "$ref": "#/$defs/ComponentState"
+        },
+        "dl": {
+          "$ref": "#/$defs/ComponentState"
+        }
+      },
+      "title": "PreprocessingState",
+      "type": "object"
+    },
+    "RAGIterationState": {
+      "additionalProperties": true,
+      "properties": {
+        "query_builder": {
+          "$ref": "#/$defs/StageState"
+        },
+        "knowledge_agent": {
+          "$ref": "#/$defs/KnowledgeStageState"
+        },
+        "detector": {
+          "$ref": "#/$defs/StageState"
+        },
+        "judge": {
+          "$ref": "#/$defs/StageState"
+        },
+        "llm_reasoning": {
+          "$ref": "#/$defs/StageState"
+        }
+      },
+      "title": "RAGIterationState",
+      "type": "object"
+    },
+    "RetrievalState": {
+      "additionalProperties": true,
+      "properties": {
+        "active_question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Question"
+        },
+        "plans": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Plans",
+          "type": "array"
+        },
+        "searches": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Searches",
+          "type": "array"
+        },
+        "faiss_results": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Faiss Results",
+          "type": "array"
+        },
+        "jira_results": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Jira Results",
+          "type": "array"
+        },
+        "context_expansions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Context Expansions",
+          "type": "array"
+        },
+        "rerank_results": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rerank Results",
+          "type": "array"
+        },
+        "selected_evidence": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Selected Evidence",
+          "type": "array"
+        },
+        "evidence_sufficient": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sufficient"
+        },
+        "iteration": {
+          "default": 0,
+          "title": "Iteration",
+          "type": "integer"
+        }
+      },
+      "title": "RetrievalState",
+      "type": "object"
+    },
+    "StageState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "running",
+            "success",
+            "completed",
+            "failed",
+            "skipped",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "output_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Ref"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "title": "Summary",
+          "type": "object"
+        },
+        "last_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        }
+      },
+      "title": "StageState",
+      "type": "object"
+    },
+    "TimeRange": {
+      "additionalProperties": true,
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timezone"
+        }
+      },
+      "title": "TimeRange",
+      "type": "object"
+    },
+    "ToolRunRecord": {
+      "additionalProperties": true,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "status": {
+          "default": "running",
+          "enum": [
+            "running",
+            "success",
+            "failed",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completed At"
+        },
+        "analysis_unit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Unit Id"
+        },
+        "iteration": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iteration"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "title": "Inputs",
+          "type": "object"
+        },
+        "output_artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Output Artifact Ids",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "run_id",
+        "tool_name"
+      ],
+      "title": "ToolRunRecord",
+      "type": "object"
+    },
+    "UnitFinalResult": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "result_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result Ref"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "title": "Summary",
+          "type": "object"
+        },
+        "decided_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decided At"
+        }
+      },
+      "title": "UnitFinalResult",
+      "type": "object"
+    },
+    "WorkflowState": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "default": "initialized",
+          "enum": [
+            "initialized",
+            "running",
+            "awaiting_input",
+            "needs_review",
+            "completed",
+            "failed",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "active_analysis_unit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Analysis Unit Id"
+        }
+      },
+      "title": "WorkflowState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "analysis_id": {
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "revision": {
+      "default": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "status": {
+      "default": "initialized",
+      "enum": [
+        "initialized",
+        "running",
+        "awaiting_input",
+        "needs_review",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "title": "Updated At",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/AnalysisRequest"
+    },
+    "canonical_data": {
+      "$ref": "#/$defs/CanonicalDataState"
+    },
+    "workflow": {
+      "$ref": "#/$defs/WorkflowState"
+    },
+    "analysis_units": {
+      "additionalProperties": {
+        "$ref": "#/$defs/AnalysisUnitState"
+      },
+      "title": "Analysis Units",
+      "type": "object"
+    },
+    "global_evaluation": {
+      "additionalProperties": true,
+      "title": "Global Evaluation",
+      "type": "object"
+    },
+    "final_incidents": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Final Incidents",
+      "type": "array"
+    },
+    "orchestrator": {
+      "$ref": "#/$defs/OrchestratorState"
+    },
+    "preprocessing": {
+      "$ref": "#/$defs/PreprocessingState"
+    },
+    "detections": {
+      "$ref": "#/$defs/DetectionsState"
+    },
+    "retrieval": {
+      "$ref": "#/$defs/RetrievalState"
+    },
+    "knowledge_agent": {
+      "$ref": "#/$defs/KnowledgeAgentState"
+    },
+    "conflict_resolution": {
+      "$ref": "#/$defs/ConflictResolutionState"
+    },
+    "final_decision": {
+      "$ref": "#/$defs/FinalDecisionState"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactRecord"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "tool_runs": {
+      "items": {
+        "$ref": "#/$defs/ToolRunRecord"
+      },
+      "title": "Tool Runs",
+      "type": "array"
+    },
+    "errors": {
+      "items": {
+        "$ref": "#/$defs/ErrorRecord"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/EventRecord"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "analysis_id"
+  ],
+  "title": "AnalysisState",
+  "type": "object"
+}

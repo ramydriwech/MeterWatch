@@ -1,0 +1,69 @@
+{
+  "analysis_id": "local_e2e",
+  "mode": "independent_detection",
+  "goal": "Detect and explain known or unknown anomalies in this sequence without seeing the DL result.",
+  "question": "Does this event sequence contain an anomalous temporal or event-order pattern?",
+  "detection_scope": "all_anomalies",
+  "sequence": {
+    "analysis_unit_id": "seq_00042",
+    "sequence_index": 42,
+    "meter_id": "MTR1030712345671",
+    "product": "volta",
+    "meter_type": "MX100",
+    "source_file": "PowerFailureLog.toon",
+    "start_event_index": 205,
+    "end_event_index": 208,
+    "events": [
+      {
+        "event_index": 205,
+        "timestamp": "2026-07-15T10:00:00+01:00",
+        "event_id": 1,
+        "event_name": "Power down"
+      },
+      {
+        "event_index": 206,
+        "timestamp": "2026-07-15T10:00:05+01:00",
+        "event_id": 2,
+        "event_name": "Power up"
+      },
+      {
+        "event_index": 207,
+        "timestamp": "2026-07-15T09:59:59+01:00",
+        "event_id": 9,
+        "event_name": "Clock adjusted"
+      },
+      {
+        "event_index": 208,
+        "timestamp": "2026-07-15T10:00:10+01:00",
+        "event_id": 3,
+        "event_name": "Communication restored"
+      }
+    ],
+    "context_before": [],
+    "context_after": []
+  },
+  "knowledge_result": {
+    "status": "success",
+    "evidence_sufficient": true,
+    "selected_evidence": [
+      {
+        "source_type": "rule",
+        "ref_id": "RULE_CLOCK_MONOTONIC",
+        "content": "Event timestamps must remain chronologically ordered within a meter event log."
+      },
+      {
+        "source_type": "event",
+        "ref_id": "EVENT_9",
+        "content": "EVENT_ID: 9. EVENT_NAME: Clock adjusted. The event records a clock correction."
+      }
+    ]
+  },
+  "feedback_examples": [],
+  "options": {
+    "max_candidates": 5,
+    "max_knowledge_evidence": 12,
+    "max_feedback_examples": 6,
+    "max_anchor_chars": 1600,
+    "max_prompt_chars": 30000
+  }
+}

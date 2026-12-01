@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "analysis_unit_id": "seq_00042",
+  "reason": "The available evidence does not establish the expected relationship between the explicitly named restoration events.",
+  "information_needed": [
+    "Clarify the expected relationship and timing between event 1 (Power Down), event 21 (Power failure grid), and event 2 (Power Up)."
+  ],
+  "focus_terms": [
+    "event 1",
+    "Power Down",
+    "event 21",
+    "Power failure grid",
+    "event 2",
+    "Power Up"
+  ]
+}

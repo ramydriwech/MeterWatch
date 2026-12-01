@@ -1,0 +1,241 @@
+Issue key,Issue id,Reporter,Priority,Labels,Labels.1,Labels.2,Description,Summary
+METERVOLTA-1001,500000,tester01,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* One Power Down and one Power Up per outage.
+*Result:* Between 7 and 10 Power Down/Power Up pairs logged within 15 minutes.
+*Resolution:* Supply instability on the feeder confirmed by the grid operator; meter behaviour compliant with VOLTA-REQ-PWR-02.",[VOLTA][MX300]: Burst of Power Down / Power Up events on MX300
+METERVOLTA-1013,500001,tester02,High,Events,PowerFailure,MX100_VOLTA,"*Version:* App FW 02.14
+*Expected:* Power Up (2) recorded after every Power Down (1).
+*Result:* Two consecutive Power Down events, the first outage is never closed.
+*Resolution:* Firmware defect when the supply returns during the shutdown sequence; fixed in App FW 02.15.",[VOLTA][MX100]: Power Up missing after Power Down on MX100
+METERVOLTA-1018,500002,tester09,High,Clock,RTC,MX300_VOLTA,"*Version:* App FW 02.10
+*Expected:* Clock kept during outages shorter than 7 days.
+*Result:* After restart the events are stamped 01/01/2000 until the next synchronisation; Clock invalid (6) logged.
+*Resolution:* Backup capacitor depleted; head-end now forces a clock synchronisation after any Clock invalid event.",[VOLTA][MX300]: Clock rollback to 01/01/2000 after long outage on MX300
+METERVOLTA-1021,500003,tester07,Critical,Firmware,FOTA,MX100_VOLTA,"*Version:* App FW 02.10
+*Expected:* Firmware ready for activation (17) followed by Firmware activated (18).
+*Result:* Firmware verification failed (68) logged, image never activated.
+*Resolution:* Corrupted image blocks during transfer; campaign retried with smaller block size.",[VOLTA][MX100]: Firmware verification failed during upgrade campaign on MX100
+METERVOLTA-1028,500004,tester02,Critical,Fraud,Tamper,MX300_VOLTA,"*Version:* App FW 02.11
+*Expected:* Terminal cover closed (41) after every removal.
+*Result:* Terminal cover removed (40) followed by Strong DC field detected (42), cover never closed.
+*Resolution:* Magnet found on site; case forwarded to the revenue-protection team.",[VOLTA][MX300]: Terminal cover left open and strong DC field detected on MX300
+METERVOLTA-1035,500005,tester02,High,Security,DLMS,MX300_VOLTA,"*Version:* App FW 02.14
+*Expected:* At most occasional authentication failures.
+*Result:* More than 10 Association authentication failure (46) events within 10 minutes.
+*Resolution:* Misconfigured hand-held terminal using outdated keys; association lock enabled after 3 failures.",[VOLTA][MX300]: Repeated association authentication failures on MX300
+METERVOLTA-1047,500006,tester01,Critical,SelfTest,Hardware,MX100_VOLTA,"*Version:* App FW 02.14
+*Expected:* No self-test error during normal operation.
+*Result:* NV memory error (14) then two Watchdog error (15) events within 30 minutes.
+*Resolution:* Flash wear-out on an early production batch; meters replaced.",[VOLTA][MX100]: NV memory error followed by watchdog resets on MX100
+METERVOLTA-1049,500007,tester01,Medium,PowerQuality,Voltage,MX300_VOLTA,"*Version:* App FW 02.11
+*Expected:* Voltage between 207 V and 253 V.
+*Result:* Max voltage L1 between 255 V and 266 V for three hours in Load Profile 3.
+*Resolution:* Transformer tap position corrected by the grid operator.",[VOLTA][MX300]: Over-voltage recorded in voltage profile on MX300
+METERVOLTA-1058,500008,tester03,Critical,Billing,Registers,MX100_VOLTA,"*Version:* App FW 02.13
+*Expected:* Active Energy Import Total is cumulative and never decreases.
+*Result:* Daily Load Profile 2 value lower than the previous day.
+*Resolution:* Register restored from backup after an NV memory corruption; billing corrected.",[VOLTA][MX100]: Energy register decreased between two daily records on MX100
+METERVOLTA-1067,500009,tester09,Medium,LoadProfile,,MX100_VOLTA,"*Version:* App FW 02.12
+*Expected:* One record every 15 minutes except during outages.
+*Result:* Six hours of missing records in Load Profile 1 while no Power Down was logged.
+*Resolution:* Capture period changed by a local configuration (event 200); configuration restored.",[VOLTA][MX100]: Missing load profile records without outage on MX100
+METERVOLTA-1070,500010,tester04,Low,Communication,,MX100_VOLTA,"*Version:* App FW 02.14
+*Expected:* Each session start (30) closed by an end event (31).
+*Result:* Session start logged without end after a modem reset.
+*Resolution:* Known modem behaviour, no impact on data; documented.",[VOLTA][MX100]: Remote session not closed on MX100
+METERVOLTA-1077,500011,tester02,Low,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.14
+*Expected:* Power Down, Missing voltage L1, Power Up, Voltage L1 normal.
+*Result:* Sequence logged as expected; reported by mistake.
+*Resolution:* Closed as not a defect: the meter is compliant with VOLTA-REQ-PWR-01 and VOLTA-REQ-PWR-03.",[VOLTA][MX300]: Short outage correctly recorded on MX300 (not a defect)
+METERVOLTA-1088,500012,tester08,High,Events,PowerFailure,MX100_VOLTA,"*Version:* App FW 02.11
+*Expected:* One Power Down and one Power Up per outage.
+*Result:* Between 7 and 10 Power Down/Power Up pairs logged within 15 minutes.
+*Resolution:* Supply instability on the feeder confirmed by the grid operator; meter behaviour compliant with VOLTA-REQ-PWR-02.",[VOLTA][MX100]: Burst of Power Down / Power Up events on MX100
+METERVOLTA-1097,500013,tester08,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.12
+*Expected:* Power Up (2) recorded after every Power Down (1).
+*Result:* Two consecutive Power Down events, the first outage is never closed.
+*Resolution:* Firmware defect when the supply returns during the shutdown sequence; fixed in App FW 02.15.",[VOLTA][MX300]: Power Up missing after Power Down on MX300
+METERVOLTA-1100,500014,tester04,High,Clock,RTC,MX300_VOLTA,"*Version:* App FW 02.12
+*Expected:* Clock kept during outages shorter than 7 days.
+*Result:* After restart the events are stamped 01/01/2000 until the next synchronisation; Clock invalid (6) logged.
+*Resolution:* Backup capacitor depleted; head-end now forces a clock synchronisation after any Clock invalid event.",[VOLTA][MX300]: Clock rollback to 01/01/2000 after long outage on MX300
+METERVOLTA-1110,500015,tester02,Critical,Firmware,FOTA,MX100_VOLTA,"*Version:* App FW 02.11
+*Expected:* Firmware ready for activation (17) followed by Firmware activated (18).
+*Result:* Firmware verification failed (68) logged, image never activated.
+*Resolution:* Corrupted image blocks during transfer; campaign retried with smaller block size.",[VOLTA][MX100]: Firmware verification failed during upgrade campaign on MX100
+METERVOLTA-1116,500016,tester06,Critical,Fraud,Tamper,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* Terminal cover closed (41) after every removal.
+*Result:* Terminal cover removed (40) followed by Strong DC field detected (42), cover never closed.
+*Resolution:* Magnet found on site; case forwarded to the revenue-protection team.",[VOLTA][MX300]: Terminal cover left open and strong DC field detected on MX300
+METERVOLTA-1121,500017,tester02,High,Security,DLMS,MX300_VOLTA,"*Version:* App FW 02.14
+*Expected:* At most occasional authentication failures.
+*Result:* More than 10 Association authentication failure (46) events within 10 minutes.
+*Resolution:* Misconfigured hand-held terminal using outdated keys; association lock enabled after 3 failures.",[VOLTA][MX300]: Repeated association authentication failures on MX300
+METERVOLTA-1130,500018,tester03,Critical,SelfTest,Hardware,MX100_VOLTA,"*Version:* App FW 02.13
+*Expected:* No self-test error during normal operation.
+*Result:* NV memory error (14) then two Watchdog error (15) events within 30 minutes.
+*Resolution:* Flash wear-out on an early production batch; meters replaced.",[VOLTA][MX100]: NV memory error followed by watchdog resets on MX100
+METERVOLTA-1134,500019,tester07,Medium,PowerQuality,Voltage,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* Voltage between 207 V and 253 V.
+*Result:* Max voltage L1 between 255 V and 266 V for three hours in Load Profile 3.
+*Resolution:* Transformer tap position corrected by the grid operator.",[VOLTA][MX300]: Over-voltage recorded in voltage profile on MX300
+METERVOLTA-1145,500020,tester09,Critical,Billing,Registers,MX100_VOLTA,"*Version:* App FW 02.10
+*Expected:* Active Energy Import Total is cumulative and never decreases.
+*Result:* Daily Load Profile 2 value lower than the previous day.
+*Resolution:* Register restored from backup after an NV memory corruption; billing corrected.",[VOLTA][MX100]: Energy register decreased between two daily records on MX100
+METERVOLTA-1149,500021,tester08,Medium,LoadProfile,,MX300_VOLTA,"*Version:* App FW 02.12
+*Expected:* One record every 15 minutes except during outages.
+*Result:* Six hours of missing records in Load Profile 1 while no Power Down was logged.
+*Resolution:* Capture period changed by a local configuration (event 200); configuration restored.",[VOLTA][MX300]: Missing load profile records without outage on MX300
+METERVOLTA-1154,500022,tester05,Low,Communication,,MX300_VOLTA,"*Version:* App FW 02.10
+*Expected:* Each session start (30) closed by an end event (31).
+*Result:* Session start logged without end after a modem reset.
+*Resolution:* Known modem behaviour, no impact on data; documented.",[VOLTA][MX300]: Remote session not closed on MX300
+METERVOLTA-1166,500023,tester01,Low,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.10
+*Expected:* Power Down, Missing voltage L1, Power Up, Voltage L1 normal.
+*Result:* Sequence logged as expected; reported by mistake.
+*Resolution:* Closed as not a defect: the meter is compliant with VOLTA-REQ-PWR-01 and VOLTA-REQ-PWR-03.",[VOLTA][MX300]: Short outage correctly recorded on MX300 (not a defect)
+METERVOLTA-1173,500024,tester08,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.14
+*Expected:* One Power Down and one Power Up per outage.
+*Result:* Between 7 and 10 Power Down/Power Up pairs logged within 15 minutes.
+*Resolution:* Supply instability on the feeder confirmed by the grid operator; meter behaviour compliant with VOLTA-REQ-PWR-02.",[VOLTA][MX300]: Burst of Power Down / Power Up events on MX300
+METERVOLTA-1180,500025,tester06,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* Power Up (2) recorded after every Power Down (1).
+*Result:* Two consecutive Power Down events, the first outage is never closed.
+*Resolution:* Firmware defect when the supply returns during the shutdown sequence; fixed in App FW 02.15.",[VOLTA][MX300]: Power Up missing after Power Down on MX300
+METERVOLTA-1185,500026,tester03,High,Clock,RTC,MX100_VOLTA,"*Version:* App FW 02.12
+*Expected:* Clock kept during outages shorter than 7 days.
+*Result:* After restart the events are stamped 01/01/2000 until the next synchronisation; Clock invalid (6) logged.
+*Resolution:* Backup capacitor depleted; head-end now forces a clock synchronisation after any Clock invalid event.",[VOLTA][MX100]: Clock rollback to 01/01/2000 after long outage on MX100
+METERVOLTA-1192,500027,tester04,Critical,Firmware,FOTA,MX100_VOLTA,"*Version:* App FW 02.10
+*Expected:* Firmware ready for activation (17) followed by Firmware activated (18).
+*Result:* Firmware verification failed (68) logged, image never activated.
+*Resolution:* Corrupted image blocks during transfer; campaign retried with smaller block size.",[VOLTA][MX100]: Firmware verification failed during upgrade campaign on MX100
+METERVOLTA-1197,500028,tester07,Critical,Fraud,Tamper,MX300_VOLTA,"*Version:* App FW 02.11
+*Expected:* Terminal cover closed (41) after every removal.
+*Result:* Terminal cover removed (40) followed by Strong DC field detected (42), cover never closed.
+*Resolution:* Magnet found on site; case forwarded to the revenue-protection team.",[VOLTA][MX300]: Terminal cover left open and strong DC field detected on MX300
+METERVOLTA-1209,500029,tester02,High,Security,DLMS,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* At most occasional authentication failures.
+*Result:* More than 10 Association authentication failure (46) events within 10 minutes.
+*Resolution:* Misconfigured hand-held terminal using outdated keys; association lock enabled after 3 failures.",[VOLTA][MX300]: Repeated association authentication failures on MX300
+METERVOLTA-1213,500030,tester09,Critical,SelfTest,Hardware,MX100_VOLTA,"*Version:* App FW 02.13
+*Expected:* No self-test error during normal operation.
+*Result:* NV memory error (14) then two Watchdog error (15) events within 30 minutes.
+*Resolution:* Flash wear-out on an early production batch; meters replaced.",[VOLTA][MX100]: NV memory error followed by watchdog resets on MX100
+METERVOLTA-1218,500031,tester09,Medium,PowerQuality,Voltage,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* Voltage between 207 V and 253 V.
+*Result:* Max voltage L1 between 255 V and 266 V for three hours in Load Profile 3.
+*Resolution:* Transformer tap position corrected by the grid operator.",[VOLTA][MX300]: Over-voltage recorded in voltage profile on MX300
+METERVOLTA-1229,500032,tester06,Critical,Billing,Registers,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* Active Energy Import Total is cumulative and never decreases.
+*Result:* Daily Load Profile 2 value lower than the previous day.
+*Resolution:* Register restored from backup after an NV memory corruption; billing corrected.",[VOLTA][MX300]: Energy register decreased between two daily records on MX300
+METERVOLTA-1232,500033,tester02,Medium,LoadProfile,,MX300_VOLTA,"*Version:* App FW 02.11
+*Expected:* One record every 15 minutes except during outages.
+*Result:* Six hours of missing records in Load Profile 1 while no Power Down was logged.
+*Resolution:* Capture period changed by a local configuration (event 200); configuration restored.",[VOLTA][MX300]: Missing load profile records without outage on MX300
+METERVOLTA-1239,500034,tester04,Low,Communication,,MX100_VOLTA,"*Version:* App FW 02.11
+*Expected:* Each session start (30) closed by an end event (31).
+*Result:* Session start logged without end after a modem reset.
+*Resolution:* Known modem behaviour, no impact on data; documented.",[VOLTA][MX100]: Remote session not closed on MX100
+METERVOLTA-1248,500035,tester03,Low,Events,PowerFailure,MX100_VOLTA,"*Version:* App FW 02.14
+*Expected:* Power Down, Missing voltage L1, Power Up, Voltage L1 normal.
+*Result:* Sequence logged as expected; reported by mistake.
+*Resolution:* Closed as not a defect: the meter is compliant with VOLTA-REQ-PWR-01 and VOLTA-REQ-PWR-03.",[VOLTA][MX100]: Short outage correctly recorded on MX100 (not a defect)
+METERVOLTA-1254,500036,tester03,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.10
+*Expected:* One Power Down and one Power Up per outage.
+*Result:* Between 7 and 10 Power Down/Power Up pairs logged within 15 minutes.
+*Resolution:* Supply instability on the feeder confirmed by the grid operator; meter behaviour compliant with VOLTA-REQ-PWR-02.",[VOLTA][MX300]: Burst of Power Down / Power Up events on MX300
+METERVOLTA-1263,500037,tester06,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.12
+*Expected:* Power Up (2) recorded after every Power Down (1).
+*Result:* Two consecutive Power Down events, the first outage is never closed.
+*Resolution:* Firmware defect when the supply returns during the shutdown sequence; fixed in App FW 02.15.",[VOLTA][MX300]: Power Up missing after Power Down on MX300
+METERVOLTA-1271,500038,tester01,High,Clock,RTC,MX100_VOLTA,"*Version:* App FW 02.14
+*Expected:* Clock kept during outages shorter than 7 days.
+*Result:* After restart the events are stamped 01/01/2000 until the next synchronisation; Clock invalid (6) logged.
+*Resolution:* Backup capacitor depleted; head-end now forces a clock synchronisation after any Clock invalid event.",[VOLTA][MX100]: Clock rollback to 01/01/2000 after long outage on MX100
+METERVOLTA-1279,500039,tester07,Critical,Firmware,FOTA,MX300_VOLTA,"*Version:* App FW 02.14
+*Expected:* Firmware ready for activation (17) followed by Firmware activated (18).
+*Result:* Firmware verification failed (68) logged, image never activated.
+*Resolution:* Corrupted image blocks during transfer; campaign retried with smaller block size.",[VOLTA][MX300]: Firmware verification failed during upgrade campaign on MX300
+METERVOLTA-1283,500040,tester02,Critical,Fraud,Tamper,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* Terminal cover closed (41) after every removal.
+*Result:* Terminal cover removed (40) followed by Strong DC field detected (42), cover never closed.
+*Resolution:* Magnet found on site; case forwarded to the revenue-protection team.",[VOLTA][MX300]: Terminal cover left open and strong DC field detected on MX300
+METERVOLTA-1292,500041,tester01,High,Security,DLMS,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* At most occasional authentication failures.
+*Result:* More than 10 Association authentication failure (46) events within 10 minutes.
+*Resolution:* Misconfigured hand-held terminal using outdated keys; association lock enabled after 3 failures.",[VOLTA][MX300]: Repeated association authentication failures on MX300
+METERVOLTA-1294,500042,tester08,Critical,SelfTest,Hardware,MX100_VOLTA,"*Version:* App FW 02.11
+*Expected:* No self-test error during normal operation.
+*Result:* NV memory error (14) then two Watchdog error (15) events within 30 minutes.
+*Resolution:* Flash wear-out on an early production batch; meters replaced.",[VOLTA][MX100]: NV memory error followed by watchdog resets on MX100
+METERVOLTA-1301,500043,tester01,Medium,PowerQuality,Voltage,MX100_VOLTA,"*Version:* App FW 02.12
+*Expected:* Voltage between 207 V and 253 V.
+*Result:* Max voltage L1 between 255 V and 266 V for three hours in Load Profile 3.
+*Resolution:* Transformer tap position corrected by the grid operator.",[VOLTA][MX100]: Over-voltage recorded in voltage profile on MX100
+METERVOLTA-1308,500044,tester03,Critical,Billing,Registers,MX100_VOLTA,"*Version:* App FW 02.14
+*Expected:* Active Energy Import Total is cumulative and never decreases.
+*Result:* Daily Load Profile 2 value lower than the previous day.
+*Resolution:* Register restored from backup after an NV memory corruption; billing corrected.",[VOLTA][MX100]: Energy register decreased between two daily records on MX100
+METERVOLTA-1317,500045,tester01,Medium,LoadProfile,,MX100_VOLTA,"*Version:* App FW 02.14
+*Expected:* One record every 15 minutes except during outages.
+*Result:* Six hours of missing records in Load Profile 1 while no Power Down was logged.
+*Resolution:* Capture period changed by a local configuration (event 200); configuration restored.",[VOLTA][MX100]: Missing load profile records without outage on MX100
+METERVOLTA-1328,500046,tester07,Low,Communication,,MX100_VOLTA,"*Version:* App FW 02.11
+*Expected:* Each session start (30) closed by an end event (31).
+*Result:* Session start logged without end after a modem reset.
+*Resolution:* Known modem behaviour, no impact on data; documented.",[VOLTA][MX100]: Remote session not closed on MX100
+METERVOLTA-1334,500047,tester06,Low,Events,PowerFailure,MX100_VOLTA,"*Version:* App FW 02.12
+*Expected:* Power Down, Missing voltage L1, Power Up, Voltage L1 normal.
+*Result:* Sequence logged as expected; reported by mistake.
+*Resolution:* Closed as not a defect: the meter is compliant with VOLTA-REQ-PWR-01 and VOLTA-REQ-PWR-03.",[VOLTA][MX100]: Short outage correctly recorded on MX100 (not a defect)
+METERVOLTA-1339,500048,tester02,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.10
+*Expected:* One Power Down and one Power Up per outage.
+*Result:* Between 7 and 10 Power Down/Power Up pairs logged within 15 minutes.
+*Resolution:* Supply instability on the feeder confirmed by the grid operator; meter behaviour compliant with VOLTA-REQ-PWR-02.",[VOLTA][MX300]: Burst of Power Down / Power Up events on MX300
+METERVOLTA-1346,500049,tester08,High,Events,PowerFailure,MX300_VOLTA,"*Version:* App FW 02.13
+*Expected:* Power Up (2) recorded after every Power Down (1).
+*Result:* Two consecutive Power Down events, the first outage is never closed.
+*Resolution:* Firmware defect when the supply returns during the shutdown sequence; fixed in App FW 02.15.",[VOLTA][MX300]: Power Up missing after Power Down on MX300
+METERVOLTA-1350,500050,tester02,High,Clock,RTC,MX300_VOLTA,"*Version:* App FW 02.11
+*Expected:* Clock kept during outages shorter than 7 days.
+*Result:* After restart the events are stamped 01/01/2000 until the next synchronisation; Clock invalid (6) logged.
+*Resolution:* Backup capacitor depleted; head-end now forces a clock synchronisation after any Clock invalid event.",[VOLTA][MX300]: Clock rollback to 01/01/2000 after long outage on MX300
+METERVOLTA-1362,500051,tester08,Critical,Firmware,FOTA,MX300_VOLTA,"*Version:* App FW 02.12
+*Expected:* Firmware ready for activation (17) followed by Firmware activated (18).
+*Result:* Firmware verification failed (68) logged, image never activated.
+*Resolution:* Corrupted image blocks during transfer; campaign retried with smaller block size.",[VOLTA][MX300]: Firmware verification failed during upgrade campaign on MX300
+METERVOLTA-1368,500052,tester04,Critical,Fraud,Tamper,MX100_VOLTA,"*Version:* App FW 02.10
+*Expected:* Terminal cover closed (41) after every removal.
+*Result:* Terminal cover removed (40) followed by Strong DC field detected (42), cover never closed.
+*Resolution:* Magnet found on site; case forwarded to the revenue-protection team.",[VOLTA][MX100]: Terminal cover left open and strong DC field detected on MX100
+METERVOLTA-1372,500053,tester01,High,Security,DLMS,MX300_VOLTA,"*Version:* App FW 02.14
+*Expected:* At most occasional authentication failures.
+*Result:* More than 10 Association authentication failure (46) events within 10 minutes.
+*Resolution:* Misconfigured hand-held terminal using outdated keys; association lock enabled after 3 failures.",[VOLTA][MX300]: Repeated association authentication failures on MX300
+METERVOLTA-1383,500054,tester05,Critical,SelfTest,Hardware,MX300_VOLTA,"*Version:* App FW 02.10
+*Expected:* No self-test error during normal operation.
+*Result:* NV memory error (14) then two Watchdog error (15) events within 30 minutes.
+*Resolution:* Flash wear-out on an early production batch; meters replaced.",[VOLTA][MX300]: NV memory error followed by watchdog resets on MX300
+METERVOLTA-1386,500055,tester04,Medium,PowerQuality,Voltage,MX300_VOLTA,"*Version:* App FW 02.12
+*Expected:* Voltage between 207 V and 253 V.
+*Result:* Max voltage L1 between 255 V and 266 V for three hours in Load Profile 3.
+*Resolution:* Transformer tap position corrected by the grid operator.",[VOLTA][MX300]: Over-voltage recorded in voltage profile on MX300
+METERVOLTA-1397,500056,tester04,Critical,Billing,Registers,MX300_VOLTA,"*Version:* App FW 02.11
+*Expected:* Active Energy Import Total is cumulative and never decreases.
+*Result:* Daily Load Profile 2 value lower than the previous day.
+*Resolution:* Register restored from backup after an NV memory corruption; billing corrected.",[VOLTA][MX300]: Energy register decreased between two daily records on MX300
+METERVOLTA-1405,500057,tester04,Medium,LoadProfile,,MX100_VOLTA,"*Version:* App FW 02.13
+*Expected:* One record every 15 minutes except during outages.
+*Result:* Six hours of missing records in Load Profile 1 while no Power Down was logged.
+*Resolution:* Capture period changed by a local configuration (event 200); configuration restored.",[VOLTA][MX100]: Missing load profile records without outage on MX100
+METERVOLTA-1410,500058,tester06,Low,Communication,,MX100_VOLTA,"*Version:* App FW 02.13
+*Expected:* Each session start (30) closed by an end event (31).
+*Result:* Session start logged without end after a modem reset.
+*Resolution:* Known modem behaviour, no impact on data; documented.",[VOLTA][MX100]: Remote session not closed on MX100
+METERVOLTA-1413,500059,tester08,Low,Events,PowerFailure,MX100_VOLTA,"*Version:* App FW 02.12
+*Expected:* Power Down, Missing voltage L1, Power Up, Voltage L1 normal.
+*Result:* Sequence logged as expected; reported by mistake.
+*Resolution:* Closed as not a defect: the meter is compliant with VOLTA-REQ-PWR-01 and VOLTA-REQ-PWR-03.",[VOLTA][MX100]: Short outage correctly recorded on MX100 (not a defect)
