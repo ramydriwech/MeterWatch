@@ -34,11 +34,9 @@ def _shade_windows(fig: go.Figure, windows: list[tuple[datetime, datetime, str]]
             continue
         if end <= start:
             end = start + pd.Timedelta(hours=1)
-        fig.add_vrect(
-            x0=start, x1=end, fillcolor=STATUS["anomaly"]["color"], opacity=0.08, line_width=0,
-            annotation_text=scenario.replace("_", " ") if annotate else None,
-            annotation_position="top left", annotation_font=dict(size=10, color=MUTED),
-        )
+        label = dict(annotation_text=scenario.replace("_", " "), annotation_position="top left",
+                     annotation_font=dict(size=10, color=MUTED)) if annotate else {}
+        fig.add_vrect(x0=start, x1=end, fillcolor=STATUS["anomaly"]["color"], opacity=0.08, line_width=0, **label)
 
 
 def event_timeline(events: pd.DataFrame, windows: list[tuple[datetime, datetime, str]]) -> go.Figure:
@@ -75,29 +73,58 @@ def voltage_profile(frame: pd.DataFrame, windows: list[tuple[datetime, datetime,
 
 
 def dl_scores(units: pd.DataFrame, threshold: float | None) -> go.Figure:
-    """DL reconstruction error per log sequence (log scale) with the decision threshold."""
+    """DL reconstruction error of every log sequence over time (log scale), with the calibrated threshold.
+    Marker shape and colour give the outcome; position above the threshold means "unusual"."""
     data = units.dropna(subset=["dl_score"]).copy()
-    data["dl_plot"] = data["dl_score"].clip(lower=1e-3)
+    data["dl_plot"] = pd.to_numeric(data["dl_score"], errors="coerce").clip(lower=1e-3)
+    times = pd.to_datetime(data.get("start_time"), errors="coerce") if "start_time" in data else None
+    use_time = times is not None and times.notna().all() and (times.dt.year >= 2015).all()
+    data["x"] = times if use_time else data["unit_id"]
+    data["period"] = (
+        pd.to_datetime(data["start_time"], errors="coerce").dt.strftime("%d %b %H:%M") + " → "
+        + pd.to_datetime(data["end_time"], errors="coerce").dt.strftime("%d %b %H:%M")
+    ).fillna("") if "start_time" in data else ""
     fig = go.Figure()
     labels = data["display_label"] if "display_label" in data else data["final_label"].fillna("not_analyzed")
-    for key in ("dl_below", "not_analyzed", "non_anomaly", "needs_review", "anomaly"):
+    symbols = {"anomaly": "triangle-up", "needs_review": "diamond", "non_anomaly": "circle", "dl_flagged": "diamond-open"}
+    for key in ("dl_below", "not_analyzed", "dl_flagged", "non_anomaly", "needs_review", "anomaly"):
         part = data[labels == key]
         if part.empty:
             continue
         spec = STATUS[key]
+        filled = key in ("anomaly", "needs_review", "non_anomaly")
         fig.add_trace(go.Scatter(
-            x=part["unit_id"], y=part["dl_plot"], mode="markers", name=f'{spec["icon"]} {spec["label"]}',
-            marker=dict(size=10 if key not in ("not_analyzed", "dl_below") else 8, color=spec["color"],
-                        symbol={"anomaly": "triangle-up", "needs_review": "diamond", "non_anomaly": "circle"}.get(key, "circle-open"),
-                        line=dict(width=1.5, color="white" if key not in ("not_analyzed", "dl_below") else spec["color"])),
-            customdata=part[["dl_score"]],
-            hovertemplate="<b>%{x}</b><br>DL reconstruction error: %{customdata[0]:.3g}<extra></extra>",
+            x=part["x"], y=part["dl_plot"], mode="markers", name=spec["label"],
+            marker=dict(size=11 if filled else 9, color=spec["color"], symbol=symbols.get(key, "circle-open"),
+                        line=dict(width=1.5, color="white" if filled else spec["color"])),
+            customdata=part[["unit_id", "dl_score", "period"]],
+            hovertemplate="<b>%{customdata[0]}</b> %{customdata[2]}<br>DL reconstruction error: "
+                          "%{customdata[1]:.3g}<extra></extra>",
         ))
     if threshold:
         fig.add_hline(y=threshold, line=dict(color=MUTED, width=1, dash="dot"),
-                      annotation_text=f"DL threshold {threshold:.3g}", annotation_position="top left",
+                      annotation_text=f"threshold {threshold:.3g} (healthy meters, p99)", annotation_position="top left",
                       annotation_font=dict(size=10, color=MUTED))
     fig.update_yaxes(type="log", title_text="reconstruction error (log)")
-    fig.update_xaxes(showticklabels=False, title_text="log sequences (chronological)")
-    fig.update_layout(legend=dict(orientation="h", y=1.08, x=0, font=dict(size=11)))
+    fig.update_xaxes(showticklabels=bool(use_time), title_text="sequence start" if use_time else "log sequences (chronological)")
+    fig.update_layout(legend=dict(orientation="h", y=1.1, x=0, font=dict(size=11)))
     return _layout(fig, height=300)
+
+
+def profile_chart(frame: pd.DataFrame, columns: list[str], windows: list[tuple[datetime, datetime, str]]) -> go.Figure:
+    """Load-profile columns over time (one line each, same unit expected), with voltage limits when relevant."""
+    fig = go.Figure()
+    palette = ("#257DE0", "#12A6A0", "#8A63D2", "#D9822B")
+    for index, column in enumerate(columns[:4]):
+        fig.add_trace(go.Scatter(
+            x=frame["Clock"], y=frame[column], mode="lines", name=column,
+            line=dict(width=2 if index == 0 else 1.6, color=palette[index]),
+            hovertemplate="%{x|%d %b %Y %H:%M}<br>" + column + ": %{y}<extra></extra>",
+        ))
+    if any("voltage" in column.lower() for column in columns):
+        for limit, label in ((253, "253 V"), (207, "207 V")):
+            fig.add_hline(y=limit, line=dict(color=MUTED, width=1, dash="dot"), annotation_text=label,
+                          annotation_position="top right", annotation_font=dict(size=10, color=MUTED))
+    _shade_windows(fig, windows, annotate=False)
+    fig.update_layout(legend=dict(orientation="h", y=1.12, x=0, font=dict(size=11)), showlegend=len(columns) > 1)
+    return _layout(fig, height=280)

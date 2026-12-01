@@ -1,4 +1,8 @@
-"""Application shell: session state, view routing, sidebar and view headers."""
+"""Application shell: session state (meters under analysis), routing, sidebar and view headers.
+
+The session holds the meters the engineer imported. Each meter carries its file, the DL scan of every
+event sequence, the AI analysis once run, and the engineer's decision on every finding.
+"""
 
 from __future__ import annotations
 
@@ -7,17 +11,21 @@ from typing import Any
 
 import streamlit as st
 
-from .data import demo_runs, load_demo_run, sample_meters
+from .data import demo_runs, example_meter, example_meters, load_demo_run
 from .services import GROQ_MODELS, LLMSettings, resolve_llm
 from .theme import DIVIDER, brand_mark, esc
 
-VIEWS = ("home", "running", "dashboard", "assistant", "knowledge", "explorer", "about")
-NAV = (
-    ("dashboard", "Analysis dashboard", ":material/space_dashboard:"),
-    ("assistant", "Knowledge assistant", ":material/forum:"),
+VIEWS = ("import", "running", "overview", "report", "events", "knowledge", "assistant", "about")
+METER_VIEWS = ("overview", "report", "events")
+METER_NAV = (
+    ("overview", "Meter overview", ":material/speed:"),
+    ("report", "Analysis report", ":material/fact_check:"),
+    ("events", "Events & profiles", ":material/timeline:"),
+)
+REFERENCE_NAV = (
     ("knowledge", "Knowledge base", ":material/menu_book:"),
-    ("explorer", "Data explorer", ":material/travel_explore:"),
-    ("about", "How it works", ":material/account_tree:"),
+    ("assistant", "Ask the knowledge base", ":material/forum:"),
+    ("about", "Method & limits", ":material/account_tree:"),
 )
 GITHUB_URL = "https://github.com/ramydriwech/MeterWatch"
 
@@ -30,29 +38,67 @@ _HEADER_CSS = f"""
 """
 
 
+# ------------------------------------------------------------------ meters in the session
+
+def meter_label(meter: dict[str, Any]) -> str:
+    return " · ".join(part for part in (meter.get("meter_id"), meter.get("meter_type")) if part)
+
+
+def current_meter() -> dict[str, Any] | None:
+    state = st.session_state
+    return state.meters.get(state.current) if state.get("current") else None
+
+
+def add_meter(meter: dict[str, Any]) -> None:
+    meter.setdefault("decisions", {})
+    st.session_state.meters[meter["key"]] = meter
+    st.session_state.current = meter["key"]
+
+
+def open_example(meter_id: str) -> None:
+    """Open a recorded analysis of a synthetic example meter (no LLM call)."""
+    runs = demo_runs()
+    if meter_id not in runs:
+        return
+    key = f"ex:{meter_id}"
+    if key not in st.session_state.meters:
+        example = example_meter(meter_id)
+        view = load_demo_run(str(runs[meter_id]))
+        add_meter({
+            "key": key, "meter_id": meter_id, "meter_type": view.get("meter_type") or (example.meter_type if example else ""),
+            "product": view.get("product") or "VOLTA", "file": str(example.path) if example else None,
+            "title": example.title if example else "", "truth": list(example.anomalies) if example else None,
+            "example": True, "scan": view, "analysis": view, "llm": view.get("llm") or "",
+        })
+    st.session_state.current = key
+    go("report")
+
+
 # ------------------------------------------------------------------ state & routing
 
 def init_state() -> None:
     state = st.session_state
+    state.setdefault("meters", {})
+    state.setdefault("current", None)
+    state.setdefault("live_runs", 0)
     if "view" not in state:
         requested = st.query_params.get("view")
-        state.view = requested if requested in VIEWS and requested not in ("running", "dashboard") else "home"
-    state.setdefault("result", None)        # dashboard currently shown
-    state.setdefault("history", [])         # live analyses of this session
-    state.setdefault("live_runs", 0)
-    shared = st.query_params.get("analysis")  # shareable link to a recorded analysis
-    if shared and state.result is None and shared in demo_runs():
-        open_recorded(shared)
+        state.view = requested if requested in ("import", "knowledge", "assistant", "about") else "import"
+        example = st.query_params.get("example") or st.query_params.get("analysis")  # shareable example link
+        if example and example in demo_runs():
+            open_example(example)
+    if state.view in METER_VIEWS and current_meter() is None:
+        state.view = "import"
 
 
 def go(view: str) -> None:
     st.session_state.view = view
     st.query_params.clear()
-    result = st.session_state.get("result") or {}
-    if view in ("home", "assistant", "knowledge", "explorer", "about"):
+    meter = current_meter()
+    if view in METER_VIEWS and meter and meter.get("example"):
+        st.query_params["example"] = meter["meter_id"]
+    elif view not in METER_VIEWS and view != "running":
         st.query_params["view"] = view
-    elif view == "dashboard" and str(result.get("key", "")).startswith("rec:"):
-        st.query_params["analysis"] = result["key"][4:]
 
 
 def current_llm() -> tuple[LLMSettings, bool]:
@@ -62,78 +108,76 @@ def current_llm() -> tuple[LLMSettings, bool]:
     return llm, llm.backend == "groq" and not user_key.strip()
 
 
-def open_recorded(meter_id: str) -> None:
-    runs = demo_runs()
-    meters = {meter.meter_id: meter for meter in sample_meters()}
-    if meter_id not in runs:
-        return
-    view = load_demo_run(str(runs[meter_id]))
-    meter = meters.get(meter_id)
-    st.session_state.result = {
-        "key": f"rec:{meter_id}",
-        "title": meter.path.stem if meter else meter_id,
-        "view": view,
-        "truth": list(meter.anomalies) if meter else None,
-        "recorded": True,
-    }
-    go("dashboard")
-
-
-def open_history(index: int) -> None:
-    st.session_state.result = st.session_state.history[index]
-    go("dashboard")
-
-
 # ------------------------------------------------------------------ sidebar
 
-def _nav_button(view: str, label: str, icon: str, active: bool) -> None:
+def _nav_button(view: str, label: str, icon: str, active: bool, disabled: bool = False) -> None:
     key = f'{"navon" if active else "navoff"}_{view}'
-    if st.button(label, icon=icon, key=key, width="stretch"):
+    if st.button(label, icon=icon, key=key, width="stretch", disabled=disabled):
         go(view)
         st.rerun()
 
 
+SHORT_TITLES = {"Firmware and clock faults": "Firmware & clock", "Tampering and intrusion": "Tampering & intrusion",
+                "Healthy reference meter": "Healthy reference"}
+
+
+def _group(key: str, title: str, sub: str = ""):
+    """A sidebar group: its label is drawn by CSS (::before) so that it can never overlap the buttons."""
+    label = title.upper() + ("\\A" + sub if sub else "")  # "\A" is a line break in CSS content
+    css_label = label.replace('"', "")
+    st.markdown(f'<style>.st-key-grp_{key}::before {{ content: "{css_label}"; }}</style>', unsafe_allow_html=True)
+    return st.container(key=f"grp_{key}")
+
+
 def sidebar() -> None:
     state = st.session_state
+    meter = current_meter()
     with st.sidebar:
         st.markdown(
             f'<div class="mw-lockup">{brand_mark(34)}<div><div class="n">MeterWatch AI</div>'
-            '<div class="s">Anomalies Detector</div></div></div>',
+            '<div class="s">Smart-meter analysis</div></div></div>',
             unsafe_allow_html=True,
         )
-        if st.button("New analysis", icon=":material/add:", key="cta_new", width="stretch"):
-            state.result = None
-            go("home")
+        if st.button("Import meter data", icon=":material/upload_file:", key="cta_new", width="stretch"):
+            go("import")
             st.rerun()
-        st.markdown('<div style="height:8px"></div>', unsafe_allow_html=True)
 
-        for view, label, icon in NAV:
-            if view == "dashboard" and state.result is None:
-                continue
-            active = state.view == view or (view == "dashboard" and state.view == "running")
-            _nav_button(view, label, icon, active)
+        if meter:
+            with _group("meter", "Current meter", meter_label(meter)):
+                for view, label, icon in METER_NAV:
+                    active = state.view == view or (view == "overview" and state.view == "running")
+                    _nav_button(view, label, icon, active, disabled=view == "report" and not meter.get("analysis"))
 
-        current = (state.result or {}).get("key") if state.view == "dashboard" else None
-        if state.history:
-            st.markdown('<div class="mw-group">This session</div>', unsafe_allow_html=True)
-            for index, item in reversed(list(enumerate(state.history))):
-                key = f'{"histon" if current == item["key"] else "histoff"}_s{index}'
-                if st.button(item["title"], icon=":material/show_chart:", key=key, width="stretch"):
-                    open_history(index)
-                    st.rerun()
+        with _group("ref", "Reference"):
+            for view, label, icon in REFERENCE_NAV:
+                _nav_button(view, label, icon, state.view == view)
+
+        others = [m for m in state.meters.values() if not m.get("example")]
+        if len(others) > 1 or (others and meter and meter.get("example")):
+            with _group("session", "Imported this session"):
+                for index, item in enumerate(others):
+                    key = f'{"histon" if meter and item["key"] == meter["key"] else "histoff"}_s{index}'
+                    if st.button(meter_label(item), icon=":material/electric_meter:", key=key, width="stretch"):
+                        state.current = item["key"]
+                        go("report" if item.get("analysis") else "overview")
+                        st.rerun()
+
         recorded = demo_runs()
         if recorded:
-            st.markdown('<div class="mw-group">Recorded analyses</div>', unsafe_allow_html=True)
-            stems = {meter.meter_id: meter.path.stem for meter in sample_meters()}
-            for meter_id in recorded:
-                key = f'{"histon" if current == f"rec:{meter_id}" else "histoff"}_{meter_id}'
-                if st.button(stems.get(meter_id, meter_id), icon=":material/show_chart:", key=key, width="stretch"):
-                    open_recorded(meter_id)
-                    st.rerun()
+            titles = {example.meter_id: example.title for example in example_meters()}
+            with _group("examples", "Example analyses", "synthetic meters"):
+                for meter_id in recorded:
+                    active = meter is not None and meter["key"] == f"ex:{meter_id}"
+                    title = titles.get(meter_id, "")
+                    label = f"{meter_id[-3:]} · {SHORT_TITLES.get(title, title)}"
+                    if st.button(label, icon=":material/science:", key=f'{"navon" if active else "navoff"}_ex{meter_id}',
+                                 width="stretch"):
+                        open_example(meter_id)
+                        st.rerun()
 
         st.markdown('<div class="mw-sidefoot"></div>', unsafe_allow_html=True)
         with st.popover("Settings", icon=":material/settings:", width="stretch"):
-            st.markdown("**LLM for live analyses and the assistant**")
+            st.markdown("**LLM for the AI analysis and the assistant**")
             st.text_input("Groq API key", type="password", key="llm_key",
                           help="Free at console.groq.com. Used only for your session, never stored.")
             st.selectbox("Groq model", GROQ_MODELS, key="llm_model")

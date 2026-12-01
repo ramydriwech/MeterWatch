@@ -69,6 +69,8 @@ class OrchestratorOptions:
     max_non_log_blocks: int | None = None
     log_unit_ids: tuple[str, ...] = ()
     non_log_unit_ids: tuple[str, ...] = ()
+    # "<block name>:<chunk index>", e.g. "Load Profile With Period 3:5": stable across runs, unlike unit ids.
+    non_log_chunks: tuple[str, ...] = ()
     dl_preprocess_all_logs: bool = False
     log_unit_selection: str = "first"
     overwrite_artifacts: bool = False
@@ -106,6 +108,7 @@ class OrchestratorOptions:
             raise ValueError("max_non_log_units and max_non_log_blocks are mutually exclusive")
         object.__setattr__(self, "log_unit_ids", tuple(self.log_unit_ids or ()))
         object.__setattr__(self, "non_log_unit_ids", tuple(self.non_log_unit_ids or ()))
+        object.__setattr__(self, "non_log_chunks", tuple(self.non_log_chunks or ()))
 
     @classmethod
     def from_value(

@@ -18,19 +18,20 @@ st.set_page_config(page_title="MeterWatch AI", page_icon="⚡", layout="wide", i
 
 from app.layout import init_state, sidebar  # noqa: E402
 from app.theme import apply_theme  # noqa: E402
-from app.views import about, assistant, dashboard, explorer, home, knowledge  # noqa: E402
+from app.views import about, assistant, events, importer, knowledge, overview, report  # noqa: E402
 
 ROUTES = {
-    "home": home.render,
-    "running": dashboard.render_running,
-    "dashboard": dashboard.render_dashboard,
-    "assistant": assistant.render,
+    "import": importer.render,
+    "overview": overview.render,
+    "running": report.render_running,
+    "report": report.render_report,
+    "events": events.render,
     "knowledge": knowledge.render,
-    "explorer": explorer.render,
+    "assistant": assistant.render,
     "about": about.render,
 }
 
 apply_theme()
 init_state()
 sidebar()
-ROUTES.get(st.session_state.view, home.render)()
+ROUTES.get(st.session_state.view, importer.render)()

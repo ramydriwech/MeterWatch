@@ -108,7 +108,7 @@ def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, A
             "dl_is_anomaly": decision.get("is_anomaly"),
             "iterations": unit.get("iteration_count"),
         }
-        if unit_type == "log" and unit.get("final_label") and unit_id in windows:
+        if unit_type == "log" and unit_id in windows:
             row["events"] = [
                 {
                     "timestamp": events[i].get("event_timestamp"),
@@ -117,6 +117,8 @@ def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, A
                 }
                 for i in windows[unit_id].get("event_indices", []) if i in events
             ]
+            stamps = sorted(str(e["timestamp"]) for e in row["events"] if e["timestamp"])
+            row["start_time"], row["end_time"] = (stamps[0], stamps[-1]) if stamps else (None, None)
         units.append(row)
 
     request = report.get("request") or {}
@@ -139,19 +141,21 @@ def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, A
 # ------------------------------------------------------------------ dashboard data
 
 def units_frame(view: dict[str, Any]) -> pd.DataFrame:
-    """Units with a ``display_label``: the final verdict, or for units the triage left out,
-    ``dl_below`` (DL score under the threshold) / ``not_analyzed``."""
+    """Units with a ``display_label``: the final verdict or, for log sequences the AI did not review,
+    ``dl_flagged`` / ``dl_below`` (DL score above / under the calibrated threshold); else ``not_analyzed``."""
     units = pd.DataFrame(view.get("units") or [])
     if units.empty:
         return units
-    for column in ("index", "start", "end", "candidate_details", "processing_status", "dl_score"):
+    for column in ("index", "start", "end", "candidate_details", "processing_status", "dl_score", "events",
+                   "start_time", "end_time", "candidates", "reason", "evidence", "confidence", "iterations"):
         if column not in units:
             units[column] = None
     labels = units["final_label"].astype(object).where(units["final_label"].notna(), "not_analyzed")
     threshold = view.get("dl_threshold")
     if threshold:
         scores = pd.to_numeric(units["dl_score"], errors="coerce")
-        labels = labels.mask(labels.eq("not_analyzed") & scores.notna() & (scores < threshold), "dl_below")
+        pending = labels.eq("not_analyzed") & scores.notna()
+        labels = labels.mask(pending & (scores < threshold), "dl_below").mask(pending & (scores >= threshold), "dl_flagged")
     units["display_label"] = labels
     units["failed"] = units["processing_status"].eq("failed")
     return units
@@ -159,7 +163,7 @@ def units_frame(view: dict[str, Any]) -> pd.DataFrame:
 
 def verdict_counts(units: pd.DataFrame) -> dict[str, int]:
     labels = units["display_label"] if not units.empty else pd.Series(dtype=object)
-    counts = {key: int((labels == key).sum()) for key in (*LABELS, "dl_below", "not_analyzed")}
+    counts = {key: int((labels == key).sum()) for key in (*LABELS, "dl_flagged", "dl_below", "not_analyzed")}
     counts["failed"] = int(units["failed"].sum()) if not units.empty else 0
     return counts
 
@@ -175,3 +179,47 @@ def anomalies_by_rule(units: pd.DataFrame) -> list[tuple[str, int]]:
         for key in keys:
             counts[key] = counts.get(key, 0) + 1
     return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+
+
+# ------------------------------------------------------------------ findings
+
+def unit_rules(row: pd.Series | dict[str, Any]) -> list[str]:
+    """Requirement ids behind one verdict: structured candidates first, then any id quoted in the text."""
+    details = row.get("candidate_details") if isinstance(row.get("candidate_details"), list) else []
+    ordered = [d["rule"] for d in details if d.get("rule")]
+    candidates = row.get("candidates") if isinstance(row.get("candidates"), list) else []
+    for text in (*candidates, row.get("reason"), row.get("evidence")):
+        for rule in _RULE.findall(str(text or "").replace("‑", "-")):
+            ordered.append(rule)
+    return list(dict.fromkeys(ordered))
+
+
+def unit_codes(row: pd.Series | dict[str, Any]) -> list[str]:
+    """Event codes of a log sequence, most frequent first."""
+    events = row.get("events") if isinstance(row.get("events"), list) else []
+    counts: dict[str, int] = {}
+    for event in events:
+        code = str(event.get("event", "")).split(":", 1)[0].strip()
+        if code:
+            counts[code] = counts.get(code, 0) + 1
+    return sorted(counts, key=lambda code: -counts[code])
+
+
+def dominant_events(row: pd.Series | dict[str, Any], top: int = 3) -> str:
+    events = row.get("events") if isinstance(row.get("events"), list) else []
+    counts: dict[str, int] = {}
+    for event in events:
+        name = str(event.get("event", "")).split(":", 1)[-1].strip()
+        counts[name] = counts.get(name, 0) + 1
+    ranked = sorted(counts.items(), key=lambda item: -item[1])[:top]
+    return ", ".join(f"{name} ×{count}" if count > 1 else name for name, count in ranked)
+
+
+def findings(units: pd.DataFrame) -> pd.DataFrame:
+    """Units an engineer has to act on: anomalies first, then reviews, most confident first."""
+    if units.empty:
+        return units
+    rows = units[units["display_label"].isin(["anomaly", "needs_review"])].copy()
+    rows["_order"] = rows["display_label"].map({"anomaly": 0, "needs_review": 1})
+    rows["_conf"] = pd.to_numeric(rows["confidence"], errors="coerce").fillna(0)
+    return rows.sort_values(["_order", "_conf"], ascending=[True, False]).drop(columns=["_order", "_conf"])

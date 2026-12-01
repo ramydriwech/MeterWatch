@@ -8,7 +8,9 @@ from typing import Any
 import streamlit as st
 
 from app.components import source_rows
-from app.layout import current_llm, header
+from app.layout import current_llm, current_meter, header
+from app.reference import rules
+from app.results import findings, unit_rules, units_frame
 from app.services import answer, retrieve
 from app.theme import brand_mark, esc, icon
 
@@ -20,6 +22,20 @@ SUGGESTIONS = (
 )
 
 
+def _suggestions() -> list[tuple[str, str]]:
+    """Questions about the current meter's findings first, then general ones."""
+    meter = current_meter()
+    contextual: list[tuple[str, str]] = []
+    if meter and meter.get("analysis"):
+        known = rules()
+        for _, row in findings(units_frame(meter["analysis"])).iterrows():
+            for rule in unit_rules(row):
+                if rule in known and len(contextual) < 2 and all(rule not in q for _, q in contextual):
+                    contextual.append(("This meter", f"What are the possible causes of a {rule} violation and what "
+                                                      "should I do?"))
+    return [*contextual, *SUGGESTIONS][:4]
+
+
 def _to_sources(retrieved: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
     """Retrieval hits → rows of the sources panel (name, meta, file type, relative relevance)."""
     rows = []
@@ -27,7 +43,7 @@ def _to_sources(retrieved: dict[str, list[dict[str, Any]]]) -> list[dict[str, An
         items = retrieved.get(group) or []
         scores = [float(item.get("rrf_score") or item.get("score") or item.get("raw_score") or 0) for item in items]
         peak = max(scores) if scores and max(scores) > 0 else 1.0
-        for item, score in zip(items, scores):
+        for item, score in zip(items, scores, strict=True):
             meta = item.get("metadata") or {}
             kind = item.get("source_type")
             content = " ".join(str(item.get("content") or "").split())
@@ -91,7 +107,7 @@ def _ask(question: str) -> dict[str, Any]:
 
 def render() -> None:
     history = st.session_state.setdefault("assistant_history", [])
-    header("Knowledge assistant", pill='<span class="mw-okpill"><i></i>Knowledge base connected</span>')
+    header("Ask the knowledge base", pill='<span class="mw-okpill"><i></i>Knowledge base connected</span>')
 
     clicked = None
     if not history:
@@ -104,7 +120,7 @@ def render() -> None:
         left, center, right = st.columns([0.08, 1, 0.08])
         with center:
             cols = st.columns(2)
-            for index, (category, prompt) in enumerate(SUGGESTIONS):
+            for index, (category, prompt) in enumerate(_suggestions()):
                 if cols[index % 2].button(f"{category.upper()} · {prompt}", key=f"sugg_{index}", width="stretch"):
                     clicked = prompt
 

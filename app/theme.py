@@ -51,7 +51,9 @@ STATUS = {
                      "label": "Needs review", "plural": "Needs review", "icon": "◆"},
     "non_anomaly": {"color": "#1BAF83", "text": "#127A5E", "bg": "#EAF7F3", "border": "#CBEBE1",
                     "label": "Normal", "plural": "Non-anomalies", "icon": "●"},
-    # DL-only outcome for sequences the triage did not send to the LLM branch.
+    # DL-only outcomes for sequences the triage did not send to the LLM branch.
+    "dl_flagged": {"color": "#7A86C2", "text": "#4B5794", "bg": "#EFF1FA", "border": "#D8DCF0",
+                   "label": "Flagged by DL", "plural": "Flagged by DL, not reviewed", "icon": "◇"},
     "dl_below": {"color": "#8CC7A1", "text": "#3F7D57", "bg": "#F1F9F4", "border": "#D6EEDD",
                  "label": "Below DL threshold", "plural": "Below DL threshold", "icon": "◦"},
     "not_analyzed": {"color": "#9FB1C2", "text": SECONDARY, "bg": PAGE, "border": BORDER,
@@ -139,9 +141,17 @@ section[data-testid="stSidebar"] .stButton button {{
   padding: 8px 10px; min-height: 0; border-radius:9px; font-size:12.9px; font-weight:700; box-shadow:none;
 }}
 section[data-testid="stSidebar"] .stButton button:hover {{ background:{NAV_HOVER}; color:{HEADING}; }}
-section[data-testid="stSidebar"] .stButton button > div {{ justify-content:flex-start !important; width:100%; min-width:0; }}
+section[data-testid="stSidebar"] .stButton button > div {{ justify-content:flex-start !important; width:100%; min-width:0; overflow:hidden; }}
+section[data-testid="stSidebar"] [class*="st-key-grp_"] {{ gap:2px; }}
+section[data-testid="stSidebar"] [class*="st-key-grp_"]::before {{ display:block; white-space:pre; font-size:10.5px;
+  font-weight:700; letter-spacing:.09em; color:{MUTED}; padding: 12px 10px 4px 10px; line-height:1.55; }}
+section[data-testid="stSidebar"] .st-key-grp_meter::before {{ color:{MUTED}; }}
+.mw-curmeter {{ font-family:'IBM Plex Mono', monospace; font-size:11.4px; font-weight:600; color:{STRONG};
+  padding: 0 10px 6px 10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
 section[data-testid="stSidebar"] [class*="st-key-cta_"] button > div {{ justify-content:center !important; }}
-section[data-testid="stSidebar"] .stButton button p {{ font-size:12.9px; font-weight:700; }}
+section[data-testid="stSidebar"] .stButton button p {{ font-size:12.9px; font-weight:700; text-align:left;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+section[data-testid="stSidebar"] .stButton button [data-testid="stMarkdownContainer"] {{ min-width:0; overflow:hidden; }}
 section[data-testid="stSidebar"] [class*="st-key-navon_"] button,
 section[data-testid="stSidebar"] [class*="st-key-histon_"] button {{ background:{NAV_ACTIVE}; color:{HEADING}; }}
 section[data-testid="stSidebar"] [class*="st-key-hist"] button p {{
@@ -185,7 +195,7 @@ section[data-testid="stSidebar"] [class*="st-key-hist"] button {{ color:{PROSE};
 .mw-intro {{ font-size:15px; font-weight:500; line-height:1.55; color:{SECONDARY}; max-width:540px; margin:18px auto 26px auto; }}
 .mw-intro b {{ color:{HEADING}; }}
 .mw-intro .q {{ font-size:17px; font-weight:700; color:{PROSE}; display:block; margin-bottom:12px; }}
-.st-key-launcher {{ max-width:820px; margin: 0 auto; border:1px solid {BORDER}; border-radius:16px;
+.st-key-launcher {{ border:1px solid {BORDER}; border-radius:16px;
   background:{SURFACE}; box-shadow: 0 4px 18px rgba(15,36,56,.06); padding: 0 16px 14px 16px; gap: 12px; }}
 .st-key-launcher [data-testid="stSegmentedControl"] {{ margin: 0 -16px; padding: 10px 12px;
   background:{SUBTLE}; border-bottom:1px solid {DIVIDER}; border-radius:16px 16px 0 0; }}
@@ -333,6 +343,61 @@ div[class*="st-key-sugg_"] button p {{ font-size:13.6px; font-weight:600; line-h
 .mw-kpi .l {{ font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:{MUTED}; }}
 .mw-kpi .v {{ font-size:24px; font-weight:800; letter-spacing:-.5px; color:{HEADING}; margin-top:2px; }}
 .mw-kpi .s {{ font-size:11.4px; font-weight:600; color:{MUTED}; }}
+
+/* ---------- refonte: banners, steps, findings, references */
+.mw-banner {{ display:flex; gap:14px; align-items:flex-start; border:1px solid {BORDER}; border-radius:14px;
+  padding:16px 18px; margin-bottom:16px; background:{SUBTLE}; }}
+.mw-banner .ic {{ width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  flex:0 0 auto; font-size:16px; font-weight:800; }}
+.mw-banner .h {{ font-size:16px; font-weight:800; color:{HEADING}; letter-spacing:-.2px; }}
+.mw-banner p {{ font-size:13px; font-weight:500; line-height:1.55; color:{PROSE}; margin:4px 0 0 0; }}
+.mw-banner.anomaly {{ background:#FFF8F7; border-color:#F6D3D3; }} .mw-banner.anomaly .ic {{ background:#FDECEC; color:#C43D3D; }}
+.mw-banner.review {{ background:#FFFBF2; border-color:#F2DFB8; }} .mw-banner.review .ic {{ background:#FEF6E7; color:#B7791F; }}
+.mw-banner.ok {{ background:#F6FBF9; border-color:#CBEBE1; }} .mw-banner.ok .ic {{ background:#EAF7F3; color:#127A5E; }}
+.mw-banner.info {{ background:{SUBTLE}; border-color:{ACCENT_BORDER}; }} .mw-banner.info .ic {{ background:{ACCENT_TINT}; color:{ACCENT}; }}
+.mw-steps {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:12px; margin:8px 0 18px 0; }}
+.mw-stepc {{ border:1px solid {BORDER}; border-radius:14px; padding:14px 16px; background:{SURFACE}; }}
+.mw-stepc .n {{ width:24px; height:24px; border-radius:50%; background:{BRAND_GRADIENT}; color:white; font-size:12px;
+  font-weight:800; display:inline-flex; align-items:center; justify-content:center; margin-right:8px; }}
+.mw-stepc .h {{ font-size:13.6px; font-weight:800; color:{HEADING}; display:flex; align-items:center; }}
+.mw-stepc p {{ font-size:12.4px; line-height:1.55; color:{SECONDARY}; margin:8px 0 0 0; }}
+.mw-kv {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap:10px 18px; margin:4px 0 12px 0; }}
+.mw-kv .k {{ font-size:10.4px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:{MUTED}; }}
+.mw-kv .v {{ font-size:13.4px; font-weight:700; color:{HEADING}; font-family:'IBM Plex Mono', monospace; }}
+.mw-msg {{ display:flex; gap:8px; align-items:flex-start; font-size:12.6px; font-weight:600; line-height:1.5;
+  padding:8px 12px; border-radius:10px; margin:6px 0; }}
+.mw-msg.error {{ background:#FDECEC; color:#A33232; }} .mw-msg.warn {{ background:#FEF6E7; color:#8A5B14; }}
+.mw-msg.info {{ background:{PAGE}; color:{SECONDARY}; }}
+div[class*="st-key-find_"] {{ border:1px solid {BORDER}; border-radius:14px; padding:16px 18px 10px 18px;
+  background:{SURFACE}; border-left-width:4px; }}
+div[class*="st-key-find_a_"] {{ border-left-color:{STATUS["anomaly"]["color"]}; }}
+div[class*="st-key-find_r_"] {{ border-left-color:{STATUS["needs_review"]["color"]}; }}
+.mw-ftitle {{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }}
+.mw-ftitle .t {{ font-size:15px; font-weight:800; color:{HEADING}; letter-spacing:-.2px; }}
+.mw-chips {{ display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 2px 0; }}
+.mw-chip {{ background:{PAGE}; border-radius:8px; padding:3px 9px; font-size:11.4px; font-weight:700; color:{SECONDARY}; }}
+.mw-chip b {{ color:{STRONG}; }}
+.mw-why {{ font-size:13.2px; line-height:1.6; color:{PROSE}; margin:8px 0 4px 0; }}
+.mw-rule {{ border:1px solid {ACCENT_BORDER}; background:{ACCENT_TINT}; border-radius:11px; padding:11px 13px; margin:6px 0 10px 0; }}
+.mw-rule .id {{ font-family:'IBM Plex Mono', monospace; font-size:11.6px; font-weight:600; color:{ACCENT}; }}
+.mw-rule .x {{ font-size:13px; line-height:1.55; color:{INK}; margin-top:3px; }}
+.mw-rule .s {{ font-size:11px; font-weight:600; color:{MUTED}; margin-top:4px; }}
+.mw-evt {{ border-top:1px solid {DIVIDER}; padding:9px 2px; font-size:12.6px; line-height:1.55; color:{PROSE}; }}
+.mw-evt .h {{ font-weight:800; color:{HEADING}; }}
+.mw-evt .l {{ font-size:10.4px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:{MUTED}; margin-right:6px; }}
+.mw-inc {{ border:1px solid {BORDER}; border-radius:11px; padding:10px 13px; margin:0 0 8px 0; background:{SUBTLE}; }}
+.mw-inc .h {{ font-size:12.8px; font-weight:800; color:{HEADING}; }}
+.mw-inc .m {{ font-size:11px; font-weight:600; color:{MUTED}; font-family:'IBM Plex Mono', monospace; margin:2px 0 4px 0; }}
+.mw-inc .r {{ font-size:12.6px; line-height:1.55; color:{PROSE}; }}
+.mw-inc .r b {{ color:{HEADING}; }}
+.mw-decided {{ font-size:11px; font-weight:800; border-radius:20px; padding:3px 10px; margin-left:auto; border:1px solid; }}
+.mw-decided.confirmed {{ color:#C43D3D; background:#FDECEC; border-color:#F6D3D3; }}
+.mw-decided.dismissed {{ color:#127A5E; background:#EAF7F3; border-color:#CBEBE1; }}
+.mw-decided.escalated {{ color:#4B5794; background:#EFF1FA; border-color:#D8DCF0; }}
+.mw-decided.open {{ color:{MUTED}; background:{PAGE}; border-color:{BORDER}; }}
+[data-testid="stTabs"] button p {{ font-size:12.6px; font-weight:700; }}
+[data-testid="stExpander"] details {{ border-radius:12px; border-color:{BORDER}; }}
+[data-testid="stExpander"] summary p {{ font-size:13px; font-weight:700; color:{HEADING}; }}
 </style>
 """
 

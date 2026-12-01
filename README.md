@@ -37,6 +37,24 @@ MeterWatch automates that triage with a **hybrid pipeline**:
 
 <!-- Add a screenshot or GIF of the app here: docs/assets/demo.gif -->
 
+## The app: from a meter export to a decision
+
+The [live demo](https://meterwatch.streamlit.app) follows the workflow of a support engineer:
+
+1. **Import** the JSON export of one meter. The app checks what it contains (event logs, load
+   profiles, period, unreadable timestamps) before anything runs.
+2. **Scan**: the DL model scores every 20-event sequence in a few seconds, without any API key.
+   The meter overview shows which periods look unusual compared with healthy meters.
+3. **Review with AI**: the LLM agents check the most unusual sequences, and the load-profile
+   periods the engineer picks, against the specification and the incident history.
+4. **Decide**: each finding comes with the observed events, the violated requirement, the possible
+   causes and required actions from the event catalogue, and similar past incidents with their
+   resolution. The engineer confirms, dismisses or escalates it and exports a decision report.
+
+The knowledge base (requirements, event catalogue, 60 past incidents grouped by recurring issue)
+can be browsed and queried on its own. Recorded analyses of the synthetic example meters show the
+result without an LLM, together with the anomalies that were injected on purpose.
+
 ## Highlights
 
 | | |
@@ -46,7 +64,7 @@ MeterWatch automates that triage with a **hybrid pipeline**:
 | **Bounded self-correction** | The fusion agent can request up to three guided re-analyses (knowledge, detector or DL) before deciding — every LLM call has a deterministic fallback. |
 | **Cost-aware triage** | `--log-unit-selection dl_top`: the cheap DL model scores *all* sequences, only the most anomalous reach the LLM agents. |
 | **Provider-agnostic** | Same pipeline on a local model (Ollama) or Groq's OpenAI-compatible API; embeddings via Ollama or in-process sentence-transformers. |
-| **Tested** | 437 automated tests (fake runtimes, injected LLM clients, no network) + GitHub Actions CI. |
+| **Tested** | 441 automated tests (fake runtimes, injected LLM clients, no network) + GitHub Actions CI. |
 
 **Demo model quality** — on the synthetic sample meters, the DL reconstruction error ranks
 anomalous sequences with **ROC-AUC 0.95** (average precision 0.94). The decision threshold is
@@ -92,7 +110,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -e ".[dev]"
 ```
 
-**Run the app** (replays recorded analyses; live mode needs an LLM, see below):
+**Run the app** (import and DL scan work offline; the AI review needs an LLM, see below):
 
 ```bash
 streamlit run streamlit_app.py
@@ -120,6 +138,9 @@ python -m meterwatch.orchestration run --input-json sample_data/meters/MTR100000
 ```
 
 Results land in `data/processed/<analysis_id>/` (Markdown + JSON report in `reports/`).
+Use `--max-log-units 0 --max-non-log-units 0` for the DL scan alone (no LLM call), and
+`--non-log-chunk "Load Profile With Period 3:5"` (repeatable) to send chosen load-profile chunks
+to the agents instead of the first ones.
 
 **Tests**
 

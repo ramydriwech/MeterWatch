@@ -179,9 +179,13 @@ class LiveRun:
             return {"status": "failed", "error": text[-2000:]}
 
 
-def start_live_run(input_json: Path, llm: LLMSettings, *, max_log_units: int, max_non_log_units: int) -> LiveRun:
+def start_live_run(input_json: Path, llm: LLMSettings | None, *, max_log_units: int, max_non_log_units: int = 0,
+                   non_log_chunks: list[str] | None = None) -> LiveRun:
+    """Run the orchestrator in a subprocess. With no LLM and no unit for the agents (0 / 0) it only
+    scores every log sequence with the DL model: a few seconds, no API key needed."""
     ensure_knowledge_base()
-    analysis_id = f"live_{uuid.uuid4().hex[:10]}"
+    llm = llm or LLMSettings(None, None)
+    analysis_id = f"{'live' if llm.available else 'scan'}_{uuid.uuid4().hex[:10]}"
     output_root = WORK_ROOT / "runs"
     output_root.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
@@ -202,9 +206,21 @@ def start_live_run(input_json: Path, llm: LLMSettings, *, max_log_units: int, ma
         "--log-unit-selection", "dl_top", "--dl-preprocess-all-logs", "--max-phase2-rounds", "1",
         "--overwrite-artifacts", "--command-timeout", "600",
     ]
+    for chunk in non_log_chunks or []:
+        command += ["--non-log-chunk", chunk]
     if llm.backend == "ollama" and llm.model:
         command += ["--rag-model", llm.model, "--fusion-model", llm.model, "--ollama-host", llm.host]
     log_path = output_root / f"{analysis_id}.log"
     handle = log_path.open("w", encoding="utf-8")
     process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=handle, stderr=subprocess.STDOUT)
     return LiveRun(analysis_id, output_root, process, log_path)
+
+
+def run_dl_scan(input_json: Path, timeout: float = 300) -> LiveRun:
+    """DL triage of every log sequence (blocking)."""
+    run = start_live_run(input_json, None, max_log_units=0, max_non_log_units=0)
+    try:
+        run.process.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        run.process.kill()
+    return run

@@ -56,6 +56,20 @@ TOOLS = [
     ]),
 ]
 
+READING = (
+    ("Anomaly", "The final verdict says a rule is violated or the behaviour is clearly abnormal. Each anomaly comes "
+                "with the evidence, the requirement and similar past incidents: confirm it, dismiss it or escalate it."),
+    ("Needs review", "The two branches disagree, or the confidence stays below 0.65 after the re-analysis rounds. "
+                     "MeterWatch does not guess: an engineer decides."),
+    ("Normal", "Both branches agree the reviewed unit is normal. Only the reviewed units can be called normal."),
+    ("Flagged by DL", "The DL score is above the threshold calibrated on healthy meters, but the AI did not review the "
+                      "sequence (budget). Unusual is not the same as faulty: review it before acting."),
+    ("DL threshold", "4.74: the 99th percentile of the reconstruction error on 30 held-out healthy meters. A healthy "
+                     "meter has about 1 % of its sequences above it."),
+    ("Limits", "Synthetic data and a demo model. The AI only reviews the selected units, and LLM verdicts can be wrong: "
+               "the report shows its sources so that you can check them."),
+)
+
 WHY = (
     ("Deep learning alone", "Fast and label-free: an autoencoder learns normal event sequences and scores everything. "
      "But a reconstruction error is not an explanation."),
@@ -79,7 +93,7 @@ def _tiles(items, key: str = "") -> str:
 
 
 def render() -> None:
-    header("How it works", subtitle="hybrid anomaly detection for smart-meter event logs")
+    header("Method & limits", subtitle="hybrid anomaly detection for smart-meter event logs")
     evaluation = _evaluation()
     auc = evaluation.get("roc_auc")
     calib = (evaluation.get("decision_threshold") or {}).get("on_sample_meters") or {}
@@ -89,13 +103,15 @@ def render() -> None:
         "one verdict with its evidence.</div>"
         '<div class="mw-kpis">'
         + kpi("Pipeline tools", "18", "orchestrated, contract-validated")
-        + kpi("Automated tests", "439", "unit + integration, no network")
+        + kpi("Automated tests", "441", "unit + integration, no network")
         + kpi("DL ranking ROC-AUC", f"{auc:.2f}" if auc else "—", "synthetic demo meters")
         + kpi("DL precision / recall", f'{calib.get("precision", 0):.2f} / {calib.get("recall", 0):.2f}' if calib else "—",
               "at the calibrated threshold")
         + "</div>",
         unsafe_allow_html=True,
     )
+    st.markdown('<div class="mw-sect"><span class="t">How to read a report</span></div>' + _tiles(READING, "Reading"),
+                unsafe_allow_html=True)
     st.markdown('<div class="mw-sect"><span class="t">Why a hybrid approach?</span></div>' + _tiles(WHY, "Approach"),
                 unsafe_allow_html=True)
 

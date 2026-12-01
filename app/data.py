@@ -1,4 +1,4 @@
-"""Data access for the Streamlit app: sample meters, ground truth and pre-computed runs."""
+"""Data access for the Streamlit app: meter exports, example meters (ground truth) and recorded analyses."""
 
 from __future__ import annotations
 
@@ -18,16 +18,14 @@ TS_FORMAT = "%d/%m/%Y %H:%M:%S"
 
 
 @dataclass(frozen=True)
-class SampleMeter:
+class ExampleMeter:
+    """A synthetic meter shipped with the demo, with the anomalies injected on purpose."""
+
     meter_id: str
     meter_type: str
     title: str
     path: Path
     anomalies: tuple[dict[str, str], ...]
-
-    @property
-    def label(self) -> str:
-        return f"{self.meter_id} · {self.meter_type} — {self.title}"
 
 
 @st.cache_data(show_spinner=False)
@@ -36,9 +34,9 @@ def _ground_truth() -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
 
 
-def sample_meters() -> list[SampleMeter]:
+def example_meters() -> list[ExampleMeter]:
     return [
-        SampleMeter(
+        ExampleMeter(
             meter_id=row["meter_id"],
             meter_type=row["meter_type"],
             title=row.get("title", ""),
@@ -103,11 +101,13 @@ def profile_frame(record: dict[str, Any], key: str) -> pd.DataFrame:
     return frame
 
 
-def anomaly_windows(meter: SampleMeter | None) -> list[tuple[datetime, datetime, str]]:
-    if meter is None:
-        return []
+def example_meter(meter_id: str | None) -> ExampleMeter | None:
+    return next((meter for meter in example_meters() if meter.meter_id == meter_id), None)
+
+
+def truth_windows(anomalies: list[dict[str, str]] | None) -> list[tuple[datetime, datetime, str]]:
     windows = []
-    for item in meter.anomalies:
+    for item in anomalies or []:
         try:
             windows.append((datetime.strptime(item["start"], TS_FORMAT), datetime.strptime(item["end"], TS_FORMAT),
                             item["scenario"]))
@@ -125,3 +125,57 @@ def demo_runs() -> dict[str, Path]:
 @st.cache_data(show_spinner=False)
 def load_demo_run(path: str) -> dict[str, Any]:
     return json.loads((Path(path) / "report.json").read_text(encoding="utf-8"))
+
+
+def profile_blocks(record: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """Load profiles and other tabular blocks: lists of records with a ``Clock`` column."""
+    return {
+        key: value
+        for key, value in record.items()
+        if isinstance(value, list) and value and isinstance(value[0], dict) and "Clock" in value[0]
+    }
+
+
+def inspect_export(record: dict[str, Any]) -> dict[str, Any]:
+    """What an import contains, and what may prevent or weaken its analysis."""
+    blocks, warnings = [], []
+    events = events_frame(record)
+    for log in [key for key, value in record.items() if isinstance(value, list) and key.lower().endswith("log")]:
+        part = events[events["log"] == log]
+        stamps = part["timestamp"].dropna()
+        blocks.append({"block": log, "kind": "Event log", "records": len(part),
+                       "first": stamps.min() if len(stamps) else None, "last": stamps.max() if len(stamps) else None})
+    for name, rows in profile_blocks(record).items():
+        clock = pd.to_datetime(pd.Series([row.get("Clock") for row in rows]), errors="coerce").dropna()
+        blocks.append({"block": name, "kind": "Load profile", "records": len(rows),
+                       "first": clock.min() if len(clock) else None, "last": clock.max() if len(clock) else None})
+
+    if events.empty:
+        warnings.append(("error", "No event log found. Event logs are lists of [\"dd/mm/YYYY HH:MM:SS\", "
+                                  "\"code:name\"] pairs under keys ending with \"Log\"."))
+    invalid = int(events["timestamp"].isna().sum())
+    if invalid:
+        warnings.append(("warn", f"{invalid} event(s) have an unreadable timestamp (expected dd/mm/YYYY HH:MM:SS)."))
+    old = int((events["timestamp"].dropna().dt.year < 2015).sum())
+    if old:
+        warnings.append(("info", f"{old} event(s) are stamped before 2015: an invalid clock on the meter, which the "
+                                 "analysis treats as a symptom."))
+    empty = [block["block"] for block in blocks if block["records"] == 0]
+    if empty:
+        warnings.append(("info", f"Empty block(s): {', '.join(empty)}."))
+    if not profile_blocks(record):
+        warnings.append(("info", "No load profile found: only the event logs will be analysed."))
+    if len(events) and len(events) < 20:
+        warnings.append(("warn", "Fewer than 20 events: the deep-learning model needs at least one full "
+                                 "20-event sequence."))
+    return {
+        "meter_id": str(record.get("COSEM Logical Device Name") or ""),
+        "meter_type": str(record.get("MeterType") or ""),
+        "product": str(record.get("Product") or ""),
+        "firmware": " / ".join(str(record[key]) for key in ("App Fw Version", "Mtr Fw Version") if record.get(key)),
+        "snapshot": str(record.get("Date and Time") or ""),
+        "blocks": blocks,
+        "events": len(events),
+        "warnings": warnings,
+        "ok": not any(level == "error" for level, _ in warnings),
+    }

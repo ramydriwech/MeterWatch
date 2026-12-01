@@ -156,6 +156,35 @@ def _explicit_units(
     return [unit_id for unit_id in available if unit_id in wanted]
 
 
+def _block_key(name: str) -> str:
+    return " ".join(str(name).split("__", 1)[-1].replace("_", " ").lower().split())
+
+
+def _units_for_chunks(state: Mapping[str, Any], chunks: Sequence[str]) -> list[str]:
+    """Resolve "<block name>:<chunk index>" selectors to non-log unit ids, in state order."""
+    wanted: set[tuple[str, int]] = set()
+    for chunk in chunks:
+        block, sep, index = str(chunk).rpartition(":")
+        if not sep or not index.strip().isdigit():
+            raise ValueError(f"invalid non-log chunk {chunk!r}: expected '<block name>:<chunk index>'")
+        wanted.add((_block_key(block), int(index)))
+    branch = state.get("non_logs")
+    found: list[str] = []
+    resolved: set[tuple[str, int]] = set()
+    for unit_id, unit in (branch.items() if isinstance(branch, Mapping) else []):
+        source = unit.get("source") if isinstance(unit, Mapping) else None
+        if not isinstance(source, Mapping) or source.get("chunk_index") is None:
+            continue
+        key = (_block_key(str(source.get("block_name") or "")), int(source["chunk_index"]))
+        if key in wanted:
+            found.append(unit_id)
+            resolved.add(key)
+    missing = sorted(wanted - resolved)
+    if missing:
+        raise ValueError("unknown non-log chunks: " + ", ".join(f"{block}:{index}" for block, index in missing))
+    return found
+
+
 def _limited(values: Sequence[str], limit: int | None) -> list[str]:
     return list(values if limit is None else values[:limit])
 
@@ -344,6 +373,8 @@ class Orchestrator:
         selected_non_logs = (
             _explicit_units(all_non_logs, self.options.non_log_unit_ids, "non_log")
             if self.options.non_log_unit_ids
+            else _explicit_units(all_non_logs, _units_for_chunks(state, self.options.non_log_chunks), "non_log")
+            if self.options.non_log_chunks
             else _limited_non_logs_by_blocks(
                 state,
                 block_limit=self.options.max_non_log_blocks,
@@ -1109,6 +1140,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--non-log-unit-id", action="append", dest="non_log_unit_ids", default=[],
         help="Analyse exactly this non-log unit. Repeatable; overrides the non-log limits.",
     )
+    run.add_argument(
+        "--non-log-chunk", action="append", dest="non_log_chunks", default=[],
+        help='Analyse this load-profile chunk, as "<block name>:<chunk index>" (e.g. '
+             '"Load Profile With Period 3:5"). Repeatable; overrides the non-log limits.',
+    )
     run.add_argument("--max-non-log-units", type=int)
     run.add_argument(
         "--max-non-log-blocks",
@@ -1162,6 +1198,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_non_log_blocks=args.max_non_log_blocks,
             log_unit_ids=tuple(args.log_unit_ids or ()),
             non_log_unit_ids=tuple(args.non_log_unit_ids or ()),
+            non_log_chunks=tuple(args.non_log_chunks or ()),
             dl_preprocess_all_logs=args.dl_preprocess_all_logs,
             log_unit_selection=args.log_unit_selection,
             overwrite_artifacts=args.overwrite_artifacts,

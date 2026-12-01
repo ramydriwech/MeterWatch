@@ -656,6 +656,37 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(result["scope"]["selected_non_log_blocks"], 2)
         self.assertEqual(result["status"], "partial")
 
+    def test_non_log_chunks_select_units_by_block_name_and_chunk_index(self) -> None:
+        sources = {
+            "aux_x1_0000": {"block_name": "aux_9f__Load_Profile_With_Period_3", "chunk_index": 0},
+            "aux_x1_0005": {"block_name": "aux_9f__Load_Profile_With_Period_3", "chunk_index": 5},
+            "aux_x2_0005": {"block_name": "aux_77__Load_Profile_With_Period_1", "chunk_index": 5},
+        }
+        harness = RuntimeHarness(log_ids=[], non_log_ids=list(sources), non_log_sources=sources)
+        result, runtime = self._run(
+            raw=self._raw("MTR1030712345671_MX100_VOLTA.json"),
+            harness=harness,
+            options=OrchestratorOptions(max_log_units=0, non_log_chunks=("Load Profile With Period 3:5",)),
+        )
+        processed = [
+            call["unit_id"]
+            for call in runtime.calls
+            if call["operation"] == "knowledge_agent" and call.get("unit_type") == "non_log"
+        ]
+        self.assertEqual(processed, ["aux_x1_0005"])
+        self.assertEqual(result["scope"]["selected_non_logs"], 1)
+
+    def test_unknown_non_log_chunk_is_rejected(self) -> None:
+        from meterwatch.orchestration.tool import _units_for_chunks
+
+        state = {"non_logs": {"aux_a_0000": {"source": {"block_name": "aux_1__Load_Profile_With_Period_1",
+                                                         "chunk_index": 0}}}}
+        self.assertEqual(_units_for_chunks(state, ["load profile with period 1:0"]), ["aux_a_0000"])
+        with self.assertRaises(ValueError):
+            _units_for_chunks(state, ["Load Profile With Period 1:9"])
+        with self.assertRaises(ValueError):
+            _units_for_chunks(state, ["no index"])
+
     def test_runtime_overwrite_resets_stale_fusion_memory_for_first_iteration(self) -> None:
         analysis_id = "analysis_with_stale_fusion"
         output_root = self.root / "processed"
