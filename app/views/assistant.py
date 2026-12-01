@@ -2,72 +2,123 @@
 
 from __future__ import annotations
 
-import html
+import time
+from typing import Any
 
 import streamlit as st
 
-from app.services import GROQ_MODELS, answer, resolve_llm, retrieve
+from app.components import source_rows
+from app.layout import current_llm, header
+from app.services import answer, retrieve
+from app.theme import brand_mark, esc, icon
 
-EXAMPLES = (
-    "What must happen after a Power Down event?",
-    "How should a firmware verification failure be handled?",
-    "Which incidents were caused by a magnet on the meter?",
-    "What is the allowed voltage range?",
+SUGGESTIONS = (
+    ("Rule", "What is power flapping and when is it an anomaly?"),
+    ("Event", "What must happen after a Power Down event?"),
+    ("Incidents", "Which past incidents were caused by a magnet on the meter?"),
+    ("Profiles", "What is the allowed voltage range on L1?"),
 )
 
 
-def _sources(sources: dict[str, list[dict]]) -> None:
-    items = [*sources["spec"], *sources["jira"]]
-    for index, item in enumerate(items, start=1):
-        ref = item.get("issue_key") or item.get("ref_id") or item.get("chunk_id") or ""
-        kind = item.get("source_type") or "doc"
-        content = html.escape(" ".join(str(item.get("content") or "").split())[:420])
-        st.markdown(f'<div class="mw-evidence"><b>[S{index}] {html.escape(kind)} {html.escape(str(ref))}</b><br>{content}…</div>',
+def _to_sources(retrieved: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Retrieval hits → rows of the sources panel (name, meta, file type, relative relevance)."""
+    rows = []
+    for group in ("spec", "jira"):
+        items = retrieved.get(group) or []
+        scores = [float(item.get("rrf_score") or item.get("score") or item.get("raw_score") or 0) for item in items]
+        peak = max(scores) if scores and max(scores) > 0 else 1.0
+        for item, score in zip(items, scores):
+            meta = item.get("metadata") or {}
+            kind = item.get("source_type")
+            content = " ".join(str(item.get("content") or "").split())
+            if kind == "rule":
+                name = content.split(":", 2)[1].strip() if content.startswith("RULE:") else "Requirement"
+                rows.append({"name": f"{name} · rules.json", "ext": "JSON",
+                             "meta": f'{meta.get("document_name", "Specification")} · page {meta.get("page", "?")}'})
+            elif kind == "event":
+                rows.append({"name": f'Event {meta.get("event_id", "?")} · {meta.get("event_name", "")}', "ext": "JSON",
+                             "meta": f'{meta.get("group", "Event catalogue")} · events.json'})
+            elif kind == "jira":
+                rows.append({"name": f'{item.get("issue_key")} · {item.get("summary", "")}', "ext": "CSV",
+                             "meta": f'Past incident · priority {meta.get("priority", "?")} · {", ".join(meta.get("labels") or [])}'})
+            else:
+                rows.append({"name": meta.get("document_name") or item.get("source_file") or "VOLTA-SPEC-001",
+                             "ext": "MD", "meta": content[:90]})
+            rows[-1]["score"] = score / peak * 100
+            rows[-1]["text"] = content
+    return rows
+
+
+def _assistant_block(index: int, turn: dict[str, Any]) -> None:
+    grounded = turn["grounded"]
+    badge = ('<span class="mw-badge doc">Knowledge base</span>' if grounded
+             else '<span class="mw-badge ret">Retrieval only</span>')
+    st.markdown(f'<div class="mw-chat"><div class="mw-asshead">{brand_mark(26)}<span class="n">MeterWatch Assistant</span>'
+                f'{badge}</div></div>', unsafe_allow_html=True)
+    with st.container(key=f"amsg_{index}"):
+        st.markdown(turn["answer"])
+        if turn["sources"]:
+            st.markdown(source_rows(turn["sources"]), unsafe_allow_html=True)
+        if not grounded and turn.get("llm"):
+            st.markdown(f'<div class="mw-callout">{icon("warn", 16)} <span>The written answer could not be produced '
+                        f'({esc(turn["llm"])}). The retrieved passages are listed above.</span></div>',
+                        unsafe_allow_html=True)
+        st.markdown(f'<div class="mw-chatnote" style="text-align:right">Answered in {turn["latency"]:.1f}s</div>',
                     unsafe_allow_html=True)
 
 
+def _ask(question: str) -> dict[str, Any]:
+    llm, _ = current_llm()
+    started = time.time()
+    retrieved = retrieve(question)
+    sources = _to_sources(retrieved)
+    error = None
+    if not sources:
+        text, grounded = "Nothing relevant was found in the knowledge base.", False
+    elif llm.available:
+        try:
+            text, grounded = answer(question, retrieved, llm), True
+        except Exception as exc:  # network, quota, invalid key
+            text, grounded, error = "**Retrieved passages** — most relevant first:", False, f"{type(exc).__name__}"
+    else:
+        best = sources[0]["text"][:600]
+        text = ("No LLM is configured (add a Groq key in **Settings**), so here is the most relevant passage:\n\n"
+                f"> {best}")
+        grounded = False
+    return {"question": question, "answer": text, "sources": sources, "grounded": grounded,
+            "llm": error, "latency": time.time() - started}
+
+
 def render() -> None:
-    st.title("Knowledge assistant")
-    st.caption("Hybrid retrieval (FAISS + BM25 + Jira) over the fictional VOLTA specification and incident history.")
-    with st.sidebar:
-        st.markdown("### Assistant LLM")
-        user_key = st.text_input("Groq API key (optional)", type="password", key="assistant_key",
-                                 help="Free at console.groq.com. Used only for your session, never stored.")
-        model = st.selectbox("Groq model", GROQ_MODELS, index=0, key="assistant_model")
-    llm = resolve_llm(user_key, model)
-    if not llm.available:
-        st.info("No LLM configured: the assistant shows the retrieved passages only. Add a Groq key in the sidebar for written answers.")
-
     history = st.session_state.setdefault("assistant_history", [])
-    cols = st.columns(len(EXAMPLES))
-    clicked = next((q for col, q in zip(cols, EXAMPLES) if col.button(q, width="stretch")), None)
-    question = st.chat_input("Ask about events, rules or past incidents…") or clicked
+    header("Knowledge assistant", pill='<span class="mw-okpill"><i></i>Knowledge base connected</span>')
 
-    for turn in history:
-        with st.chat_message("user"):
-            st.markdown(turn["question"])
-        with st.chat_message("assistant"):
-            st.markdown(turn["answer"])
-            with st.expander("Sources"):
-                _sources(turn["sources"])
+    clicked = None
+    if not history:
+        st.markdown(
+            '<div class="mw-welcome" style="margin-top:22px"><h1>Ask the VOLTA knowledge base</h1>'
+            '<div class="mw-intro">Hybrid retrieval (FAISS + BM25) over the product specification, the event '
+            "catalogue and the incident history — answers cite their sources.</div></div>",
+            unsafe_allow_html=True,
+        )
+        left, center, right = st.columns([0.08, 1, 0.08])
+        with center:
+            cols = st.columns(2)
+            for index, (category, prompt) in enumerate(SUGGESTIONS):
+                if cols[index % 2].button(f"{category.upper()} · {prompt}", key=f"sugg_{index}", width="stretch"):
+                    clicked = prompt
 
+    for index, turn in enumerate(history):
+        st.markdown(f'<div class="mw-chat"><div class="mw-user"><div>{esc(turn["question"])}</div></div></div>',
+                    unsafe_allow_html=True)
+        _assistant_block(index, turn)
+
+    question = st.chat_input("Ask anything about the VOLTA specification and incident history…") or clicked
     if question:
-        with st.chat_message("user"):
-            st.markdown(question)
-        with st.chat_message("assistant"):
-            with st.spinner("Searching the knowledge base…"):
-                sources = retrieve(question)
-            if not sources["spec"] and not sources["jira"]:
-                text = "Nothing relevant was found in the knowledge base."
-            elif llm.available:
-                try:
-                    with st.spinner(f"Writing the answer with {llm.label}…"):
-                        text = answer(question, sources, llm)
-                except Exception as exc:  # network, quota, invalid key
-                    text = f"The LLM call failed ({type(exc).__name__}: {exc}). The retrieved sources are listed below."
-            else:
-                text = "Retrieved passages (no LLM configured):"
-            st.markdown(text)
-            with st.expander("Sources", expanded=not llm.available):
-                _sources(sources)
-        history.append({"question": question, "answer": text, "sources": sources})
+        st.markdown(f'<div class="mw-chat"><div class="mw-user"><div>{esc(question)}</div></div></div>',
+                    unsafe_allow_html=True)
+        with st.spinner("Searching the specification and 60 past incidents…"):
+            history.append(_ask(question))
+        st.rerun()
+    st.markdown('<div class="mw-chatnote">Answers are generated from the synthetic VOLTA documents. '
+                "Always check the cited sources.</div>", unsafe_allow_html=True)

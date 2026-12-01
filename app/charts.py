@@ -74,29 +74,6 @@ def voltage_profile(frame: pd.DataFrame, windows: list[tuple[datetime, datetime,
     return _layout(fig, height=260, showlegend=False)
 
 
-def verdict_bar(counts: dict[str, int]) -> go.Figure:
-    """One horizontal segmented bar of final verdicts (status colours + labels)."""
-    order = ["anomaly", "needs_review", "non_anomaly", "dl_below", "not_analyzed"]
-    total = sum(counts.get(k, 0) for k in order) or 1
-    fig = go.Figure()
-    for key in order:
-        value = counts.get(key, 0)
-        if not value:
-            continue
-        spec = STATUS[key]
-        fig.add_trace(go.Bar(
-            x=[value], y=[""], orientation="h", name=f'{spec["icon"]} {spec["label"]}',
-            marker=dict(color=spec["color"], line=dict(color="white", width=2)),
-            text=f'{spec["label"]} · {value}' if value / total > 0.12 else "", textposition="inside",
-            insidetextanchor="middle", textfont=dict(color="white" if key in ("anomaly", "needs_review", "non_anomaly") else INK, size=12),
-            hovertemplate=f'{spec["label"]}: {value} unit(s)<extra></extra>',
-        ))
-    fig.update_layout(barmode="stack", legend=dict(orientation="h", y=-0.35, x=0, font=dict(size=11)))
-    fig.update_xaxes(visible=False)
-    fig.update_yaxes(visible=False)
-    return _layout(fig, height=120)
-
-
 def dl_scores(units: pd.DataFrame, threshold: float | None) -> go.Figure:
     """DL reconstruction error per log sequence (log scale) with the decision threshold."""
     data = units.dropna(subset=["dl_score"]).copy()

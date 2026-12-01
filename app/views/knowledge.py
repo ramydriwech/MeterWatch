@@ -1,0 +1,99 @@
+"""Knowledge base view: the documents indexed for retrieval (read-only in the public demo)."""
+
+from __future__ import annotations
+
+import csv
+import json
+from datetime import datetime
+
+import streamlit as st
+
+from app.layout import header
+from app.services import JIRA_DIR, KB_ROOT, PRODUCT
+from app.theme import ACCENT, esc, icon
+
+_GRID = "grid-template-columns: minmax(0,2.4fr) minmax(0,1.3fr) 90px 110px"
+
+
+def _documents() -> list[dict]:
+    raw = KB_ROOT / "documents" / PRODUCT / "raw"
+    docs = []
+    for path in sorted(raw.glob("*")):
+        if path.suffix == ".md":
+            entries = sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("#"))
+            docs.append((path, "Specification", f"{entries} sections"))
+        elif path.name == "rules.json":
+            docs.append((path, "Requirements", f"{len(json.loads(path.read_text(encoding='utf-8')))} rules"))
+        elif path.name == "events.json":
+            groups = json.loads(path.read_text(encoding="utf-8"))
+            docs.append((path, "Event catalogue", f"{sum(len(v) for v in groups.values())} events"))
+    jira = JIRA_DIR / "jira_past_issues.csv"
+    if jira.is_file():
+        with jira.open(encoding="utf-8") as handle:
+            docs.append((jira, "Incident history", f"{sum(1 for _ in csv.DictReader(handle))} tickets"))
+    return [
+        {"path": path, "name": path.name, "ext": path.suffix.lstrip(".").upper(), "collection": collection,
+         "entries": entries, "size": f"{path.stat().st_size / 1024:.0f} KB",
+         "updated": datetime.fromtimestamp(path.stat().st_mtime).strftime("%d %b %Y")}
+        for path, collection, entries in docs
+    ]
+
+
+def _index_status() -> tuple[bool, int | None]:
+    manifest = KB_ROOT / "vector_db" / PRODUCT / "manifest.json"
+    lexical = KB_ROOT / "vector_db" / PRODUCT / "lexical_index.pkl"
+    chunks = None
+    if manifest.is_file():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            chunks = (data.get("index_summary") or {}).get("documents_indexed")
+        except ValueError:
+            pass
+    return lexical.is_file(), chunks
+
+
+def render() -> None:
+    docs = _documents()
+    built, chunks = _index_status()
+    subtitle = f"{len(docs)} documents · {chunks or '—'} indexed chunks · product VOLTA"
+    header("Knowledge base", subtitle=subtitle)
+
+    st.markdown(
+        '<div class="mw-lead">What the Knowledge Agent and the assistant search. Specifications, requirements and the '
+        "event catalogue are chunked and indexed twice — dense embeddings in FAISS and BM25 — and fused with Reciprocal "
+        "Rank Fusion; past incidents are searched by key, keywords or sentence-transformer similarity.</div>",
+        unsafe_allow_html=True,
+    )
+    status = ('<span class="mw-pill" style="color:#127A5E;background:#EAF7F3;border-color:#CBEBE1">Indexed</span>' if built
+              else '<span class="mw-pill" style="color:#B7791F;background:#FEF6E7;border-color:#F2DFB8">On first query</span>')
+    rows = [f'<div class="mw-tr h" style="{_GRID}"><div>Document</div><div>Collection</div><div>Entries</div><div>Status</div></div>']
+    for doc in docs:
+        rows.append(
+            f'<div class="mw-tr" style="{_GRID}"><div style="display:flex;gap:12px;align-items:center;min-width:0">'
+            f'<span class="mw-ext">{esc(doc["ext"])}</span><div style="min-width:0"><div class="id" style="font-size:13.2px;'
+            f'font-weight:700">{esc(doc["name"])}</div><div class="mw-meta" style="margin:0">{esc(doc["size"])} · generated '
+            f'{esc(doc["updated"])}</div></div></div><div class="ex">{esc(doc["collection"])}</div>'
+            f'<div class="mono">{esc(doc["entries"])}</div><div>{status}</div></div>'
+        )
+    st.markdown(f'<div class="mw-table"><div class="in" style="min-width:680px">{"".join(rows)}</div></div>',
+                unsafe_allow_html=True)
+
+    st.markdown('<div style="height:18px"></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="mw-tiles">'
+        '<div class="mw-tile"><div class="k">Semantic</div><div class="h">FAISS</div><p>all-MiniLM-L6-v2 sentence '
+        "embeddings (or Ollama), one index per product.</p></div>"
+        '<div class="mw-tile"><div class="k">Lexical</div><div class="h">BM25 Okapi</div><p>Exact identifiers, event codes '
+        "and rule ids that embeddings blur.</p></div>"
+        '<div class="mw-tile"><div class="k">Hybrid</div><div class="h">Reciprocal Rank Fusion</div><p>Merges both rankings '
+        "without calibrating their scores.</p></div>"
+        '<div class="mw-tile"><div class="k">Incidents</div><div class="h">Jira search</div><p>Issue key, keyword relevance or '
+        "semantic similarity over past tickets.</p></div></div>",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f'<div class="mw-note">{icon("info", 14, ACCENT)} Read-only in the public demo: every document is generated by '
+        "<code>meterwatch.demo</code> (fictional VOLTA product line) and the index is rebuilt automatically.</div>",
+        unsafe_allow_html=True,
+    )
+

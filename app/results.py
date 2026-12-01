@@ -1,19 +1,17 @@
-"""Turn a pipeline run directory into a compact, path-free view model, and render it."""
+"""Turn a pipeline run directory into a compact, path-free view model, and derive dashboard data."""
 
 from __future__ import annotations
 
-import html
 import json
+import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
-import streamlit as st
-
-from app import charts
-from app.theme import STATUS, kpi, status_pill
 
 LABELS = ("anomaly", "needs_review", "non_anomaly")
+_RULE = re.compile(r"[A-Z]+-REQ-[A-Z]+-\d+")
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -47,6 +45,27 @@ def _text(value: Any) -> str:
     return str(value)
 
 
+def _candidate(raw: Any) -> dict[str, Any]:
+    """Title, issue type and violated rule of one anomaly candidate (non-breaking hyphens normalised)."""
+    if not isinstance(raw, dict):
+        return {"title": _text(raw), "issue_type": None, "rule": None}
+    refs = " ".join(str(ref) for ref in raw.get("evidence_refs") or []).replace("‑", "-")
+    rule = _RULE.search(str(raw.get("violated_rule") or "").replace("‑", "-")) or _RULE.search(refs)
+    return {"title": _text(raw.get("title") or raw), "issue_type": raw.get("issue_type"),
+            "rule": rule.group(0) if rule else None}
+
+
+def _duration_s(tool_runs: list[dict[str, Any]]) -> float | None:
+    stamps = []
+    for row in tool_runs:
+        for key in ("started_at", "completed_at"):
+            try:
+                stamps.append(datetime.fromisoformat(str(row[key])))
+            except (KeyError, TypeError, ValueError):
+                continue
+    return (max(stamps) - min(stamps)).total_seconds() if len(stamps) >= 2 else None
+
+
 def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, Any]:
     run = Path(run_dir)
     report = _read_json(run / "reports" / "detection_report.json")
@@ -64,14 +83,24 @@ def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, A
         score = (dl.get("score") or {}).get("reconstruction_error")
         decision = dl.get("decision") or {}
         threshold = threshold or decision.get("threshold")
+        if unit_type == "log":
+            index, start, end = unit.get("sequence_index"), unit.get("start_event_index"), unit.get("end_event_index")
+        else:
+            index, start = unit.get("chunk_index"), unit.get("start_row")
+            end = unit.get("end_row_exclusive") - 1 if isinstance(unit.get("end_row_exclusive"), int) else None
         row = {
             "unit_id": unit_id,
             "unit_type": unit_type,
+            "index": index,
+            "start": start,
+            "end": end,
             "source": str(unit.get("source") or "").split("__", 1)[-1].replace("_", " "),
             "final_label": unit.get("final_label"),
+            "processing_status": unit.get("processing_status"),
             "confidence": unit.get("confidence"),
             "reason": _text(unit.get("reason_summary")),
             "candidates": [_text(c) for c in unit.get("anomaly_candidates") or [] if c],
+            "candidate_details": [_candidate(c) for c in unit.get("anomaly_candidates") or [] if c],
             "evidence": _text(unit.get("evidence")),
             "evidence_refs": [_text(e) for e in unit.get("evidence_refs") or []][:8],
             "time": _text(unit.get("time")),
@@ -101,95 +130,48 @@ def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, A
         "scope": result.get("scope") or {},
         "llm": llm_label,
         "dl_threshold": threshold,
+        "duration_s": _duration_s(_read_jsonl(run / "shared_memory" / "tool_runs.jsonl")),
         "summary": report.get("summary") or {},
         "units": units,
     }
 
 
-# ------------------------------------------------------------------- rendering
+# ------------------------------------------------------------------ dashboard data
 
-def _display_labels(units: pd.DataFrame, threshold: float | None) -> pd.Series:
-    """Final verdict, or for sequences left out by the DL triage: below the DL threshold / not analysed."""
-    labels = units["final_label"].astype(object).where(units["final_label"].notna(), "not_analyzed")
-    if threshold:
-        below = labels.eq("not_analyzed") & units["dl_score"].notna() & (units["dl_score"] < threshold)
-        labels = labels.mask(below, "dl_below")
-    return labels
-
-
-def _counts(labels: pd.Series) -> dict[str, int]:
-    return {key: int((labels == key).sum()) for key in (*LABELS, "dl_below", "not_analyzed")}
-
-
-def _unit_card(row: pd.Series) -> None:
-    title = f'{row["unit_id"]} · {row["source"] or row["unit_type"]}'
-    with st.expander(f'{STATUS.get(row["final_label"] or "not_analyzed", STATUS["not_analyzed"])["icon"]}  {title}',
-                     expanded=row["final_label"] == "anomaly"):
-        meta = [status_pill(row["final_label"])]
-        if pd.notna(row.get("confidence")) and row.get("confidence") is not None:
-            meta.append(f'<span class="mw-muted">confidence {float(row["confidence"]):.2f}</span>')
-        if pd.notna(row.get("dl_score")) and row.get("dl_score") is not None:
-            meta.append(f'<span class="mw-muted mono">DL error {float(row["dl_score"]):.3g}</span>')
-        if row.get("iterations"):
-            meta.append(f'<span class="mw-muted">{int(row["iterations"])} iteration(s)</span>')
-        st.markdown(" &nbsp; ".join(meta), unsafe_allow_html=True)
-        if row.get("reason"):
-            st.markdown(f"**Why** — {row['reason']}")
-        if row.get("candidates"):
-            st.markdown("**Anomaly candidates**")
-            for candidate in row["candidates"][:6]:
-                st.markdown(f"- {candidate}")
-        if row.get("evidence"):
-            st.markdown(f'<div class="mw-evidence">{html.escape(row["evidence"][:1200])}</div>', unsafe_allow_html=True)
-        if row.get("evidence_refs"):
-            st.caption("Evidence: " + ", ".join(row["evidence_refs"]))
-        events = row.get("events")
-        if isinstance(events, list) and events:
-            st.dataframe(pd.DataFrame(events), hide_index=True, width="stretch", height=260)
-
-
-def render_results(view: dict[str, Any], ground_truth: list[dict[str, Any]] | None = None) -> None:
+def units_frame(view: dict[str, Any]) -> pd.DataFrame:
+    """Units with a ``display_label``: the final verdict, or for units the triage left out,
+    ``dl_below`` (DL score under the threshold) / ``not_analyzed``."""
     units = pd.DataFrame(view.get("units") or [])
     if units.empty:
-        st.warning("This run produced no analysis unit.")
-        return
-    units["display_label"] = _display_labels(units, view.get("dl_threshold"))
-    counts = _counts(units["display_label"])
-    analysed = counts["anomaly"] + counts["needs_review"] + counts["non_anomaly"]
-    logs = units[units["unit_type"] == "log"]
+        return units
+    for column in ("index", "start", "end", "candidate_details", "processing_status", "dl_score"):
+        if column not in units:
+            units[column] = None
+    labels = units["final_label"].astype(object).where(units["final_label"].notna(), "not_analyzed")
+    threshold = view.get("dl_threshold")
+    if threshold:
+        scores = pd.to_numeric(units["dl_score"], errors="coerce")
+        labels = labels.mask(labels.eq("not_analyzed") & scores.notna() & (scores < threshold), "dl_below")
+    units["display_label"] = labels
+    units["failed"] = units["processing_status"].eq("failed")
+    return units
 
-    cols = st.columns(4)
-    cols[0].markdown(kpi("Anomalies", str(counts["anomaly"]), f"out of {analysed} analysed units"), unsafe_allow_html=True)
-    cols[1].markdown(kpi("Needs review", str(counts["needs_review"]), "evidence insufficient or branches disagree"), unsafe_allow_html=True)
-    cols[2].markdown(kpi("Sequences scored by DL", str(int(logs["dl_score"].notna().sum())),
-                         f'{len(logs)} log sequences in the export'), unsafe_allow_html=True)
-    cols[3].markdown(kpi("Run", (view.get("status") or "—").capitalize(), view.get("llm") or ""), unsafe_allow_html=True)
 
-    st.markdown("#### Final verdicts")
-    st.plotly_chart(charts.verdict_bar(counts), width="stretch", config={"displayModeBar": False})
-    if counts["dl_below"]:
-        st.caption(f'{counts["dl_below"]} sequence(s) were not sent to the LLM branch: their DL score is below '
-                   "the threshold calibrated on healthy meters. The RAG branch only reports violations, never "
-                   "normality, so borderline sequences it clears go to human review rather than to a guessed label.")
+def verdict_counts(units: pd.DataFrame) -> dict[str, int]:
+    labels = units["display_label"] if not units.empty else pd.Series(dtype=object)
+    counts = {key: int((labels == key).sum()) for key in (*LABELS, "dl_below", "not_analyzed")}
+    counts["failed"] = int(units["failed"].sum()) if not units.empty else 0
+    return counts
 
-    if logs["dl_score"].notna().any():
-        st.markdown("#### Deep-learning triage")
-        st.caption("Reconstruction error of every 20-event sequence. The most anomalous ones were sent to the "
-                   "RAG/LLM branch; their final verdict is shown by marker shape and colour.")
-        st.plotly_chart(charts.dl_scores(logs, view.get("dl_threshold")), width="stretch",
-                        config={"displayModeBar": False})
 
-    st.markdown("#### Analysed units")
-    flagged = units[units["final_label"].notna()].copy()
-    order = {"anomaly": 0, "needs_review": 1, "non_anomaly": 2}
-    flagged["_order"] = flagged["final_label"].map(order)
-    for _, row in flagged.sort_values(["_order", "unit_id"]).iterrows():
-        _unit_card(row)
-
-    if ground_truth:
-        st.markdown("#### Ground truth (injected anomalies)")
-        st.dataframe(pd.DataFrame(ground_truth)[["scenario", "block", "start", "end", "description"]],
-                     hide_index=True, width="stretch")
-
-    st.download_button("Download results (JSON)", json.dumps(view, indent=2, ensure_ascii=False),
-                       file_name=f'{view.get("analysis_id", "meterwatch")}_results.json', mime="application/json")
+def anomalies_by_rule(units: pd.DataFrame) -> list[tuple[str, int]]:
+    """Anomalous units per violated rule (or issue type); DL-only anomalies have their own bar."""
+    counts: dict[str, int] = {}
+    for _, row in units[units["display_label"] == "anomaly"].iterrows():
+        details = row["candidate_details"] if isinstance(row["candidate_details"], list) else []
+        keys = {d.get("rule") or (d.get("issue_type") or "other").replace("_", " ") for d in details}
+        if not keys:  # older recorded runs carry only candidate titles
+            keys = {"RAG finding"} if isinstance(row.get("candidates"), list) and row["candidates"] else {"DL only"}
+        for key in keys:
+            counts[key] = counts.get(key, 0) + 1
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
