@@ -20,6 +20,8 @@ STATUS = {
     "anomaly": {"color": "#DC3C3D", "bg": "#FDECEC", "label": "Anomaly", "icon": "▲"},
     "needs_review": {"color": "#C98A00", "bg": "#FEF6E7", "label": "Needs review", "icon": "◆"},
     "non_anomaly": {"color": "#0A8F23", "bg": "#EAF7F3", "label": "Normal", "icon": "●"},
+    # DL-only outcome for sequences the triage did not send to the LLM branch.
+    "dl_below": {"color": "#8CC7A1", "bg": "#F1F9F4", "label": "Below DL threshold", "icon": "◦"},
     "not_analyzed": {"color": "#9FB1C2", "bg": "#F4F7FA", "label": "Not analysed", "icon": "○"},
 }
 SERIES = "#257DE0"  # single-series colour (categorical slot 1)

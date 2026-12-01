@@ -49,7 +49,9 @@ MeterWatch automates that triage with a **hybrid pipeline**:
 | **Tested** | 437 automated tests (fake runtimes, injected LLM clients, no network) + GitHub Actions CI. |
 
 **Demo model quality** — on the synthetic sample meters, the DL reconstruction error ranks
-anomalous sequences with **ROC-AUC 0.95** (average precision 0.94) —
+anomalous sequences with **ROC-AUC 0.95** (average precision 0.94). The decision threshold is
+calibrated on 30 held-out healthy meters (99th percentile of their errors); at that threshold the
+DL branch alone reaches precision 0.91 / recall 0.83 —
 see [`models/demo/dl_detection/evaluation.json`](models/demo/dl_detection/evaluation.json).
 
 ## How it works

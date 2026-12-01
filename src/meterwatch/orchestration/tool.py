@@ -1074,6 +1074,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Event text-embedding reference (default: <artifacts>/event_embeddings.csv when present).",
     )
     run.add_argument("--dl-model", default="models/demo/dl_detection/best_lstm_transformer.pt")
+    run.add_argument(
+        "--dl-threshold", type=float,
+        help="Fixed DL decision threshold (default: calibrated value in the model manifest).",
+    )
     run.add_argument("--dl-device", choices=("auto", "cpu", "cuda"), default="auto")
     run.add_argument("--llm-backend", choices=("ollama", "groq"), default="ollama")
     run.add_argument("--rag-model")
@@ -1138,6 +1142,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             dl_preprocessing_artifacts=args.dl_preprocessing_artifacts,
             dl_embeddings_file=args.dl_embeddings_file,
             dl_model_path=args.dl_model,
+            dl_threshold=args.dl_threshold,
             dl_device=args.dl_device,
             llm_backend=args.llm_backend,
             rag_model=args.rag_model,

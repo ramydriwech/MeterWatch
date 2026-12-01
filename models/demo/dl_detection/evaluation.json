@@ -4,6 +4,23 @@
   "roc_auc": 0.9455149501661129,
   "average_precision": 0.9395708397346998,
   "precision_at_k": 0.8285714285714286,
+  "decision_threshold": {
+    "value": 4.743223233222958,
+    "method": "p99 of the reconstruction errors of 30 held-out healthy synthetic meters",
+    "percentile": 99.0,
+    "calibration_units": 494,
+    "healthy_score_quantiles": {
+      "p50": 0.4465864896774292,
+      "p90": 2.7352410554885864,
+      "p95": 3.141973638534545,
+      "p99": 4.743223233222958
+    },
+    "on_sample_meters": {
+      "precision": 0.90625,
+      "recall": 0.8285714285714286,
+      "flagged_units": 32
+    }
+  },
   "per_meter": [
     {
       "meter_id": "MTR1000000000101",

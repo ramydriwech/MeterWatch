@@ -19,7 +19,7 @@ export.json
   └─ Canonical Event Builder ── canonical_manifest.json, canonical_events.jsonl
        └─ Sequence Builder ──── analysis_units.jsonl (20-event windows)
             ├─ DL Preprocessing ─ features (66 numeric + 5 text embeddings → PCA 64) → scaled tensors
-            │    └─ DL Detection ─ reconstruction error per sequence, p95 threshold
+            │    └─ DL Detection ─ reconstruction error per sequence vs a fixed threshold
             └─ Query Builder ──── grounded question + retrieval goal
                  └─ Knowledge Agent ─ plan → Search FAISS / Search Jira → expand → rerank → grade
                       └─ Hybrid Detector (LLM) ─ candidate rule violations with evidence refs
@@ -63,6 +63,21 @@ enough confidence it finalises the verdict. When they conflict or evidence is th
 one targeted action — retrieve more knowledge, re-run the detector with guidance, or re-run the
 DL detection on a widened window — and re-decides. The budget is bounded (default three rounds);
 if no reliable branch remains, the unit ends as `needs_review` rather than a guessed label.
+
+The RAG branch reports rule violations; finding none is *neutral* (confidence 0), not a proof of
+normality. A sequence that both branches consider normal is therefore finalised as `non_anomaly`
+only when the DL confidence reaches `minimum_final_confidence` (0.65). On a healthy meter the DL
+triage sends the sequences closest to the threshold, so these typically end as `needs_review`: no
+false alarm, borderline cases escalated to a human.
+
+## DL threshold
+
+An autoencoder only gives a score; the decision needs a threshold. The orchestrator passes a
+**fixed threshold** to DL Detection: `--dl-threshold`, or by default the `decision_threshold`
+stored in the model manifest by `scripts/evaluate_demo_model.py` (99th percentile of the
+reconstruction errors of healthy meters never seen in training). Without calibration the tool
+falls back to the 95th percentile of the analysed meter's own scores, which always flags about
+5 % of sequences, even on a healthy meter.
 
 ## DL triage
 

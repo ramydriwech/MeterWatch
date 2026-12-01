@@ -799,6 +799,22 @@ class OrchestratorTests(unittest.TestCase):
         runtime._run_module("fixture_tool", "tools.fixture", [])
         self.assertEqual(before, runtime.state_digest())
 
+    def test_dl_threshold_comes_from_option_then_manifest_then_percentile(self) -> None:
+        model_dir = self.root / "dl_model"
+        model_dir.mkdir()
+        model_path = model_dir / "best_lstm_transformer.pt"
+
+        def threshold_args(**options: Any) -> list[str]:
+            return DefaultToolRuntime(
+                analysis_id="threshold_test", output_root=self.root / "threshold_processed",
+                options=OrchestratorOptions(dl_model_path=model_path, **options),
+            )._dl_threshold_args()
+
+        self.assertEqual(threshold_args(), [])  # no manifest: per-meter percentile
+        (model_dir / "manifest.json").write_text(json.dumps({"decision_threshold": {"value": 4.5}}), encoding="utf-8")
+        self.assertEqual(threshold_args(), ["--threshold-value", "4.5"])
+        self.assertEqual(threshold_args(dl_threshold=7.0), ["--threshold-value", "7.0"])
+
     def test_runtime_reports_state_mutation_even_when_tool_fails(self) -> None:
         output_root = self.root / "runtime_failed_processed"
         analysis_id = "failed_hash_test"

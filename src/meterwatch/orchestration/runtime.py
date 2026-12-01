@@ -450,6 +450,17 @@ class DefaultToolRuntime:
         output = self.analysis_dir / "dl" / "dl_preprocessing_report.json"
         return ToolArtifact("dl_preprocessing", _read_json(output), output)
 
+    def _dl_threshold_args(self) -> list[str]:
+        """``--threshold-value`` from the options or the model's calibrated manifest."""
+        value = self.options.dl_threshold
+        if value is None:
+            manifest = Path(self.options.dl_model_path).expanduser().parent / "manifest.json"
+            try:
+                value = json.loads(manifest.read_text(encoding="utf-8"))["decision_threshold"]["value"]
+            except (OSError, ValueError, KeyError, TypeError):
+                return []  # no calibration: per-meter percentile (historical behaviour)
+        return ["--threshold-value", repr(float(value))]
+
     def _execute_dl_detection(self, *, unit_ids: Sequence[str] | None = None) -> ToolArtifact:
         arguments = [
             "run", "--analysis-id", self.analysis_id,
@@ -457,6 +468,7 @@ class DefaultToolRuntime:
             "--model", str(Path(self.options.dl_model_path).expanduser()),
             "--device", self.options.dl_device,
             "--iteration", "1",
+            *self._dl_threshold_args(),
             *self._overwrite_arg(),
         ]
         for unit_id in unit_ids or []:

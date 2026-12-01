@@ -12,7 +12,7 @@ TOOLS = [
     ]),
     ("Deep-learning branch", [
         ("DL Preprocessing", "66 temporal/statistical features + 5 text embeddings (MiniLM, PCA 384→64) per event, standardised."),
-        ("DL Detection", "LSTM-Transformer autoencoder; the reconstruction error scores each sequence, thresholded at the 95th percentile."),
+        ("DL Detection", "LSTM-Transformer autoencoder; the reconstruction error scores each sequence against a threshold calibrated on healthy meters (p99)."),
     ]),
     ("RAG / LLM branch", [
         ("Sequence Query Builder", "Turns a sequence into a grounded question and retrieval goal for the Knowledge Agent."),

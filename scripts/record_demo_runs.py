@@ -23,6 +23,19 @@ from app.results import build_view_model  # noqa: E402
 from meterwatch.llm import DEFAULT_OLLAMA_MODEL, groq_model  # noqa: E402
 
 
+def _failed_tool_runs(run_dir: Path) -> list[str]:
+    """Names of the tools whose run failed, from the shared-memory journal."""
+    journal = run_dir / "shared_memory" / "tool_runs.jsonl"
+    if not journal.is_file():
+        return []
+    failed = []
+    for line in journal.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line) if line.strip() else {}
+        if row.get("record_type") != "started" and row.get("status") not in (None, "success", "running"):
+            failed.append(f'{row.get("tool_name")}:{row.get("analysis_unit_id") or ""}')
+    return failed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--llm-backend", choices=("ollama", "groq"), default="ollama")
@@ -31,6 +44,8 @@ def main() -> int:
     parser.add_argument("--max-non-log-units", type=int, default=2)
     parser.add_argument("--meter", action="append", help="Only these meter ids (repeatable)")
     parser.add_argument("--output-root", default="runs/demo")
+    parser.add_argument("--allow-failures", action="store_true",
+                        help="Record the run even if some tools failed (default: skip it)")
     args = parser.parse_args()
 
     truth = json.loads((ROOT / "sample_data" / "ground_truth.json").read_text(encoding="utf-8"))
@@ -57,6 +72,11 @@ def main() -> int:
         run_dir = ROOT / args.output_root / analysis_id
         if not (run_dir / "reports" / "detection_report.json").is_file():
             print(completed.stdout[-3000:])
+            continue
+        failures = _failed_tool_runs(run_dir)
+        if failures and not args.allow_failures:
+            # e.g. an exhausted LLM quota: the verdicts would not reflect the pipeline.
+            print(f"  NOT recorded: {len(failures)} failed tool run(s): {failures[:3]}", flush=True)
             continue
         model = args.model or (groq_model() if args.llm_backend == "groq" else DEFAULT_OLLAMA_MODEL)
         label = f"{'Groq' if args.llm_backend == 'groq' else 'Ollama (local)'} · {model}"

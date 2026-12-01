@@ -108,9 +108,17 @@ def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, A
 
 # ------------------------------------------------------------------- rendering
 
-def _counts(units: pd.DataFrame) -> dict[str, int]:
-    labels = units["final_label"].fillna("not_analyzed")
-    return {key: int((labels == key).sum()) for key in (*LABELS, "not_analyzed")}
+def _display_labels(units: pd.DataFrame, threshold: float | None) -> pd.Series:
+    """Final verdict, or for sequences left out by the DL triage: below the DL threshold / not analysed."""
+    labels = units["final_label"].astype(object).where(units["final_label"].notna(), "not_analyzed")
+    if threshold:
+        below = labels.eq("not_analyzed") & units["dl_score"].notna() & (units["dl_score"] < threshold)
+        labels = labels.mask(below, "dl_below")
+    return labels
+
+
+def _counts(labels: pd.Series) -> dict[str, int]:
+    return {key: int((labels == key).sum()) for key in (*LABELS, "dl_below", "not_analyzed")}
 
 
 def _unit_card(row: pd.Series) -> None:
@@ -145,7 +153,8 @@ def render_results(view: dict[str, Any], ground_truth: list[dict[str, Any]] | No
     if units.empty:
         st.warning("This run produced no analysis unit.")
         return
-    counts = _counts(units)
+    units["display_label"] = _display_labels(units, view.get("dl_threshold"))
+    counts = _counts(units["display_label"])
     analysed = counts["anomaly"] + counts["needs_review"] + counts["non_anomaly"]
     logs = units[units["unit_type"] == "log"]
 
@@ -158,6 +167,10 @@ def render_results(view: dict[str, Any], ground_truth: list[dict[str, Any]] | No
 
     st.markdown("#### Final verdicts")
     st.plotly_chart(charts.verdict_bar(counts), width="stretch", config={"displayModeBar": False})
+    if counts["dl_below"]:
+        st.caption(f'{counts["dl_below"]} sequence(s) were not sent to the LLM branch: their DL score is below '
+                   "the threshold calibrated on healthy meters. The RAG branch only reports violations, never "
+                   "normality, so borderline sequences it clears go to human review rather than to a guessed label.")
 
     if logs["dl_score"].notna().any():
         st.markdown("#### Deep-learning triage")

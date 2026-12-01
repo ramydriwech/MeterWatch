@@ -128,5 +128,11 @@
   "final_lstm_transformer.pt": {
     "sha256": "c30ea65825cf3ad980cd79c3942bbd855ba413b3a3d1596db550b5c85ecb1406",
     "size_bytes": 2843977
+  },
+  "decision_threshold": {
+    "value": 4.743223233222958,
+    "method": "p99 of the reconstruction errors of 30 held-out healthy synthetic meters",
+    "percentile": 99.0,
+    "calibration_units": 494
   }
 }

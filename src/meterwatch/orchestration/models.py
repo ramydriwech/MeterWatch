@@ -51,6 +51,9 @@ class OrchestratorOptions:
     dl_preprocessing_artifacts: str | Path = "models/demo/dl_preprocessing"
     dl_embeddings_file: str | Path | None = None
     dl_model_path: str | Path = "models/demo/dl_detection/best_lstm_transformer.pt"
+    # Fixed DL decision threshold. None: use the calibrated ``decision_threshold``
+    # of the model manifest, else the 95th percentile of the analysed meter's scores.
+    dl_threshold: float | None = None
     dl_device: str = "auto"
     llm_backend: str = "ollama"
     rag_model: str | None = None
