@@ -137,8 +137,8 @@ def _incidents() -> None:
 
 
 def _documents_tab(docs: list[dict], built: bool) -> None:
-    status = ('<span class="mw-pill" style="color:#127A5E;background:#EAF7F3;border-color:#CBEBE1">Indexed</span>' if built
-              else '<span class="mw-pill" style="color:#B7791F;background:#FEF6E7;border-color:#F2DFB8">On first query</span>')
+    status = ('<span class="mw-pill" style="color:#72DBAF;background:#163329;border-color:#225041">Indexed</span>' if built
+              else '<span class="mw-pill" style="color:#EEC678;background:#3A3122;border-color:#5A4A2C">On first query</span>')
     rows = [f'<div class="mw-tr h" style="{_GRID}"><div>Document</div><div>Collection</div><div>Entries</div><div>Status</div></div>']
     for doc in docs:
         rows.append(

@@ -55,6 +55,37 @@ def _candidate(raw: Any) -> dict[str, Any]:
             "rule": rule.group(0) if rule else None}
 
 
+_QUOTE = re.compile(r"candidate\.evidence\[(\d+)\]\.quote")
+
+
+def _judgements(run: Path, unit_id: str) -> list[dict[str, Any]]:
+    """What the LLM judge said about each candidate of a unit, from its last iteration: the detector's title,
+    explanation, rule, severity and evidence quotes, and the judge's verdict, reason and confidence."""
+    folder = run / "rag" / "judge" / unit_id
+    files = sorted(folder.glob("llm_judge_i*.json"), key=lambda path: int(re.sub(r"\D", "", path.stem) or 0))
+    if not files:
+        return []
+    out = []
+    for item in _read_json(files[-1]).get("judged_detections") or []:
+        nested = item.get("candidate") if isinstance(item.get("candidate"), dict) else {}
+
+        def field(name: str, item=item, nested=nested) -> Any:
+            return item.get(f"candidate.{name}", nested.get(name))
+
+        quotes = [str(e.get("quote")) for e in nested.get("evidence") or [] if isinstance(e, dict) and e.get("quote")]
+        quotes += [str(item[key]) for key in sorted(item, key=lambda k: int(_QUOTE.fullmatch(k).group(1))
+                                                     if _QUOTE.fullmatch(k) else -1) if _QUOTE.fullmatch(key)]
+        rule = _RULE.search(str(field("violated_rule") or "").replace("‑", "-"))
+        out.append({
+            "title": _text(field("title")), "explanation": _text(field("explanation")),
+            "issue_type": field("issue_type"), "severity": field("severity") or item.get("severity"),
+            "rule": rule.group(0) if rule else None, "evidence": quotes[:4],
+            "verdict": item.get("verdict"), "reason": _text(item.get("reason_of_verdict")),
+            "judge_confidence": item.get("judge_confidence"),
+        })
+    return out[:5]
+
+
 def _duration_s(tool_runs: list[dict[str, Any]]) -> float | None:
     stamps = []
     for row in tool_runs:
@@ -107,6 +138,7 @@ def build_view_model(run_dir: str | Path, *, llm_label: str = "") -> dict[str, A
             "dl_score": score,
             "dl_is_anomaly": decision.get("is_anomaly"),
             "iterations": unit.get("iteration_count"),
+            "judged": _judgements(run, unit_id) if unit.get("final_label") else [],
         }
         if unit_type == "log" and unit_id in windows:
             row["events"] = [
@@ -146,7 +178,7 @@ def units_frame(view: dict[str, Any]) -> pd.DataFrame:
     units = pd.DataFrame(view.get("units") or [])
     if units.empty:
         return units
-    for column in ("index", "start", "end", "candidate_details", "processing_status", "dl_score", "events",
+    for column in ("index", "start", "end", "candidate_details", "processing_status", "dl_score", "events", "judged",
                    "start_time", "end_time", "candidates", "reason", "evidence", "confidence", "iterations"):
         if column not in units:
             units[column] = None
@@ -186,7 +218,9 @@ def anomalies_by_rule(units: pd.DataFrame) -> list[tuple[str, int]]:
 def unit_rules(row: pd.Series | dict[str, Any]) -> list[str]:
     """Requirement ids behind one verdict: structured candidates first, then any id quoted in the text."""
     details = row.get("candidate_details") if isinstance(row.get("candidate_details"), list) else []
-    ordered = [d["rule"] for d in details if d.get("rule")]
+    judged = row.get("judged") if isinstance(row.get("judged"), list) else []
+    ordered = [j["rule"] for j in judged if j.get("rule") and j.get("verdict") != "false_positive"]
+    ordered += [d["rule"] for d in details if d.get("rule")]
     candidates = row.get("candidates") if isinstance(row.get("candidates"), list) else []
     for text in (*candidates, row.get("reason"), row.get("evidence")):
         for rule in _RULE.findall(str(text or "").replace("‑", "-")):

@@ -10,7 +10,7 @@ from typing import Any
 
 import pandas as pd
 
-from .theme import ACCENT, BRAND_GRADIENT, DISABLED, STATUS, esc, icon
+from .theme import ACCENT, BRAND_GRADIENT, DISABLED, STATUS, SURFACE, esc, icon
 
 # ------------------------------------------------------------------ verdict donut
 
@@ -25,7 +25,7 @@ def verdict_donut(counts: dict[str, int]) -> str:
         if share:
             # 0.6 % surface gap between segments
             stops.append(f'{STATUS[key]["color"]} {start:.2f}% {max(start, start + share - 0.6):.2f}%')
-            stops.append(f'#FFFFFF {max(start, start + share - 0.6):.2f}% {start + share:.2f}%')
+            stops.append(f'{SURFACE} {max(start, start + share - 0.6):.2f}% {start + share:.2f}%')
         start += share
     gradient = f"conic-gradient({', '.join(stops)})" if stops else f"conic-gradient({DISABLED} 0 100%)"
     pct = counts.get("anomaly", 0) / total * 100 if total else 0
@@ -82,7 +82,7 @@ def _confidence(value: Any) -> str:
     if conf != conf:  # NaN: no confidence (e.g. profile units without candidate)
         return '<span class="mono">—</span>'
     if conf >= 0.75:
-        bar, text = STATUS["anomaly"]["color"], "#C24942"
+        bar, text = STATUS["anomaly"]["color"], STATUS["anomaly"]["text"]
     elif conf >= 0.55:
         bar, text = STATUS["needs_review"]["color"], STATUS["needs_review"]["text"]
     else:
@@ -145,7 +145,53 @@ RUN_STEPS = (
 )
 
 
-def running_card(label: str, seen_tools: set[str], elapsed_s: float, finished: bool = False) -> str:
+TOOL_LABEL = {
+    "Canonical_Event_Builder": "Canonical events", "Sequence_Builder": "Sequence builder",
+    "RAG_Preprocessing": "Profile blocks", "DL_Preprocessing": "DL features", "DL_Detection": "Deep-learning detection",
+    "Sequence_Query_Builder": "Query builder", "Knowledge_Agent": "Knowledge agent", "Search_FAISS": "Specification search",
+    "Search_Jira": "Incident search", "Rerank_Evidence": "Evidence rerank", "Expand_Evidence_Context": "Evidence context",
+    "Hybrid_Detector": "Hybrid detector", "LLM_as_a_Judge": "LLM judge", "Auxiliary_Detector_Adapter": "Profile detector",
+    "Fusion_Agent": "Fusion agent", "Guided_DL_Reanalysis_Adapter": "Guided re-analysis", "Display_Results": "Report",
+}
+UNIT_STAGES = ("Sequence_Query_Builder", "Knowledge_Agent", "Hybrid_Detector", "LLM_as_a_Judge", "Fusion_Agent")
+
+
+def run_progress(rows: list[dict[str, Any]], state: dict[str, Any], n_logs: int, n_profiles: int,
+                 elapsed_s: float) -> tuple[float, str]:
+    """Share of the run done (0-1) and the status line, from the live tool journal and the analysis state."""
+    tools_done = {row.get("tool_name") for row in rows if row.get("record_type") == "completed"}
+    if "Display_Results" in tools_done:
+        return 1.0, f"Report written · {elapsed_s:.0f} s"
+    finished = {"completed", "failed"}
+    logs_done = sum(unit.get("status") in finished for unit in (state.get("logs") or {}).values())
+    profiles_done = sum(unit.get("status") in finished for unit in (state.get("non_logs") or {}).values())
+    stage: dict[str, float] = {}
+    for row in rows:
+        unit, tool = row.get("analysis_unit_id"), row.get("tool_name")
+        if unit and tool in UNIT_STAGES:
+            done = row.get("record_type") == "completed"
+            stage[unit] = max(stage.get(unit, 0.0), UNIT_STAGES.index(tool) + (1.0 if done else 0.5))
+    total = max(n_logs + n_profiles, 1)
+    in_progress = sum(min(value, len(UNIT_STAGES) - 1) / len(UNIT_STAGES) for value in stage.values())
+    units_part = min(1.0, max(logs_done + profiles_done, in_progress) / total)
+    prepared = 0.10 if "DL_Detection" in tools_done else (0.04 if rows else 0.0)
+    share = min(0.99, prepared + 0.88 * units_part)
+    last = rows[-1] if rows else {}
+    unit = next((str(row["analysis_unit_id"]) for row in reversed(rows) if row.get("analysis_unit_id")), "")
+    if "DL_Detection" not in tools_done:
+        phase, unit = "Preparation", ""
+    else:
+        phase = "Log sequences" if unit.startswith("seq_") else "Load profiles" if unit.startswith("aux_") else "Review"
+    parts = [phase, TOOL_LABEL.get(str(last.get("tool_name")), str(last.get("tool_name") or "starting"))]
+    if unit:
+        parts.append(unit)
+    parts += [f"logs {min(logs_done, n_logs)}/{n_logs}", f"profiles {min(profiles_done, n_profiles)}/{n_profiles}",
+              f"{elapsed_s:.0f} s"]
+    return share, " · ".join(parts)
+
+
+def progress_card(title: str, label: str, share: float, line: str, seen_tools: set[str], finished: bool = False) -> str:
+    """Running analysis: status line with percentage and gradient bar (as in the original), then the steps."""
     reached = 0
     for index, (_, tools) in enumerate(RUN_STEPS):
         if seen_tools & tools:
@@ -154,9 +200,12 @@ def running_card(label: str, seen_tools: set[str], elapsed_s: float, finished: b
     for index, (name, _) in enumerate(RUN_STEPS):
         state = "done" if finished or index < reached else ("cur" if index == reached else "todo")
         steps.append(f'<div class="mw-step {state}"><i></i>{esc(name)}</div>')
-    return (f'<div class="mw-running"><div class="t">Running analysis</div><div class="s">{esc(label)}</div>'
-            f'{"".join(steps)}<div class="mw-note">{icon("info", 14)} {elapsed_s:.0f}s elapsed · free LLM tiers are '
-            'rate-limited, a unit takes about a minute.</div></div>')
+    mark = icon("check", 14, "#72DBAF") if finished else icon("spinner", 14, ACCENT, cls="mw-spin")
+    return (f'<div class="mw-running"><div class="t">{esc(title)}</div><div class="s">{esc(label)}</div>'
+            f'<div class="mw-progress" style="margin-bottom:18px"><div class="line">{mark}<span>{esc(line)}</span>'
+            f'<span class="p">{share * 100:.0f} %</span></div><div class="bar"><i style="width:{share * 100:.1f}%"></i>'
+            f'</div></div>{"".join(steps)}<div class="mw-note">{icon("info", 14)} Free LLM tiers are rate-limited: a unit '
+            "takes about a minute.</div></div>")
 
 
 # ------------------------------------------------------------------ chat sources

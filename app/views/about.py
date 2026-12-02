@@ -13,23 +13,23 @@ from app.theme import esc, kpi
 PIPELINE_DOT = """
 digraph G {
   graph [rankdir=LR, bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.45", fontname="Helvetica"];
-  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#D3E4F7", fillcolor="#FFFFFF", fontcolor="#0F2438", penwidth=1.2];
-  edge  [color="#93A3B6", arrowsize=0.6, penwidth=1.1];
-  raw   [label="Meter export\\n(JSON)", fillcolor="#F4F7FA"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#2B384B", fillcolor="#151E2C", fontcolor="#DCE4EE", penwidth=1.2];
+  edge  [color="#5E6B7E", arrowsize=0.6, penwidth=1.1];
+  raw   [label="Meter export\\n(JSON)", fillcolor="#1B2636"];
   canon [label="Canonical events\\n+ 20-event sequences"];
-  subgraph cluster_dl { label="Deep-learning branch"; fontsize=10; fontcolor="#6B7C90"; color="#E3E9F0"; style="rounded";
+  subgraph cluster_dl { label="Deep-learning branch"; fontsize=10; fontcolor="#7E8A9C"; color="#232F40"; style="rounded";
     dlp [label="Feature engineering\\n386 features"]; dl [label="LSTM-Transformer\\nautoencoder"]; }
-  subgraph cluster_rag { label="RAG / LLM branch"; fontsize=10; fontcolor="#6B7C90"; color="#E3E9F0"; style="rounded";
+  subgraph cluster_rag { label="RAG / LLM branch"; fontsize=10; fontcolor="#7E8A9C"; color="#232F40"; style="rounded";
     qb [label="Query builder"]; ka [label="Knowledge Agent\\n(LangGraph)"]; det [label="Hybrid detector\\n(LLM)"]; judge [label="LLM-as-a-Judge"]; }
-  kb    [label="Specs + rules\\n(FAISS + BM25)", shape=cylinder, fillcolor="#EAF2FC"];
-  jira  [label="Past incidents\\n(Jira)", shape=cylinder, fillcolor="#EAF2FC"];
-  fusion [label="Fusion Agent", fillcolor="#EAF2FC", color="#0A6BEE"];
-  report [label="Verdict + evidence\\nreport", fillcolor="#F4F7FA"];
+  kb    [label="Specs + rules\\n(FAISS + BM25)", shape=cylinder, fillcolor="#16294A"];
+  jira  [label="Past incidents\\n(Jira)", shape=cylinder, fillcolor="#16294A"];
+  fusion [label="Fusion Agent", fillcolor="#16294A", color="#409FE1"];
+  report [label="Verdict + evidence\\nreport", fillcolor="#1B2636"];
   raw -> canon; canon -> dlp -> dl -> fusion;
   canon -> qb -> ka -> det -> judge -> fusion;
   kb -> ka; jira -> ka;
   fusion -> report;
-  fusion -> ka [style=dashed, label=" guided re-analysis", fontsize=9, fontcolor="#6B7C90"];
+  fusion -> ka [style=dashed, label=" guided re-analysis", fontsize=9, fontcolor="#7E8A9C"];
 }
 """
 

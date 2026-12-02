@@ -168,6 +168,13 @@ class LiveRun:
                 continue
         return rows
 
+    def state(self) -> dict[str, Any]:
+        path = self.run_dir / "shared_memory" / "analysis_state.json"
+        try:
+            return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        except (json.JSONDecodeError, OSError):  # written while we read it
+            return {}
+
     def result(self) -> dict[str, Any] | None:
         if not self.finished():
             return None

@@ -114,7 +114,6 @@ def _top_sequences(logs: pd.DataFrame, threshold: float | None) -> pd.DataFrame:
             "Period": f"{start:%d %b %H:%M} → {end:%d %b %H:%M}" if pd.notna(start) and pd.notna(end) else "—",
             "Main events": dominant_events(row) or "—",
             "DL score": f'{float(row["dl_score"]):.2g}',
-            "× threshold": f'{float(row["dl_score"]) / threshold:,.0f}×' if threshold else "—",
             "Status": STATUS.get(row["display_label"], STATUS["not_analyzed"])["label"],
         })
     return pd.DataFrame(rows)
@@ -161,14 +160,16 @@ def render() -> None:
         supplied = voltage[voltage["Min voltage L1 (V)"] > 50]  # 0 V records are outages, not low voltage
         low = supplied["Min voltage L1 (V)"].min() if not supplied.empty else float("nan")
         volt_text = f'{low:.0f}–{voltage["Max voltage L1 (V)"].max():.0f} V'
-        volt_sub = "L1 min–max under supply · limits 207–253 V"
+        volt_sub = "under supply · limits 207–253"
     st.markdown(
         '<div class="mw-kpis">'
         + kpi("Period", period, span)
         + kpi("Events", f"{len(events):,}", f"{events['log'].nunique() if not events.empty else 0} event logs")
-        + kpi("Power downs", str(power_downs), "event 1 · Standard Event Log")
-        + kpi("Fraud log", str(fraud), "events in the Fraud Event Log")
-        + kpi("Voltage", volt_text, volt_sub)
+        + kpi("Sequences", str(len(logs)), "20 events each, all scored")
+        + kpi("Flagged by DL", str(int((logs["display_label"] == "dl_flagged").sum())), "above the threshold",
+              STATUS["dl_flagged"]["text"])
+        + kpi("Power downs", str(power_downs), f"{fraud} fraud-log event(s)")
+        + kpi("Voltage L1", volt_text, volt_sub)
         + "</div>",
         unsafe_allow_html=True,
     )
@@ -184,7 +185,6 @@ def render() -> None:
             st.markdown("**Most unusual sequences**")
             st.dataframe(table, hide_index=True, width="stretch", column_config={
                 "DL score": st.column_config.TextColumn(help="Reconstruction error of the sequence"),
-                "× threshold": st.column_config.TextColumn(help="How far above the calibrated threshold it is"),
                 "Main events": st.column_config.TextColumn(width="large"),
             })
 

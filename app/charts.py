@@ -7,7 +7,7 @@ from datetime import datetime
 import pandas as pd
 import plotly.graph_objects as go
 
-from .theme import GRID, INK, MUTED, SERIES, STATUS
+from .theme import BAR_COLOR, GRID, HEADING, INK, MUTED, SERIES, STATUS, SURFACE
 
 FONT = dict(family="Manrope, system-ui, sans-serif", size=12, color=INK)
 
@@ -17,10 +17,10 @@ def _layout(fig: go.Figure, *, height: int, title: str | None = None, **kwargs) 
         height=height,
         margin=dict(l=8, r=8, t=40 if title else 8, b=8),
         title=dict(text=title, font=dict(size=14, color=INK), x=0, xanchor="left") if title else None,
-        plot_bgcolor="white",
-        paper_bgcolor="white",
+        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)",
         font=FONT,
-        hoverlabel=dict(bgcolor="white", bordercolor=GRID, font=dict(family=FONT["family"], color=INK)),
+        hoverlabel=dict(bgcolor=SURFACE, bordercolor=GRID, font=dict(family=FONT["family"], color=INK)),
         **kwargs,
     )
     fig.update_xaxes(showgrid=False, linecolor=GRID, tickfont=dict(color=MUTED))
@@ -46,7 +46,7 @@ def event_timeline(events: pd.DataFrame, windows: list[tuple[datetime, datetime,
     fig = go.Figure(
         go.Scatter(
             x=data["timestamp"], y=data["log"], mode="markers",
-            marker=dict(size=8, color=SERIES, opacity=0.75, line=dict(width=1.5, color="white")),
+            marker=dict(size=8, color=SERIES, opacity=0.85, line=dict(width=1.5, color=SURFACE)),
             customdata=data[["code", "event"]],
             hovertemplate="<b>%{customdata[0]} · %{customdata[1]}</b><br>%{y}<br>%{x|%d %b %Y %H:%M:%S}<extra></extra>",
             name="Events",
@@ -96,7 +96,7 @@ def dl_scores(units: pd.DataFrame, threshold: float | None) -> go.Figure:
         fig.add_trace(go.Scatter(
             x=part["x"], y=part["dl_plot"], mode="markers", name=spec["label"],
             marker=dict(size=11 if filled else 9, color=spec["color"], symbol=symbols.get(key, "circle-open"),
-                        line=dict(width=1.5, color="white" if filled else spec["color"])),
+                        line=dict(width=1.5, color=SURFACE if filled else spec["color"])),
             customdata=part[["unit_id", "dl_score", "period"]],
             hovertemplate="<b>%{customdata[0]}</b> %{customdata[2]}<br>DL reconstruction error: "
                           "%{customdata[1]:.3g}<extra></extra>",
@@ -114,7 +114,7 @@ def dl_scores(units: pd.DataFrame, threshold: float | None) -> go.Figure:
 def profile_chart(frame: pd.DataFrame, columns: list[str], windows: list[tuple[datetime, datetime, str]]) -> go.Figure:
     """Load-profile columns over time (one line each, same unit expected), with voltage limits when relevant."""
     fig = go.Figure()
-    palette = ("#257DE0", "#12A6A0", "#8A63D2", "#D9822B")
+    palette = (SERIES, "#45CBC6", "#A98BEA", "#E2A25A")
     for index, column in enumerate(columns[:4]):
         fig.add_trace(go.Scatter(
             x=frame["Clock"], y=frame[column], mode="lines", name=column,
@@ -128,3 +128,34 @@ def profile_chart(frame: pd.DataFrame, columns: list[str], windows: list[tuple[d
     _shade_windows(fig, windows, annotate=False)
     fig.update_layout(legend=dict(orientation="h", y=1.12, x=0, font=dict(size=11)), showlegend=len(columns) > 1)
     return _layout(fig, height=280)
+
+
+# ------------------------------------------------------------------ result charts (original application)
+
+PIE_ORDER = (("anomaly", "Anomaly"), ("needs_review", "To review"), ("non_anomaly", "Non-anomaly"))
+
+
+def verdict_pie(counts: dict[str, int]) -> go.Figure:
+    """Share of the final verdicts, labelled on the slices (colour never carries the meaning alone)."""
+    keys = [(key, name) for key, name in PIE_ORDER if counts.get(key)]
+    fig = go.Figure(go.Pie(
+        labels=[name for _, name in keys], values=[counts[key] for key, _ in keys], sort=False, direction="clockwise",
+        marker=dict(colors=[STATUS[key]["color"] for key, _ in keys], line=dict(color=SURFACE, width=2)),
+        textinfo="label+percent", texttemplate="<b>%{label}</b><br>%{percent:.1%}", textposition="auto",
+        insidetextfont=dict(color="#101927", size=12), outsidetextfont=dict(color=INK, size=12),
+        hovertemplate="%{label}: %{value} unit(s)<extra></extra>",
+    ))
+    return _layout(fig, height=280, showlegend=False)
+
+
+def rules_bar(items: list[tuple[str, int]]) -> go.Figure:
+    """Anomalies per violated requirement (or DL-only), one bar each, value on top."""
+    names = [name for name, _ in items][:8]
+    values = [count for _, count in items][:8]
+    fig = go.Figure(go.Bar(
+        x=names, y=values, marker=dict(color=BAR_COLOR, cornerradius=4), text=values, textposition="outside",
+        textfont=dict(color=HEADING, size=12), hovertemplate="%{x}: %{y} anomaly(ies)<extra></extra>", width=0.45,
+    ))
+    fig.update_yaxes(title_text="anomalies", dtick=1, rangemode="tozero")
+    fig.update_xaxes(title_text="violated requirement")
+    return _layout(fig, height=280, showlegend=False)
