@@ -1,0 +1,5006 @@
+{
+ "analysis_id": "demo_MTR1000000000103",
+ "meter_id": "MTR1000000000103",
+ "meter_type": "MX300",
+ "product": "volta",
+ "status": "partial",
+ "scope": {
+  "total_logs": 21,
+  "selected_logs": 4,
+  "total_non_logs": 116,
+  "selected_non_logs": 2,
+  "selected_non_log_blocks": 2,
+  "dl_preprocessed_logs": 21
+ },
+ "llm": "Ollama on Kaggle GPU · gpt-oss-20b",
+ "dl_threshold": 4.743223233222958,
+ "duration_s": 615.299621,
+ "summary": {
+  "total_units": 137,
+  "total_logs": 21,
+  "total_non_logs": 116,
+  "completed": 6,
+  "pending": 0,
+  "processing": 131,
+  "failed": 0,
+  "anomalies": 4,
+  "anomaly_candidates": 4,
+  "non_anomalies": 2,
+  "needs_review": 0,
+  "without_final_result": 131,
+  "status_counts": {
+   "completed": 6,
+   "phase1_running": 131
+  },
+  "label_counts": {
+   "anomaly": 4,
+   "non_anomaly": 2
+  }
+ },
+ "units": [
+  {
+   "unit_id": "seq_00000",
+   "unit_type": "log",
+   "index": 0,
+   "start": 0,
+   "end": 19,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 25708441600.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-05T02:45:29",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-05T02:45:31",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-05T02:50:28",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-06T02:04:58",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-06T02:05:00",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-06T02:08:32",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-07T02:21:55",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-07T02:21:57",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-07T02:25:47",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-07T08:28:48",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-07T08:28:48",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-07T12:06:00",
+     "log": "Communication Log",
+     "event": "28: Communication start on local interface"
+    },
+    {
+     "timestamp": "2026-01-07T12:06:20",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-07T12:07:30",
+     "log": "Standard Event Log",
+     "event": "200: Configuration locally modified"
+    },
+    {
+     "timestamp": "2026-01-07T12:14:51",
+     "log": "Fraud Event Log",
+     "event": "41: Terminal cover closed"
+    },
+    {
+     "timestamp": "2026-01-07T12:15:21",
+     "log": "Communication Log",
+     "event": "29: Communication end on local interface"
+    },
+    {
+     "timestamp": "2026-01-07T14:07:31",
+     "log": "Standard Event Log",
+     "event": "14: NV memory error"
+    }
+   ],
+   "start_time": "2026-01-05T02:45:29",
+   "end_time": "2026-01-07T14:07:31"
+  },
+  {
+   "unit_id": "seq_00001",
+   "unit_type": "log",
+   "index": 1,
+   "start": 5,
+   "end": 24,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 86819979264.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-06T02:08:32",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-07T02:21:55",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-07T02:21:57",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-07T02:25:47",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-07T08:28:48",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-07T08:28:48",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-07T12:06:00",
+     "log": "Communication Log",
+     "event": "28: Communication start on local interface"
+    },
+    {
+     "timestamp": "2026-01-07T12:06:20",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-07T12:07:30",
+     "log": "Standard Event Log",
+     "event": "200: Configuration locally modified"
+    },
+    {
+     "timestamp": "2026-01-07T12:14:51",
+     "log": "Fraud Event Log",
+     "event": "41: Terminal cover closed"
+    },
+    {
+     "timestamp": "2026-01-07T12:15:21",
+     "log": "Communication Log",
+     "event": "29: Communication end on local interface"
+    },
+    {
+     "timestamp": "2026-01-07T14:07:31",
+     "log": "Standard Event Log",
+     "event": "14: NV memory error"
+    },
+    {
+     "timestamp": "2026-01-07T14:07:37",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-07T14:22:31",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-08T02:40:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    }
+   ],
+   "start_time": "2026-01-06T02:08:32",
+   "end_time": "2026-01-08T02:40:48"
+  },
+  {
+   "unit_id": "seq_00002",
+   "unit_type": "log",
+   "index": 2,
+   "start": 10,
+   "end": 29,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 86819987456.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-07T08:08:14",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-07T08:28:48",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-07T08:28:48",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-07T12:06:00",
+     "log": "Communication Log",
+     "event": "28: Communication start on local interface"
+    },
+    {
+     "timestamp": "2026-01-07T12:06:20",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-07T12:07:30",
+     "log": "Standard Event Log",
+     "event": "200: Configuration locally modified"
+    },
+    {
+     "timestamp": "2026-01-07T12:14:51",
+     "log": "Fraud Event Log",
+     "event": "41: Terminal cover closed"
+    },
+    {
+     "timestamp": "2026-01-07T12:15:21",
+     "log": "Communication Log",
+     "event": "29: Communication end on local interface"
+    },
+    {
+     "timestamp": "2026-01-07T14:07:31",
+     "log": "Standard Event Log",
+     "event": "14: NV memory error"
+    },
+    {
+     "timestamp": "2026-01-07T14:07:37",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-07T14:22:31",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-08T02:40:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    }
+   ],
+   "start_time": "2026-01-07T08:08:14",
+   "end_time": "2026-01-08T20:16:15"
+  },
+  {
+   "unit_id": "seq_00003",
+   "unit_type": "log",
+   "index": 3,
+   "start": 15,
+   "end": 34,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 86819987456.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-07T12:06:20",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-07T12:07:30",
+     "log": "Standard Event Log",
+     "event": "200: Configuration locally modified"
+    },
+    {
+     "timestamp": "2026-01-07T12:14:51",
+     "log": "Fraud Event Log",
+     "event": "41: Terminal cover closed"
+    },
+    {
+     "timestamp": "2026-01-07T12:15:21",
+     "log": "Communication Log",
+     "event": "29: Communication end on local interface"
+    },
+    {
+     "timestamp": "2026-01-07T14:07:31",
+     "log": "Standard Event Log",
+     "event": "14: NV memory error"
+    },
+    {
+     "timestamp": "2026-01-07T14:07:37",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-07T14:22:31",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-08T02:40:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-09T02:50:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-09T02:50:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-09T02:54:08",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:37",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:39",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    }
+   ],
+   "start_time": "2026-01-07T12:06:20",
+   "end_time": "2026-01-10T02:12:39"
+  },
+  {
+   "unit_id": "seq_00004",
+   "unit_type": "log",
+   "index": 4,
+   "start": 20,
+   "end": 39,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 61111549952.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-07T14:07:37",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-07T14:22:31",
+     "log": "Standard Event Log",
+     "event": "15: Watchdog error"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-08T02:38:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-08T02:40:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-09T02:50:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-09T02:50:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-09T02:54:08",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:37",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:39",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-10T02:14:32",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:45",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:47",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-11T02:18:57",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-12T02:29:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    }
+   ],
+   "start_time": "2026-01-07T14:07:37",
+   "end_time": "2026-01-12T02:29:33"
+  },
+  {
+   "unit_id": "seq_00005",
+   "unit_type": "log",
+   "index": 5,
+   "start": 25,
+   "end": 44,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.3635847866535187,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-08T19:55:46",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-08T20:16:15",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-09T02:50:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-09T02:50:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-09T02:54:08",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:37",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:39",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-10T02:14:32",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:45",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:47",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-11T02:18:57",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-12T02:29:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-12T02:29:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-12T02:31:22",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:08",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:10",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-13T02:11:55",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    }
+   ],
+   "start_time": "2026-01-08T19:55:46",
+   "end_time": "2026-01-13T02:11:55"
+  },
+  {
+   "unit_id": "seq_00006",
+   "unit_type": "log",
+   "index": 6,
+   "start": 30,
+   "end": 49,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.21424144506454468,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-09T02:50:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-09T02:50:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-09T02:54:08",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:37",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-10T02:12:39",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-10T02:14:32",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:45",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:47",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-11T02:18:57",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-12T02:29:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-12T02:29:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-12T02:31:22",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:08",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:10",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-13T02:11:55",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-14T02:22:06",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-14T02:22:08",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-14T02:26:41",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    }
+   ],
+   "start_time": "2026-01-09T02:50:42",
+   "end_time": "2026-01-15T02:31:44"
+  },
+  {
+   "unit_id": "seq_00007",
+   "unit_type": "log",
+   "index": 7,
+   "start": 35,
+   "end": 54,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.2688351571559906,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-10T02:14:32",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:45",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-11T02:16:47",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-11T02:18:57",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-12T02:29:33",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-12T02:29:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-12T02:31:22",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:08",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:10",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-13T02:11:55",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-14T02:22:06",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-14T02:22:08",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-14T02:26:41",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-15T02:33:13",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-16T02:47:38",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    }
+   ],
+   "start_time": "2026-01-10T02:14:32",
+   "end_time": "2026-01-16T21:38:39"
+  },
+  {
+   "unit_id": "seq_00008",
+   "unit_type": "log",
+   "index": 8,
+   "start": 40,
+   "end": 59,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.38345977663993835,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-12T02:29:35",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-12T02:31:22",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:08",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-13T02:09:10",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-13T02:11:55",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-14T02:22:06",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-14T02:22:08",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-14T02:26:41",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-15T02:33:13",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-16T02:47:38",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-17T02:16:47",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    }
+   ],
+   "start_time": "2026-01-12T02:29:35",
+   "end_time": "2026-01-17T02:16:47"
+  },
+  {
+   "unit_id": "seq_00009",
+   "unit_type": "log",
+   "index": 9,
+   "start": 45,
+   "end": 64,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.5011196732521057,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-14T02:22:06",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-14T02:22:08",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-14T02:26:41",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:42",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-15T02:31:44",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-15T02:33:13",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-16T02:47:38",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-17T02:16:47",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-17T02:16:49",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-17T02:21:34",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    }
+   ],
+   "start_time": "2026-01-14T02:22:06",
+   "end_time": "2026-01-17T20:49:02"
+  },
+  {
+   "unit_id": "seq_00010",
+   "unit_type": "log",
+   "index": 10,
+   "start": 50,
+   "end": 69,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.5662407875061035,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-15T02:33:13",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T02:45:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-16T02:47:38",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-17T02:16:47",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-17T02:16:49",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-17T02:21:34",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:15",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:17",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-18T02:37:39",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    }
+   ],
+   "start_time": "2026-01-15T02:33:13",
+   "end_time": "2026-01-18T02:37:39"
+  },
+  {
+   "unit_id": "seq_00011",
+   "unit_type": "log",
+   "index": 11,
+   "start": 55,
+   "end": 74,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.6702150106430054,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-16T21:38:39",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-16T21:52:46",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-17T02:16:47",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-17T02:16:49",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-17T02:21:34",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:15",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:17",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-18T02:37:39",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    }
+   ],
+   "start_time": "2026-01-16T21:38:39",
+   "end_time": "2026-01-18T13:28:50"
+  },
+  {
+   "unit_id": "seq_00012",
+   "unit_type": "log",
+   "index": 12,
+   "start": 60,
+   "end": 79,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 0.578048050403595,
+   "dl_is_anomaly": false,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-17T02:16:49",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-17T02:21:34",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-17T20:49:02",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:15",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:17",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-18T02:37:39",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-19T02:42:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-19T02:42:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-19T02:43:31",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:02",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:04",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    }
+   ],
+   "start_time": "2026-01-17T02:16:49",
+   "end_time": "2026-01-20T02:43:04"
+  },
+  {
+   "unit_id": "seq_00013",
+   "unit_type": "log",
+   "index": 13,
+   "start": 65,
+   "end": 84,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 54280699904.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-17T21:00:47",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:15",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-18T02:34:17",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-18T02:37:39",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-19T02:42:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-19T02:42:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-19T02:43:31",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:02",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:04",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-20T02:45:25",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:08",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:09",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:38",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:39",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    }
+   ],
+   "start_time": "2026-01-17T21:00:47",
+   "end_time": "2026-01-20T14:09:39"
+  },
+  {
+   "unit_id": "seq_00014",
+   "unit_type": "log",
+   "index": 14,
+   "start": 70,
+   "end": 89,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 119436632064.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-18T13:14:59",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-18T13:28:50",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-19T02:42:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-19T02:42:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-19T02:43:31",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:02",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:04",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-20T02:45:25",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:08",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:09",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:38",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:39",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:10:31",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:10:32",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:12:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    }
+   ],
+   "start_time": "2026-01-18T13:14:59",
+   "end_time": "2026-01-20T14:12:15"
+  },
+  {
+   "unit_id": "seq_00015",
+   "unit_type": "log",
+   "index": 15,
+   "start": 75,
+   "end": 94,
+   "source": "logs",
+   "final_label": "anomaly",
+   "processing_status": "completed",
+   "confidence": 0.9,
+   "reason": "DL and RAG agree on anomaly with sufficient confidence and knowledge.",
+   "candidates": [
+    "Excessive authentication failures within one hour"
+   ],
+   "candidate_details": [
+    {
+     "title": "Excessive authentication failures within one hour",
+     "issue_type": "spec_violation",
+     "rule": "VOLTA-REQ-SEC-01"
+    }
+   ],
+   "evidence": "dl_detection_results.jsonl",
+   "evidence_refs": [
+    "dl_detection_results.jsonl"
+   ],
+   "time": "",
+   "dl_score": 189982457856.0,
+   "dl_is_anomaly": true,
+   "iterations": 4,
+   "events": [
+    {
+     "timestamp": "2026-01-19T02:42:24",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-19T02:42:26",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-19T02:43:31",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:02",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T02:43:04",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-20T02:45:25",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:08",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:09",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:38",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:39",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:10:31",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:10:32",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:12:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:12:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:13",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:14",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:52",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:53",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    }
+   ],
+   "start_time": "2026-01-19T02:42:24",
+   "end_time": "2026-01-20T14:13:53"
+  },
+  {
+   "unit_id": "seq_00016",
+   "unit_type": "log",
+   "index": 16,
+   "start": 80,
+   "end": 99,
+   "source": "logs",
+   "final_label": "anomaly",
+   "processing_status": "completed",
+   "confidence": 0.9,
+   "reason": "The supplied DL and RAG results agree with sufficient confidence and knowledge.",
+   "candidates": [
+    "Excessive authentication failures within one hour"
+   ],
+   "candidate_details": [
+    {
+     "title": "Excessive authentication failures within one hour",
+     "issue_type": "spec_violation",
+     "rule": "VOLTA-REQ-SEC-01"
+    }
+   ],
+   "evidence": "dl_detection_results.jsonl",
+   "evidence_refs": [
+    "dl_detection_results.jsonl"
+   ],
+   "time": "",
+   "dl_score": 244263157760.0,
+   "dl_is_anomaly": true,
+   "iterations": 3,
+   "events": [
+    {
+     "timestamp": "2026-01-20T02:45:25",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:08",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:09",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:38",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:09:39",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:10:31",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:10:32",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:12:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:12:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:13",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:14",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:52",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:53",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:14",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:15",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:45",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:46",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-21T02:06:29",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    }
+   ],
+   "start_time": "2026-01-20T02:45:25",
+   "end_time": "2026-01-21T02:06:29"
+  },
+  {
+   "unit_id": "seq_00017",
+   "unit_type": "log",
+   "index": 17,
+   "start": 85,
+   "end": 104,
+   "source": "logs",
+   "final_label": "anomaly",
+   "processing_status": "completed",
+   "confidence": 0.9,
+   "reason": "DL and RAG agree on anomaly with sufficient confidence and knowledge.",
+   "candidates": [
+    "Unclosed remote communication session"
+   ],
+   "candidate_details": [
+    {
+     "title": "Unclosed remote communication session",
+     "issue_type": "spec_violation",
+     "rule": "VOLTA-REQ-COM-01"
+    }
+   ],
+   "evidence": "dl_detection_results.jsonl",
+   "evidence_refs": [
+    "dl_detection_results.jsonl"
+   ],
+   "time": "",
+   "dl_score": 202949722112.0,
+   "dl_is_anomaly": true,
+   "iterations": 2,
+   "events": [
+    {
+     "timestamp": "2026-01-20T14:10:31",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:10:32",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:11:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:12:15",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:12:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:13",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:14",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:52",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:53",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:14",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:15",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:45",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:46",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-21T02:06:29",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-21T02:06:31",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-21T02:08:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-21T14:21:51",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-21T14:23:51",
+     "log": "Fraud Event Log",
+     "event": "42: Strong DC field detected"
+    },
+    {
+     "timestamp": "2026-01-22T02:33:52",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    }
+   ],
+   "start_time": "2026-01-20T14:10:31",
+   "end_time": "2026-01-22T02:33:52"
+  },
+  {
+   "unit_id": "seq_00018",
+   "unit_type": "log",
+   "index": 18,
+   "start": 90,
+   "end": 109,
+   "source": "logs",
+   "final_label": "anomaly",
+   "processing_status": "completed",
+   "confidence": 0.9,
+   "reason": "DL and RAG agree on anomaly with sufficient confidence and knowledge.",
+   "candidates": [
+    "Concurrent Power Down and Grid Failure Events"
+   ],
+   "candidate_details": [
+    {
+     "title": "Concurrent Power Down and Grid Failure Events",
+     "issue_type": "event_sequence",
+     "rule": "VOLTA-REQ-PWR-01"
+    }
+   ],
+   "evidence": "dl_detection_results.jsonl",
+   "evidence_refs": [
+    "dl_detection_results.jsonl"
+   ],
+   "time": "",
+   "dl_score": 137793814528.0,
+   "dl_is_anomaly": true,
+   "iterations": 2,
+   "events": [
+    {
+     "timestamp": "2026-01-20T14:12:16",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:13",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:14",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:52",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:13:53",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:14",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:15",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:45",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:46",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-21T02:06:29",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-21T02:06:31",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-21T02:08:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-21T14:21:51",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-21T14:23:51",
+     "log": "Fraud Event Log",
+     "event": "42: Strong DC field detected"
+    },
+    {
+     "timestamp": "2026-01-22T02:33:52",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-22T02:33:54",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-22T02:37:24",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    }
+   ],
+   "start_time": "2026-01-20T14:12:16",
+   "end_time": "2026-01-22T21:22:08"
+  },
+  {
+   "unit_id": "seq_00019",
+   "unit_type": "log",
+   "index": 19,
+   "start": 95,
+   "end": 114,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 67247976448.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-20T14:14:14",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:15",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:45",
+     "log": "Fraud Event Log",
+     "event": "46: Association authentication failure"
+    },
+    {
+     "timestamp": "2026-01-20T14:14:46",
+     "log": "Security Event Log",
+     "event": "226: Authentication failure"
+    },
+    {
+     "timestamp": "2026-01-21T02:06:29",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-21T02:06:31",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-21T02:08:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-21T14:21:51",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-21T14:23:51",
+     "log": "Fraud Event Log",
+     "event": "42: Strong DC field detected"
+    },
+    {
+     "timestamp": "2026-01-22T02:33:52",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-22T02:33:54",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-22T02:37:24",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-22T21:34:08",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-22T21:34:08",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-23T02:01:39",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-23T02:01:41",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-23T02:06:24",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    }
+   ],
+   "start_time": "2026-01-20T14:14:14",
+   "end_time": "2026-01-23T02:06:24"
+  },
+  {
+   "unit_id": "seq_00020",
+   "unit_type": "log",
+   "index": 20,
+   "start": 100,
+   "end": 119,
+   "source": "logs",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": 26365825024.0,
+   "dl_is_anomaly": true,
+   "iterations": 1,
+   "events": [
+    {
+     "timestamp": "2026-01-21T02:06:31",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-21T02:08:48",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-21T14:21:51",
+     "log": "Fraud Event Log",
+     "event": "40: Terminal cover removed"
+    },
+    {
+     "timestamp": "2026-01-21T14:23:51",
+     "log": "Fraud Event Log",
+     "event": "42: Strong DC field detected"
+    },
+    {
+     "timestamp": "2026-01-22T02:33:52",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-22T02:33:54",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-22T02:37:24",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Standard Event Log",
+     "event": "1: Power Down"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Standard Event Log",
+     "event": "21: Power failure grid"
+    },
+    {
+     "timestamp": "2026-01-22T21:22:08",
+     "log": "Power Quality Log",
+     "event": "82: Missing voltage L1"
+    },
+    {
+     "timestamp": "2026-01-22T21:34:08",
+     "log": "Standard Event Log",
+     "event": "2: Power Up"
+    },
+    {
+     "timestamp": "2026-01-22T21:34:08",
+     "log": "Power Quality Log",
+     "event": "85: Voltage L1 normal"
+    },
+    {
+     "timestamp": "2026-01-23T02:01:39",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-23T02:01:41",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-23T02:06:24",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-23T06:21:51",
+     "log": "Fraud Event Log",
+     "event": "43: No strong DC field anymore"
+    },
+    {
+     "timestamp": "2026-01-24T02:18:49",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    },
+    {
+     "timestamp": "2026-01-24T02:18:51",
+     "log": "Security Event Log",
+     "event": "225: Successful authentication"
+    },
+    {
+     "timestamp": "2026-01-24T02:23:31",
+     "log": "Communication Log",
+     "event": "31: Communication end on remote interface"
+    },
+    {
+     "timestamp": "2026-01-25T02:34:20",
+     "log": "Communication Log",
+     "event": "30: Communication start on remote interface"
+    }
+   ],
+   "start_time": "2026-01-21T02:06:31",
+   "end_time": "2026-01-25T02:34:20"
+  },
+  {
+   "unit_id": "aux_63030e6a488c_0000",
+   "unit_type": "non_log",
+   "index": 0,
+   "start": 0,
+   "end": 19,
+   "source": "Load Profile With Period 2",
+   "final_label": "non_anomaly",
+   "processing_status": "completed",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_9fbda50bd9f7_0000",
+   "unit_type": "non_log",
+   "index": 0,
+   "start": 0,
+   "end": 19,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_30973bc6bd72_0000",
+   "unit_type": "non_log",
+   "index": 0,
+   "start": 0,
+   "end": 19,
+   "source": "Load Profile With Period 3",
+   "final_label": "non_anomaly",
+   "processing_status": "completed",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c415c8c55999_0001",
+   "unit_type": "non_log",
+   "index": 1,
+   "start": 20,
+   "end": 20,
+   "source": "Load Profile With Period 2",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_03d4fdf643a2_0001",
+   "unit_type": "non_log",
+   "index": 1,
+   "start": 20,
+   "end": 39,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_1b274a8d6d0f_0001",
+   "unit_type": "non_log",
+   "index": 1,
+   "start": 20,
+   "end": 39,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_234a7124b22a_0002",
+   "unit_type": "non_log",
+   "index": 2,
+   "start": 40,
+   "end": 59,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_2803f7750ffb_0002",
+   "unit_type": "non_log",
+   "index": 2,
+   "start": 40,
+   "end": 59,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_a8b915f67d9e_0003",
+   "unit_type": "non_log",
+   "index": 3,
+   "start": 60,
+   "end": 79,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_e0e605c8f985_0003",
+   "unit_type": "non_log",
+   "index": 3,
+   "start": 60,
+   "end": 79,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_5c0467f62525_0004",
+   "unit_type": "non_log",
+   "index": 4,
+   "start": 80,
+   "end": 99,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_de3b1560966a_0004",
+   "unit_type": "non_log",
+   "index": 4,
+   "start": 80,
+   "end": 99,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_451acddfe073_0005",
+   "unit_type": "non_log",
+   "index": 5,
+   "start": 100,
+   "end": 119,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_adf2a666798a_0005",
+   "unit_type": "non_log",
+   "index": 5,
+   "start": 100,
+   "end": 119,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_dc8bb5295290_0006",
+   "unit_type": "non_log",
+   "index": 6,
+   "start": 120,
+   "end": 139,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_88b755ec7b16_0006",
+   "unit_type": "non_log",
+   "index": 6,
+   "start": 120,
+   "end": 139,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_89848185f33f_0007",
+   "unit_type": "non_log",
+   "index": 7,
+   "start": 140,
+   "end": 159,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_f1d7178ffc83_0007",
+   "unit_type": "non_log",
+   "index": 7,
+   "start": 140,
+   "end": 159,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c60de06080b2_0008",
+   "unit_type": "non_log",
+   "index": 8,
+   "start": 160,
+   "end": 179,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c8dcc6ec595d_0008",
+   "unit_type": "non_log",
+   "index": 8,
+   "start": 160,
+   "end": 179,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_f8a6a11dee0d_0009",
+   "unit_type": "non_log",
+   "index": 9,
+   "start": 180,
+   "end": 199,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_8d580dafc15f_0009",
+   "unit_type": "non_log",
+   "index": 9,
+   "start": 180,
+   "end": 199,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_4ddf13e6b76c_0010",
+   "unit_type": "non_log",
+   "index": 10,
+   "start": 200,
+   "end": 219,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_70c9940436a7_0010",
+   "unit_type": "non_log",
+   "index": 10,
+   "start": 200,
+   "end": 219,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_e3af2ac8fa67_0011",
+   "unit_type": "non_log",
+   "index": 11,
+   "start": 220,
+   "end": 239,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_cd5303117aef_0011",
+   "unit_type": "non_log",
+   "index": 11,
+   "start": 220,
+   "end": 239,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_83992b537e19_0012",
+   "unit_type": "non_log",
+   "index": 12,
+   "start": 240,
+   "end": 259,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_a5d98a3f924b_0012",
+   "unit_type": "non_log",
+   "index": 12,
+   "start": 240,
+   "end": 251,
+   "source": "Load Profile With Period 3",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_a39aa89e7a43_0013",
+   "unit_type": "non_log",
+   "index": 13,
+   "start": 260,
+   "end": 279,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_207955684b3f_0014",
+   "unit_type": "non_log",
+   "index": 14,
+   "start": 280,
+   "end": 299,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_4442b94a86ac_0015",
+   "unit_type": "non_log",
+   "index": 15,
+   "start": 300,
+   "end": 319,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_5a953190e680_0016",
+   "unit_type": "non_log",
+   "index": 16,
+   "start": 320,
+   "end": 339,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_51b4906c4d96_0017",
+   "unit_type": "non_log",
+   "index": 17,
+   "start": 340,
+   "end": 359,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_ec65e036533c_0018",
+   "unit_type": "non_log",
+   "index": 18,
+   "start": 360,
+   "end": 379,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_65ea499b7325_0019",
+   "unit_type": "non_log",
+   "index": 19,
+   "start": 380,
+   "end": 399,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_b32b72bdcce3_0020",
+   "unit_type": "non_log",
+   "index": 20,
+   "start": 400,
+   "end": 419,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_1a09e8bdc21b_0021",
+   "unit_type": "non_log",
+   "index": 21,
+   "start": 420,
+   "end": 439,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c26d8c05ae89_0022",
+   "unit_type": "non_log",
+   "index": 22,
+   "start": 440,
+   "end": 459,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_115f5f9c5840_0023",
+   "unit_type": "non_log",
+   "index": 23,
+   "start": 460,
+   "end": 479,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_5cc8b9426b7a_0024",
+   "unit_type": "non_log",
+   "index": 24,
+   "start": 480,
+   "end": 499,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_5fe0a11dea68_0025",
+   "unit_type": "non_log",
+   "index": 25,
+   "start": 500,
+   "end": 519,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_319a3326c5a6_0026",
+   "unit_type": "non_log",
+   "index": 26,
+   "start": 520,
+   "end": 539,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_91965e6e8245_0027",
+   "unit_type": "non_log",
+   "index": 27,
+   "start": 540,
+   "end": 559,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_a4d84510e6cc_0028",
+   "unit_type": "non_log",
+   "index": 28,
+   "start": 560,
+   "end": 579,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_35c6a140dadb_0029",
+   "unit_type": "non_log",
+   "index": 29,
+   "start": 580,
+   "end": 599,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_abb163a9a5d0_0030",
+   "unit_type": "non_log",
+   "index": 30,
+   "start": 600,
+   "end": 619,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_2440d24255a5_0031",
+   "unit_type": "non_log",
+   "index": 31,
+   "start": 620,
+   "end": 639,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_20a844f1e9fc_0032",
+   "unit_type": "non_log",
+   "index": 32,
+   "start": 640,
+   "end": 659,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_0d9d4eb63346_0033",
+   "unit_type": "non_log",
+   "index": 33,
+   "start": 660,
+   "end": 679,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_72aa442dbafb_0034",
+   "unit_type": "non_log",
+   "index": 34,
+   "start": 680,
+   "end": 699,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_f9a31b52e567_0035",
+   "unit_type": "non_log",
+   "index": 35,
+   "start": 700,
+   "end": 719,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_b40054a1c4bb_0036",
+   "unit_type": "non_log",
+   "index": 36,
+   "start": 720,
+   "end": 739,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_00f94eb7110e_0037",
+   "unit_type": "non_log",
+   "index": 37,
+   "start": 740,
+   "end": 759,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_68a246230a46_0038",
+   "unit_type": "non_log",
+   "index": 38,
+   "start": 760,
+   "end": 779,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_31b01118ca20_0039",
+   "unit_type": "non_log",
+   "index": 39,
+   "start": 780,
+   "end": 799,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_e33be2f3bd4f_0040",
+   "unit_type": "non_log",
+   "index": 40,
+   "start": 800,
+   "end": 819,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_a03d8178e34b_0041",
+   "unit_type": "non_log",
+   "index": 41,
+   "start": 820,
+   "end": 839,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_7ed5e12c4865_0042",
+   "unit_type": "non_log",
+   "index": 42,
+   "start": 840,
+   "end": 859,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_ac9a0778116c_0043",
+   "unit_type": "non_log",
+   "index": 43,
+   "start": 860,
+   "end": 879,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_22fecfc1ff84_0044",
+   "unit_type": "non_log",
+   "index": 44,
+   "start": 880,
+   "end": 899,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_59c039838ff1_0045",
+   "unit_type": "non_log",
+   "index": 45,
+   "start": 900,
+   "end": 919,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_d5544c2e486a_0046",
+   "unit_type": "non_log",
+   "index": 46,
+   "start": 920,
+   "end": 939,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_8341afa7fdc6_0047",
+   "unit_type": "non_log",
+   "index": 47,
+   "start": 940,
+   "end": 959,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_4bb4255e8d96_0048",
+   "unit_type": "non_log",
+   "index": 48,
+   "start": 960,
+   "end": 979,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_bfd769f2d6a3_0049",
+   "unit_type": "non_log",
+   "index": 49,
+   "start": 980,
+   "end": 999,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_e317151787ce_0050",
+   "unit_type": "non_log",
+   "index": 50,
+   "start": 1000,
+   "end": 1019,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_3c7fe0166ca7_0051",
+   "unit_type": "non_log",
+   "index": 51,
+   "start": 1020,
+   "end": 1039,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_b004cf2f9d37_0052",
+   "unit_type": "non_log",
+   "index": 52,
+   "start": 1040,
+   "end": 1059,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_4a981da15b1d_0053",
+   "unit_type": "non_log",
+   "index": 53,
+   "start": 1060,
+   "end": 1079,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_749703a3430c_0054",
+   "unit_type": "non_log",
+   "index": 54,
+   "start": 1080,
+   "end": 1099,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_5d9582069f83_0055",
+   "unit_type": "non_log",
+   "index": 55,
+   "start": 1100,
+   "end": 1119,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_8a4e7e172c92_0056",
+   "unit_type": "non_log",
+   "index": 56,
+   "start": 1120,
+   "end": 1139,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_da392f1195de_0057",
+   "unit_type": "non_log",
+   "index": 57,
+   "start": 1140,
+   "end": 1159,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_4bd5f45c9c6e_0058",
+   "unit_type": "non_log",
+   "index": 58,
+   "start": 1160,
+   "end": 1179,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_e50e64ddecea_0059",
+   "unit_type": "non_log",
+   "index": 59,
+   "start": 1180,
+   "end": 1199,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_afd08683adc7_0060",
+   "unit_type": "non_log",
+   "index": 60,
+   "start": 1200,
+   "end": 1219,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_cf018af27d1b_0061",
+   "unit_type": "non_log",
+   "index": 61,
+   "start": 1220,
+   "end": 1239,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_a6e0b58d7a4d_0062",
+   "unit_type": "non_log",
+   "index": 62,
+   "start": 1240,
+   "end": 1259,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_27564a3935b2_0063",
+   "unit_type": "non_log",
+   "index": 63,
+   "start": 1260,
+   "end": 1279,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_58796cf42e0e_0064",
+   "unit_type": "non_log",
+   "index": 64,
+   "start": 1280,
+   "end": 1299,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_584ce4726df6_0065",
+   "unit_type": "non_log",
+   "index": 65,
+   "start": 1300,
+   "end": 1319,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_ac31c13ccb72_0066",
+   "unit_type": "non_log",
+   "index": 66,
+   "start": 1320,
+   "end": 1339,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_3ac8bb8fd2d2_0067",
+   "unit_type": "non_log",
+   "index": 67,
+   "start": 1340,
+   "end": 1359,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_eef7b18a27ae_0068",
+   "unit_type": "non_log",
+   "index": 68,
+   "start": 1360,
+   "end": 1379,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_18dac440d547_0069",
+   "unit_type": "non_log",
+   "index": 69,
+   "start": 1380,
+   "end": 1399,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_dbd4add4f719_0070",
+   "unit_type": "non_log",
+   "index": 70,
+   "start": 1400,
+   "end": 1419,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_6a3f092a212d_0071",
+   "unit_type": "non_log",
+   "index": 71,
+   "start": 1420,
+   "end": 1439,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_a63b4498dd37_0072",
+   "unit_type": "non_log",
+   "index": 72,
+   "start": 1440,
+   "end": 1459,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_654f4def87e1_0073",
+   "unit_type": "non_log",
+   "index": 73,
+   "start": 1460,
+   "end": 1479,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_594f8c1605a8_0074",
+   "unit_type": "non_log",
+   "index": 74,
+   "start": 1480,
+   "end": 1499,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c571cafad095_0075",
+   "unit_type": "non_log",
+   "index": 75,
+   "start": 1500,
+   "end": 1519,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_fd484860f933_0076",
+   "unit_type": "non_log",
+   "index": 76,
+   "start": 1520,
+   "end": 1539,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_24964196d284_0077",
+   "unit_type": "non_log",
+   "index": 77,
+   "start": 1540,
+   "end": 1559,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_b2de63ce7155_0078",
+   "unit_type": "non_log",
+   "index": 78,
+   "start": 1560,
+   "end": 1579,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_ff51118ae564_0079",
+   "unit_type": "non_log",
+   "index": 79,
+   "start": 1580,
+   "end": 1599,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_1fe1db3777d3_0080",
+   "unit_type": "non_log",
+   "index": 80,
+   "start": 1600,
+   "end": 1619,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_397c24678831_0081",
+   "unit_type": "non_log",
+   "index": 81,
+   "start": 1620,
+   "end": 1639,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_27fd0c6f3938_0082",
+   "unit_type": "non_log",
+   "index": 82,
+   "start": 1640,
+   "end": 1659,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c5ae764180d5_0083",
+   "unit_type": "non_log",
+   "index": 83,
+   "start": 1660,
+   "end": 1679,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_b069fd8eb1e0_0084",
+   "unit_type": "non_log",
+   "index": 84,
+   "start": 1680,
+   "end": 1699,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_563cfca18969_0085",
+   "unit_type": "non_log",
+   "index": 85,
+   "start": 1700,
+   "end": 1719,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_bea1e0fa5830_0086",
+   "unit_type": "non_log",
+   "index": 86,
+   "start": 1720,
+   "end": 1739,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_00b07f0b04b2_0087",
+   "unit_type": "non_log",
+   "index": 87,
+   "start": 1740,
+   "end": 1759,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_2030762af77d_0088",
+   "unit_type": "non_log",
+   "index": 88,
+   "start": 1760,
+   "end": 1779,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_20b713a2dcb8_0089",
+   "unit_type": "non_log",
+   "index": 89,
+   "start": 1780,
+   "end": 1799,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c9f5e4e27a65_0090",
+   "unit_type": "non_log",
+   "index": 90,
+   "start": 1800,
+   "end": 1819,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_ac415afa4c39_0091",
+   "unit_type": "non_log",
+   "index": 91,
+   "start": 1820,
+   "end": 1839,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_2d5b0b3e12ff_0092",
+   "unit_type": "non_log",
+   "index": 92,
+   "start": 1840,
+   "end": 1859,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_3273324a32c6_0093",
+   "unit_type": "non_log",
+   "index": 93,
+   "start": 1860,
+   "end": 1879,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_595f4a622e07_0094",
+   "unit_type": "non_log",
+   "index": 94,
+   "start": 1880,
+   "end": 1899,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_bec338fd56a9_0095",
+   "unit_type": "non_log",
+   "index": 95,
+   "start": 1900,
+   "end": 1919,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_d02fc4f2053b_0096",
+   "unit_type": "non_log",
+   "index": 96,
+   "start": 1920,
+   "end": 1939,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_c5a5d63f84d0_0097",
+   "unit_type": "non_log",
+   "index": 97,
+   "start": 1940,
+   "end": 1959,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_0768e7c10f6a_0098",
+   "unit_type": "non_log",
+   "index": 98,
+   "start": 1960,
+   "end": 1979,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_45afc517d6f3_0099",
+   "unit_type": "non_log",
+   "index": 99,
+   "start": 1980,
+   "end": 1999,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  },
+  {
+   "unit_id": "aux_6d6d3bc5b635_0100",
+   "unit_type": "non_log",
+   "index": 100,
+   "start": 2000,
+   "end": 2015,
+   "source": "Load Profile With Period 1",
+   "final_label": null,
+   "processing_status": "phase1_running",
+   "confidence": null,
+   "reason": "",
+   "candidates": [],
+   "candidate_details": [],
+   "evidence": "",
+   "evidence_refs": [],
+   "time": "",
+   "dl_score": null,
+   "dl_is_anomaly": null,
+   "iterations": 1
+  }
+ ]
+}

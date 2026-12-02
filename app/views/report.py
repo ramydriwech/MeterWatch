@@ -355,33 +355,54 @@ def _panel(meter: dict, record: dict, row: pd.Series, info: dict) -> None:
 
 # ------------------------------------------------------------------ ground truth (synthetic examples only)
 
-def _truth_check(truth: list[dict], found: pd.DataFrame, units: pd.DataFrame) -> pd.DataFrame:
-    logs = units[units["unit_type"] == "log"]
-    starts = pd.to_datetime(logs["start_time"], errors="coerce")
-    ends = pd.to_datetime(logs["end_time"], errors="coerce")
+def _valid_span(row: pd.Series) -> tuple[pd.Timestamp, pd.Timestamp] | None:
+    """Time span of a log unit from its validly stamped events (a reset clock stamps events in 2000)."""
+    stamps = pd.to_datetime(pd.Series([e.get("timestamp") for e in _list(row.get("events"))]), errors="coerce")
+    stamps = stamps[stamps.dt.year >= 2015]
+    return (stamps.min(), stamps.max()) if len(stamps) else None
+
+
+def _truth_check(truth: list[dict], found: pd.DataFrame, units: pd.DataFrame, record: dict) -> pd.DataFrame:
+    """Each injected anomaly against the analysis: Found (same requirement cited), Overlapping finding (same period,
+    other requirement), Sent to review, Missed (reviewed as normal), Flagged by DL but not reviewed, or out of scope."""
     rows = []
     for item in truth:
         try:
-            t0 = datetime.strptime(item["start"], "%d/%m/%Y %H:%M:%S")
-            t1 = datetime.strptime(item["end"], "%d/%m/%Y %H:%M:%S")
+            t0 = pd.Timestamp(datetime.strptime(item["start"], "%d/%m/%Y %H:%M:%S"))
+            t1 = pd.Timestamp(datetime.strptime(item["end"], "%d/%m/%Y %H:%M:%S"))
         except (KeyError, ValueError):
             t0 = t1 = None
-        status = "Not in the reviewed scope"
-        for _, row in found.iterrows():
-            start = pd.to_datetime(row.get("start_time"), errors="coerce")
-            end = pd.to_datetime(row.get("end_time"), errors="coerce")
-            overlap = t0 is not None and pd.notna(start) and pd.notna(end) and start <= t1 and end >= t0
-            if item.get("rule_id") in unit_rules(row) or overlap:
-                status = "Found" if row["display_label"] == "anomaly" else "Sent to review"
-                if status == "Found":
-                    break
-        if status == "Not in the reviewed scope" and t0 is not None:
-            hits = logs[(starts <= t1) & (ends >= t0)]
-            if (hits["display_label"] == "non_anomaly").any():
+        is_log = str(item.get("block", "")).endswith("Log")
+        rule = item.get("rule_id")
+
+        def overlaps(row: pd.Series, t0=t0, t1=t1, is_log=is_log, item=item) -> bool:
+            if not is_log:  # a load-profile anomaly is only seen by a chunk of that profile covering its period
+                if row["unit_type"] == "log" or str(row.get("source")) != str(item.get("block")):
+                    return False
+                clock = pd.to_datetime(_profile_rows(record, row).get("Clock", pd.Series(dtype=str)), errors="coerce")
+                return bool(t0 is not None and clock.notna().any() and clock.min() <= t1 and clock.max() >= t0)
+            span = _valid_span(row) if row["unit_type"] == "log" else None
+            return bool(span and t0 is not None and span[0] <= t1 and span[1] >= t0)
+
+        same = [r for _, r in found.iterrows() if rule in unit_rules(r)]
+        near = [r for _, r in found.iterrows() if overlaps(r)]
+        if any(r["display_label"] == "anomaly" for r in same):
+            status = "Found"
+        elif same:
+            status = "Sent to review"
+        elif near:
+            cited = sorted({x for r in near for x in unit_rules(r)})
+            status = "Overlapping finding" + (f" (cites {', '.join(cited)})" if cited else " (DL only)")
+        else:
+            others = units[units["final_label"].isna() | (units["display_label"] == "non_anomaly")]
+            hits = [r for _, r in others.iterrows() if overlaps(r)]
+            if any(r["display_label"] == "non_anomaly" for r in hits):
                 status = "Missed (reviewed as normal)"
-            elif (hits["display_label"] == "dl_flagged").any():
+            elif any(r["display_label"] == "dl_flagged" for r in hits):
                 status = "Flagged by DL, not reviewed"
-        rows.append({"Injected anomaly": item.get("description", ""), "Requirement": item.get("rule_id", ""),
+            else:
+                status = "Not in the reviewed scope"
+        rows.append({"Injected anomaly": item.get("description", ""), "Requirement": rule or "",
                      "Block": item.get("block", ""), "Window": f'{item.get("start", "")} → {item.get("end", "")}',
                      "Outcome": status})
     return pd.DataFrame(rows)
@@ -529,7 +550,7 @@ def render_report() -> None:
             st.caption("Synthetic example meter: these anomalies were injected on purpose, so we can tell what the "
                        "analysis found and what it left out.")
             if truth:
-                st.dataframe(_truth_check(truth, found, units), hide_index=True, width="stretch",
+                st.dataframe(_truth_check(truth, found, units, record), hide_index=True, width="stretch",
                              column_config={"Injected anomaly": st.column_config.TextColumn(width="medium"),
                                             "Outcome": st.column_config.TextColumn(width="medium")})
             else:
