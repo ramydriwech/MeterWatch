@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="MeterWatch AI logo">
+  <title>MeterWatch AI</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3675E6"/>
+      <stop offset="0.55" stop-color="#409FE1"/>
+      <stop offset="1" stop-color="#45CBC6"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="36" fill="#101927"/>
+  <circle cx="80" cy="80" r="48" fill="none" stroke="url(#ring)" stroke-width="13"/>
+  <path d="M49 84h14l7.2-18 11.7 30.4 8-20 4.5 7.6h13.6" fill="none" stroke="#DCEBFA" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
