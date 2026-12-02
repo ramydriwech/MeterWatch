@@ -103,7 +103,7 @@ def render() -> None:
         "one verdict with its evidence.</div>"
         '<div class="mw-kpis">'
         + kpi("Pipeline tools", "18", "orchestrated, contract-validated")
-        + kpi("Automated tests", "441", "unit + integration, no network")
+        + kpi("Automated tests", "442", "unit + integration, no network")
         + kpi("DL ranking ROC-AUC", f"{auc:.2f}" if auc else "—", "synthetic demo meters")
         + kpi("DL precision / recall", f'{calib.get("precision", 0):.2f} / {calib.get("recall", 0):.2f}' if calib else "—",
               "at the calibrated threshold")

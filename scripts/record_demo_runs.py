@@ -3,6 +3,9 @@
     python scripts/record_demo_runs.py --llm-backend ollama --model qwen3:4b-instruct
     GROQ_API_KEY=... python scripts/record_demo_runs.py --llm-backend groq
 
+Any OpenAI-compatible server works with ``--llm-backend groq`` and ``MW_OPENAI_BASE_URL``
+(see notebooks/kaggle_record_demo_runs.ipynb: gpt-oss-20b served by Ollama on a Kaggle GPU).
+
 Each run is converted to the app's view model (app/results.py) - no absolute
 path, no raw artefact - and written to demo_runs/<meter_id>/report.json.
 """
@@ -44,6 +47,8 @@ def main() -> int:
     parser.add_argument("--max-non-log-units", type=int, default=2)
     parser.add_argument("--meter", action="append", help="Only these meter ids (repeatable)")
     parser.add_argument("--output-root", default="runs/demo")
+    parser.add_argument("--label", default=None,
+                        help='LLM label shown in the app, e.g. "Ollama on Kaggle GPU · gpt-oss-20b"')
     parser.add_argument("--allow-failures", action="store_true",
                         help="Record the run even if some tools failed (default: skip it)")
     args = parser.parse_args()
@@ -79,7 +84,7 @@ def main() -> int:
             print(f"  NOT recorded: {len(failures)} failed tool run(s): {failures[:3]}", flush=True)
             continue
         model = args.model or (groq_model() if args.llm_backend == "groq" else DEFAULT_OLLAMA_MODEL)
-        label = f"{'Groq' if args.llm_backend == 'groq' else 'Ollama (local)'} · {model}"
+        label = args.label or f"{'Groq' if args.llm_backend == 'groq' else 'Ollama (local)'} · {model}"
         view = build_view_model(run_dir, llm_label=label)
         view["analysis_id"] = analysis_id
         out = ROOT / "demo_runs" / row["meter_id"] / "report.json"

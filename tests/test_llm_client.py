@@ -42,6 +42,18 @@ class GroqClientTests(unittest.TestCase):
         body = client.post.call_args.kwargs["json"]
         self.assertEqual(body["response_format"], {"type": "json_object"})
 
+    @patch.dict(os.environ, {"GROQ_API_KEY": "test-key", "MW_GROQ_MODEL": "gpt-oss:20b",
+                             "MW_OPENAI_BASE_URL": "http://localhost:11434/v1"})
+    @patch("meterwatch.llm.httpx.Client")
+    def test_gpt_oss_served_by_ollama_gets_short_reasoning(self, client_type):
+        client = client_type.return_value.__enter__.return_value
+        client.post.return_value = _response(payload={"choices": [{"message": {"content": "{}"}}]})
+        llm.chat(backend="groq", model="gpt-oss:20b", system_prompt="s", user_prompt="u", max_tokens=400)
+        self.assertEqual(client.post.call_args.args[0], "http://localhost:11434/v1/chat/completions")
+        body = client.post.call_args.kwargs["json"]
+        self.assertEqual((body["model"], body["reasoning_effort"]), ("gpt-oss:20b", "low"))
+        self.assertEqual(body["max_tokens"], 400 + llm.REASONING_HEADROOM)
+
     @patch.dict(os.environ, {"GROQ_API_KEY": ""}, clear=False)
     def test_missing_key_is_a_clear_error(self):
         with patch("meterwatch.llm._setting", return_value=None):

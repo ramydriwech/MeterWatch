@@ -170,7 +170,7 @@ def _openai_chat(
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
-    if model.startswith("openai/gpt-oss"):
+    if "gpt-oss" in model:  # Groq "openai/gpt-oss-20b", Ollama "gpt-oss:20b" (OpenAI-compatible /v1)
         # Reasoning tokens count against max_tokens: keep them short and give
         # them their own headroom so the JSON answer is not truncated.
         body["reasoning_effort"] = "low"

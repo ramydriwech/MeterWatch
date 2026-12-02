@@ -64,7 +64,7 @@ result without an LLM, together with the anomalies that were injected on purpose
 | **Bounded self-correction** | The fusion agent can request up to three guided re-analyses (knowledge, detector or DL) before deciding — every LLM call has a deterministic fallback. |
 | **Cost-aware triage** | `--log-unit-selection dl_top`: the cheap DL model scores *all* sequences, only the most anomalous reach the LLM agents. |
 | **Provider-agnostic** | Same pipeline on a local model (Ollama) or Groq's OpenAI-compatible API; embeddings via Ollama or in-process sentence-transformers. |
-| **Tested** | 441 automated tests (fake runtimes, injected LLM clients, no network) + GitHub Actions CI. |
+| **Tested** | 442 automated tests (fake runtimes, injected LLM clients, no network) + GitHub Actions CI. |
 
 **Demo model quality** — on the synthetic sample meters, the DL reconstruction error ranks
 anomalous sequences with **ROC-AUC 0.95** (average precision 0.94). The decision threshold is
@@ -159,6 +159,10 @@ python scripts/evaluate_demo_model.py    # ROC-AUC on labelled sequences
 python scripts/record_demo_runs.py --llm-backend groq   # recorded runs shown in the app
 ```
 
+The recorded runs need many LLM calls. [`notebooks/kaggle_record_demo_runs.ipynb`](notebooks/kaggle_record_demo_runs.ipynb)
+records all four on a free Kaggle GPU with gpt-oss-20b served by Ollama, through the same
+OpenAI-compatible client as Groq (`MW_OPENAI_BASE_URL`), without any daily token quota.
+
 ## Project structure
 
 ```
@@ -177,6 +181,7 @@ app/                  Streamlit front-end
 sample_data/          synthetic meters, knowledge base, Jira history, ground truth
 models/demo/          demo DL artefacts trained on synthetic data
 demo_runs/            recorded analyses replayed by the app
+notebooks/            Kaggle notebook that records the example analyses on a GPU
 scripts/  tests/  docs/
 ```
 
