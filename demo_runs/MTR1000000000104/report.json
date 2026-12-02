@@ -14,7 +14,7 @@
  },
  "llm": "Ollama on Kaggle GPU · gpt-oss-20b",
  "dl_threshold": 4.743223233222958,
- "duration_s": 537.921268,
+ "duration_s": 539.897643,
  "summary": {
   "total_units": 133,
   "total_logs": 17,
@@ -57,6 +57,7 @@
    "dl_score": 0.38983848690986633,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-05T02:01:55",
@@ -181,6 +182,7 @@
    "dl_score": 0.399238646030426,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-06T02:49:34",
@@ -305,6 +307,7 @@
    "dl_score": 0.44724369049072266,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-08T02:12:39",
@@ -429,6 +432,7 @@
    "dl_score": 0.48739925026893616,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-09T20:34:15",
@@ -553,6 +557,7 @@
    "dl_score": 0.40992966294288635,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-10T02:02:06",
@@ -677,6 +682,7 @@
    "dl_score": 0.5126583576202393,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-11T02:19:21",
@@ -801,6 +807,7 @@
    "dl_score": 0.5852026343345642,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-12T02:10:06",
@@ -925,6 +932,7 @@
    "dl_score": 0.5421404242515564,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-13T10:11:55",
@@ -1049,6 +1057,7 @@
    "dl_score": 0.4324469566345215,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-14T02:02:11",
@@ -1164,7 +1173,7 @@
    "final_label": "needs_review",
    "processing_status": "completed",
    "confidence": 0.0,
-   "reason": "DL confidence below the required threshold and RAG confidence is zero; no reliable branch remains to support a definitive anomaly or non‑anomaly verdict.",
+   "reason": "Both DL and RAG confidence are below the minimum threshold and no anomaly candidates were detected; insufficient evidence to determine anomaly status.",
    "candidates": [],
    "candidate_details": [],
    "evidence": "dl_detection_results.jsonl",
@@ -1175,6 +1184,7 @@
    "dl_score": 2.304880142211914,
    "dl_is_anomaly": false,
    "iterations": 4,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-14T20:05:03",
@@ -1290,7 +1300,7 @@
    "final_label": "needs_review",
    "processing_status": "completed",
    "confidence": 0.0,
-   "reason": "Both DL and RAG confidence are below the minimum threshold; no reliable anomaly evidence is available.",
+   "reason": "Both DL and RAG confidence below minimum; no reliable branch remains.",
    "candidates": [],
    "candidate_details": [],
    "evidence": "dl_detection_results.jsonl",
@@ -1301,6 +1311,7 @@
    "dl_score": 3.035837173461914,
    "dl_is_anomaly": false,
    "iterations": 4,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-15T02:04:32",
@@ -1416,7 +1427,7 @@
    "final_label": "needs_review",
    "processing_status": "completed",
    "confidence": 0.0,
-   "reason": "Both DL and RAG verdicts are non-anomaly but neither branch meets the minimum confidence threshold; no reliable evidence is available to support a definitive conclusion.",
+   "reason": "Both DL and RAG confidence are below the minimum threshold; no reliable branch remains.",
    "candidates": [],
    "candidate_details": [],
    "evidence": "dl_detection_results.jsonl",
@@ -1427,6 +1438,7 @@
    "dl_score": 3.2919766902923584,
    "dl_is_anomaly": false,
    "iterations": 4,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-17T02:44:01",
@@ -1542,7 +1554,7 @@
    "final_label": "needs_review",
    "processing_status": "completed",
    "confidence": 0.0,
-   "reason": "Both branches agree on non-anomaly but confidence is below the required threshold; insufficient evidence to decide.",
+   "reason": "Both DL and RAG confidence below the minimum threshold; no reliable evidence to determine anomaly status.",
    "candidates": [],
    "candidate_details": [],
    "evidence": "dl_detection_results.jsonl",
@@ -1553,6 +1565,7 @@
    "dl_score": 2.651276111602783,
    "dl_is_anomaly": false,
    "iterations": 4,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-18T02:44:35",
@@ -1677,6 +1690,7 @@
    "dl_score": 1.3268611431121826,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-18T09:33:32",
@@ -1801,6 +1815,7 @@
    "dl_score": 0.48942357301712036,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-19T13:37:05",
@@ -1925,6 +1940,7 @@
    "dl_score": 0.4364190697669983,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-20T02:06:38",
@@ -2049,6 +2065,7 @@
    "dl_score": 0.5658007264137268,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-22T02:34:11",
@@ -2172,7 +2189,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_897cdca3892d_0000",
@@ -2192,7 +2210,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5462e16cd9d3_0000",
@@ -2212,7 +2231,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_25f2f178cf22_0001",
@@ -2232,7 +2252,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a8e4a092dc59_0001",
@@ -2252,7 +2273,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1d5556816e26_0001",
@@ -2272,7 +2294,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b89acaa44059_0002",
@@ -2292,7 +2315,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8fb6d05e7476_0002",
@@ -2312,7 +2336,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2493d316d8ca_0003",
@@ -2332,7 +2357,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4aea82240c3f_0003",
@@ -2352,7 +2378,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_18ad874359a0_0004",
@@ -2372,7 +2399,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_fe2bc80a0648_0004",
@@ -2392,7 +2420,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_84efeb7c1e6b_0005",
@@ -2412,7 +2441,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_fd53280e4036_0005",
@@ -2432,7 +2462,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3514ab237bdf_0006",
@@ -2452,7 +2483,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_bb5eea5b746d_0006",
@@ -2472,7 +2504,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_22154830273c_0007",
@@ -2492,7 +2525,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_72fa05910e76_0007",
@@ -2512,7 +2546,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_899b9508aa35_0008",
@@ -2532,7 +2567,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4b100fb3a85a_0008",
@@ -2552,7 +2588,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3a50ad2b75a4_0009",
@@ -2572,7 +2609,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3da5ef899741_0009",
@@ -2592,7 +2630,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3f086b4921c0_0010",
@@ -2612,7 +2651,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_17f6c348b582_0010",
@@ -2632,7 +2672,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_f4c39f1e10b1_0011",
@@ -2652,7 +2693,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4e977216cf0f_0011",
@@ -2672,7 +2714,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d162ea81bf8c_0012",
@@ -2692,7 +2735,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2c7e7a1e947d_0012",
@@ -2712,7 +2756,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_21e749d8ed36_0013",
@@ -2732,7 +2777,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_f9bfa6e90418_0014",
@@ -2752,7 +2798,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ddff50bc30f8_0015",
@@ -2772,7 +2819,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5a620f77a411_0016",
@@ -2792,7 +2840,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_13e534ba7d27_0017",
@@ -2812,7 +2861,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8862aaed4d6d_0018",
@@ -2832,7 +2882,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_12a1e4f44b7b_0019",
@@ -2852,7 +2903,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8c7714c2d890_0020",
@@ -2872,7 +2924,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e49bd95fd965_0021",
@@ -2892,7 +2945,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_76159e03ffb9_0022",
@@ -2912,7 +2966,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_697b3fad615c_0023",
@@ -2932,7 +2987,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_61a5e132651f_0024",
@@ -2952,7 +3008,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ae950b2289cf_0025",
@@ -2972,7 +3029,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3310b0531136_0026",
@@ -2992,7 +3050,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5fd27cc6b9b2_0027",
@@ -3012,7 +3071,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_57eacdfbf9fb_0028",
@@ -3032,7 +3092,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e59203eb1173_0029",
@@ -3052,7 +3113,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a623797ff762_0030",
@@ -3072,7 +3134,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_28d03275b5fc_0031",
@@ -3092,7 +3155,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_554bfdfa022c_0032",
@@ -3112,7 +3176,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5492d81aed58_0033",
@@ -3132,7 +3197,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_379837fa57c2_0034",
@@ -3152,7 +3218,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c1ccd7f2ea67_0035",
@@ -3172,7 +3239,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ab14078c37a2_0036",
@@ -3192,7 +3260,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5df74a3fc955_0037",
@@ -3212,7 +3281,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c2587f8a1af5_0038",
@@ -3232,7 +3302,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_dd47e509d69b_0039",
@@ -3252,7 +3323,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c8d4c868d86b_0040",
@@ -3272,7 +3344,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ba967b7c8fa0_0041",
@@ -3292,7 +3365,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1144789f95b0_0042",
@@ -3312,7 +3386,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3409c8f6c31c_0043",
@@ -3332,7 +3407,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e0421071d8ad_0044",
@@ -3352,7 +3428,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_95482d922645_0045",
@@ -3372,7 +3449,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_51588e1801a2_0046",
@@ -3392,7 +3470,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a0776ba73b30_0047",
@@ -3412,7 +3491,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1a46b06470cd_0048",
@@ -3432,7 +3512,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2fb5808b914a_0049",
@@ -3452,7 +3533,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ee2fe04bc0f4_0050",
@@ -3472,7 +3554,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4fc44550e31c_0051",
@@ -3492,7 +3575,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9b69832a9e93_0052",
@@ -3512,7 +3596,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_bad6d2dc9b28_0053",
@@ -3532,7 +3617,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ea84c97de1ea_0054",
@@ -3552,7 +3638,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d74d81149d1e_0055",
@@ -3572,7 +3659,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_40715aa8f8b8_0056",
@@ -3592,7 +3680,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d4af46ece1d5_0057",
@@ -3612,7 +3701,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ee0e12984873_0058",
@@ -3632,7 +3722,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1793d8efa2ca_0059",
@@ -3652,7 +3743,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_dab3f4f31cc5_0060",
@@ -3672,7 +3764,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6530c33b16ec_0061",
@@ -3692,7 +3785,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_753ee496dc8b_0062",
@@ -3712,7 +3806,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9db2ebfd6c0f_0063",
@@ -3732,7 +3827,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_67eebfbe8522_0064",
@@ -3752,7 +3848,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0ac6baaa4a31_0065",
@@ -3772,7 +3869,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_f87477ab341d_0066",
@@ -3792,7 +3890,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8bde3165e580_0067",
@@ -3812,7 +3911,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_43bf142648e6_0068",
@@ -3832,7 +3932,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_03b6ae38ec85_0069",
@@ -3852,7 +3953,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c1f32a668a9e_0070",
@@ -3872,7 +3974,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d34de9534165_0071",
@@ -3892,7 +3995,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_323baf5e337a_0072",
@@ -3912,7 +4016,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_33d8c190c9e2_0073",
@@ -3932,7 +4037,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b64178ca0579_0074",
@@ -3952,7 +4058,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_cf01dba160a8_0075",
@@ -3972,7 +4079,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7478f97e7648_0076",
@@ -3992,7 +4100,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b1df3f20bc1a_0077",
@@ -4012,7 +4121,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_84e0af342cd1_0078",
@@ -4032,7 +4142,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_38f054fb2426_0079",
@@ -4052,7 +4163,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7c2d95199d11_0080",
@@ -4072,7 +4184,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2b08156df355_0081",
@@ -4092,7 +4205,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9ffeb6af1998_0082",
@@ -4112,7 +4226,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d15cb7b3e56f_0083",
@@ -4132,7 +4247,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_69a89f9d1b96_0084",
@@ -4152,7 +4268,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_509055d9f01c_0085",
@@ -4172,7 +4289,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0ef3951ac99b_0086",
@@ -4192,7 +4310,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_f40c76a368dc_0087",
@@ -4212,7 +4331,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9552043bd621_0088",
@@ -4232,7 +4352,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7a0658b55afa_0089",
@@ -4252,7 +4373,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e9e73d88d50b_0090",
@@ -4272,7 +4394,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_91cd959679e1_0091",
@@ -4292,7 +4415,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3947a3507ac1_0092",
@@ -4312,7 +4436,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d04fa66bbadb_0093",
@@ -4332,7 +4457,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3a311181af5f_0094",
@@ -4352,7 +4478,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1b29877909db_0095",
@@ -4372,7 +4499,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7dea5aaaf225_0096",
@@ -4392,7 +4520,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b20b0b0b2e19_0097",
@@ -4412,7 +4541,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6c3443a4e8a2_0098",
@@ -4432,7 +4562,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d4b672a6f54d_0099",
@@ -4452,7 +4583,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_70efb64e9d45_0100",
@@ -4472,7 +4604,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   }
  ]
 }

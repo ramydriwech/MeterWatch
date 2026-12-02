@@ -46,7 +46,7 @@ engineer.
 | 1 | **Import** | Upload the JSON export of one meter. The app checks its content (event logs, load profiles, period, unreadable or invalid timestamps) before anything runs. |
 | 2 | **Scan** | An LSTM-Transformer autoencoder scores every 20-event sequence in seconds, with no API key, against a threshold calibrated on healthy meters. |
 | 3 | **Review with AI** | LLM agents take the most unusual sequences, and the load-profile periods the engineer picks: they retrieve the relevant requirements and past incidents, list the rule violations they can prove, have each one audited by a judge, and reconcile the result with the DL score. |
-| 4 | **Decide** | Each finding shows the observed events, the violated requirement, possible causes and required actions, and similar past incidents with their resolution. The engineer confirms, dismisses or escalates it and exports a decision report. |
+| 4 | **Decide** | Each finding shows the observed events, the violated requirement, possible causes and required actions, similar past incidents with their resolution, and the LLM judge's verdict with the evidence it quoted. The engineer confirms, dismisses or escalates it and exports a decision report. |
 
 The knowledge base (15 requirements, 35 catalogued events, 60 past incidents grouped into 13
 recurring issues) can also be browsed and queried on its own, with answers that cite their sources.
@@ -68,7 +68,7 @@ analysis found, sent to review, or missed. Nothing is hidden:
 |---|---|---|
 | 101 | Unstable supply | Power flapping (VOLTA-REQ-PWR-02) found |
 | 102 | Firmware and clock faults | Clock rollback (VOLTA-REQ-CLK-01) found |
-| 103 | Tampering and intrusion | Brute-force authentication (VOLTA-REQ-SEC-01) found; two other findings match no injected anomaly |
+| 103 | Tampering and intrusion | Brute-force authentication (VOLTA-REQ-SEC-01) found; 1 sequence sent to human review |
 | 104 | Healthy reference | No anomaly reported; 4 sequences sent to human review |
 
 DL figures: [`models/demo/dl_detection/evaluation.json`](models/demo/dl_detection/evaluation.json).

@@ -14,7 +14,7 @@
  },
  "llm": "Ollama on Kaggle GPU · gpt-oss-20b",
  "dl_threshold": 4.743223233222958,
- "duration_s": 435.884374,
+ "duration_s": 446.531144,
  "summary": {
   "total_units": 132,
   "total_logs": 17,
@@ -57,6 +57,7 @@
    "dl_score": 298177.53125,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-05T02:09:43",
@@ -181,6 +182,7 @@
    "dl_score": 5817.94921875,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-06T02:13:38",
@@ -305,6 +307,7 @@
    "dl_score": 176.4580841064453,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-06T12:04:52",
@@ -429,6 +432,7 @@
    "dl_score": 488.50433349609375,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-07T07:44:11",
@@ -553,6 +557,7 @@
    "dl_score": 58520674304.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-08T02:14:47",
@@ -686,7 +691,23 @@
    "time": "",
    "dl_score": 88978784256.0,
    "dl_is_anomaly": true,
-   "iterations": 1,
+   "iterations": 2,
+   "judged": [
+    {
+     "title": "Clock rollback without adjustment pair",
+     "explanation": "Events 32–38 contain timestamps from the year 2000, which are earlier than the surrounding 2026 events. According to VOLTA‑REQ‑CLK‑01, a clock rollback is only allowed when a Clock adjusted (4) / Clock adjusted (5) pair is logged. No such pair surrounds these 2000‑year events, violating the specification and representing an unknown anomaly.",
+     "issue_type": "spec_violation",
+     "severity": "high",
+     "rule": "VOLTA-REQ-CLK-01",
+     "evidence": [
+      "The meter clock shall never move backwards except through a Clock adjusted (4) / Clock adjusted (5) pair.",
+      "event_index=32 timestamp=2000-01-01T00:07:13 | event_id=225 | event_name=Successful authentication"
+     ],
+     "verdict": "true_positive",
+     "reason": "The evidence shows timestamps from 2000-01-01T00:07:13 occurring between 2026 events without a surrounding Clock adjusted (4) / Clock adjusted (5) pair, violating VOLTA‑REQ‑CLK‑01.",
+     "judge_confidence": 0.9
+    }
+   ],
    "events": [
     {
      "timestamp": "2026-01-09T08:53:21",
@@ -801,16 +822,16 @@
    "source": "logs",
    "final_label": "anomaly",
    "processing_status": "completed",
-   "confidence": 0.9,
+   "confidence": 0.65,
    "reason": "The supplied DL and RAG results agree with sufficient confidence and knowledge.",
    "candidates": [
-    "Clock rollback without adjustment pair"
+    "Timestamp rollback to year 2000"
    ],
    "candidate_details": [
     {
-     "title": "Clock rollback without adjustment pair",
-     "issue_type": "spec_violation",
-     "rule": "VOLTA-REQ-CLK-01"
+     "title": "Timestamp rollback to year 2000",
+     "issue_type": "temporal_anomaly",
+     "rule": null
     }
    ],
    "evidence": "dl_detection_results.jsonl",
@@ -820,7 +841,22 @@
    "time": "",
    "dl_score": 88978784256.0,
    "dl_is_anomaly": true,
-   "iterations": 2,
+   "iterations": 1,
+   "judged": [
+    {
+     "title": "Timestamp rollback to year 2000",
+     "explanation": "Events 32–34 contain timestamps from 2000‑01‑01, which are earlier than the surrounding 2026 events, indicating a clock rollback or corrupted log entry. This pattern is not described in any retrieved Jira issue and violates the expectation that event timestamps progress forward.",
+     "issue_type": "temporal_anomaly",
+     "severity": "medium",
+     "rule": null,
+     "evidence": [
+      "timestamp=2000-01-01T00:07:13 | log_type=Security Event Log | event_id=225 | event_name=Successful authentication"
+     ],
+     "verdict": "true_positive",
+     "reason": "The detection cites a timestamp of 2000-01-01T00:07:13 for a successful authentication event, which is earlier than the surrounding 2026 events, indicating a clock rollback or corrupted log entry. No surrounding context explains this as expected or benign.",
+     "judge_confidence": 0.65
+    }
+   ],
    "events": [
     {
      "timestamp": "2026-01-10T02:47:38",
@@ -955,6 +991,22 @@
    "dl_score": 88978776064.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [
+    {
+     "title": "Clock rollback without adjustment pair",
+     "explanation": "The meter logs a timestamp of 2000‑01‑01T00:00:10 (event 36) after a 2026‑01‑10T14:30:07 event, indicating a clock rollback. According to VOLTA‑REQ‑CLK‑01 the clock may only move backwards when a Clock adjusted (4) / Clock adjusted (5) pair is logged. Here event 4 (Clock adjusted) occurs at 2000‑01‑01T00:08:10 but the corresponding event 5 (Clock adjusted (new date/time)) is logged at 2026‑01‑10T19:30:07, breaking the required pair sequence. This pattern is not described in any Jira issue and violates a client specification.",
+     "issue_type": "spec_violation",
+     "severity": "high",
+     "rule": "VOLTA-REQ-CLK-01",
+     "evidence": [
+      "The meter clock shall never move backwards except through a Clock adjusted (4) / Clock adjusted (5) pair.",
+      "Event 4 at 2000‑01‑01T00:08:10 followed by Event 5 at 2026‑01‑10T19:30:07 violates the required pair sequence."
+     ],
+     "verdict": "true_positive",
+     "reason": "The evidence shows a clock rollback without the required Clock adjusted pair: \"The meter clock shall never move backwards except through a Clock adjusted (4) / Clock adjusted (5) pair.\" and \"Event 4 at 2000‑01‑01T00:08:10 followed by Event 5 at 2026‑01‑10T19:30:07 violates the required pair sequence.\"",
+     "judge_confidence": 0.9
+    }
+   ],
    "events": [
     {
      "timestamp": "2026-01-10T14:30:07",
@@ -1070,7 +1122,7 @@
    "final_label": "anomaly",
    "processing_status": "completed",
    "confidence": 1.0,
-   "reason": "DL indicates a strong anomaly while RAG is neutral; DL meets the confidence threshold, so its verdict is adopted.",
+   "reason": "The DL branch reported a strong anomaly with high confidence, while the RAG branch was neutral. With the Phase 2 budget exhausted, the reliable DL verdict is adopted.",
    "candidates": [],
    "candidate_details": [],
    "evidence": "dl_detection_results.jsonl",
@@ -1081,6 +1133,7 @@
    "dl_score": 77097738240.0,
    "dl_is_anomaly": true,
    "iterations": 4,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-10T19:11:53",
@@ -1205,6 +1258,7 @@
    "dl_score": 46639624192.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-11T02:40:56",
@@ -1329,6 +1383,7 @@
    "dl_score": 46639624192.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-12T02:20:12",
@@ -1453,6 +1508,7 @@
    "dl_score": 46639624192.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-14T02:15:49",
@@ -1577,6 +1633,7 @@
    "dl_score": 0.3798515796661377,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-14T17:11:04",
@@ -1701,6 +1758,7 @@
    "dl_score": 0.39172542095184326,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-16T02:11:21",
@@ -1825,6 +1883,7 @@
    "dl_score": 0.4920366108417511,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-18T02:28:12",
@@ -1949,6 +2008,7 @@
    "dl_score": 0.45282119512557983,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-18T22:26:08",
@@ -2073,6 +2133,7 @@
    "dl_score": 0.38013434410095215,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-19T02:02:06",
@@ -2196,7 +2257,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0922fe0f9699_0000",
@@ -2216,7 +2278,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e3bc184e6f4e_0000",
@@ -2236,7 +2299,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_87d223ccef5a_0001",
@@ -2256,7 +2320,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_01d9ad58d407_0001",
@@ -2276,7 +2341,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5529d3386e6a_0001",
@@ -2296,7 +2362,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ce14e44733e8_0002",
@@ -2316,7 +2383,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_17947f86fc99_0002",
@@ -2336,7 +2404,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_23e4d52a43cb_0003",
@@ -2356,7 +2425,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5cea71c1fa3e_0003",
@@ -2376,7 +2446,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e1e077436310_0004",
@@ -2396,7 +2467,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_bf8bb8c42ea0_0004",
@@ -2416,7 +2488,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e6a579dcf800_0005",
@@ -2436,7 +2509,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_76be4bfd86d3_0005",
@@ -2456,7 +2530,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_eaf21e339d11_0006",
@@ -2476,7 +2551,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c5686770a7bb_0006",
@@ -2496,7 +2572,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0893f0f287b6_0007",
@@ -2516,7 +2593,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_56a845523e83_0007",
@@ -2536,7 +2614,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5abfdcd5e369_0008",
@@ -2556,7 +2635,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6b4c08ea16ac_0008",
@@ -2576,7 +2656,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_159bdf968183_0009",
@@ -2596,7 +2677,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9f6adb1406f6_0009",
@@ -2616,7 +2698,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b52374e0e6e4_0010",
@@ -2636,7 +2719,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ada6ace2319e_0010",
@@ -2656,7 +2740,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7d3ea2837b91_0011",
@@ -2676,7 +2761,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_257a75a0c21a_0011",
@@ -2696,7 +2782,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_12caa65fc1d1_0012",
@@ -2716,7 +2803,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_04b622e60098_0012",
@@ -2736,7 +2824,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_52cafaf6bc08_0013",
@@ -2756,7 +2845,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3d94cedef51f_0014",
@@ -2776,7 +2866,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_66de64ca6cd7_0015",
@@ -2796,7 +2887,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_07e66f714489_0016",
@@ -2816,7 +2908,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4d1ff28fe352_0017",
@@ -2836,7 +2929,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8a6b5945d213_0018",
@@ -2856,7 +2950,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0e9b2cc0a476_0019",
@@ -2876,7 +2971,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1ba41ced0e49_0020",
@@ -2896,7 +2992,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c8e607997644_0021",
@@ -2916,7 +3013,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_00a30b359fd4_0022",
@@ -2936,7 +3034,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5aa8e98bb66a_0023",
@@ -2956,7 +3055,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2d7c0e7d5005_0024",
@@ -2976,7 +3076,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9b882d51c7ce_0025",
@@ -2996,7 +3097,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_be6b1376aef1_0026",
@@ -3016,7 +3118,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_cd0b489de6eb_0027",
@@ -3036,7 +3139,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6ba3b2eee5e6_0028",
@@ -3056,7 +3160,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4aa6a3636130_0029",
@@ -3076,7 +3181,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7803b993c817_0030",
@@ -3096,7 +3202,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_509aece2d9a6_0031",
@@ -3116,7 +3223,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5667cede4d19_0032",
@@ -3136,7 +3244,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c9e14ff37993_0033",
@@ -3156,7 +3265,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_eeca02dbc308_0034",
@@ -3176,7 +3286,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2cd582dfdda9_0035",
@@ -3196,7 +3307,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e5f53589a8de_0036",
@@ -3216,7 +3328,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_aff09805088f_0037",
@@ -3236,7 +3349,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a2628bb7dc24_0038",
@@ -3256,7 +3370,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_30943443b70f_0039",
@@ -3276,7 +3391,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_12ed7b68163e_0040",
@@ -3296,7 +3412,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6406215f92af_0041",
@@ -3316,7 +3433,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0887dd73caed_0042",
@@ -3336,7 +3454,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ea3f8490a899_0043",
@@ -3356,7 +3475,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_67d5b557930a_0044",
@@ -3376,7 +3496,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c1503d98ab24_0045",
@@ -3396,7 +3517,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_037ca700968a_0046",
@@ -3416,7 +3538,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_71836337b780_0047",
@@ -3436,7 +3559,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2c1ee7c315d4_0048",
@@ -3456,7 +3580,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_73647641784b_0049",
@@ -3476,7 +3601,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_79518950d9f7_0050",
@@ -3496,7 +3622,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_aca6ef4a5102_0051",
@@ -3516,7 +3643,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b337efa615b6_0052",
@@ -3536,7 +3664,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4865ab7c6b4c_0053",
@@ -3556,7 +3685,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b093f00d13a0_0054",
@@ -3576,7 +3706,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_36587622fbe0_0055",
@@ -3596,7 +3727,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e0b404976ad6_0056",
@@ -3616,7 +3748,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_03158bf40c8e_0057",
@@ -3636,7 +3769,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_76e7667a5611_0058",
@@ -3656,7 +3790,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e290aba026b0_0059",
@@ -3676,7 +3811,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_91c5a1ca6113_0060",
@@ -3696,7 +3832,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3207617b9218_0061",
@@ -3716,7 +3853,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9f4b8c140e45_0062",
@@ -3736,7 +3874,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_87c3be52b23d_0063",
@@ -3756,7 +3895,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_db22e082f3f0_0064",
@@ -3776,7 +3916,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3f09a0dc74e8_0065",
@@ -3796,7 +3937,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_42ed86168b42_0066",
@@ -3816,7 +3958,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8677b5a1b77a_0067",
@@ -3836,7 +3979,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1b57898cb0d4_0068",
@@ -3856,7 +4000,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_979a961f9a6e_0069",
@@ -3876,7 +4021,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_07b072f32031_0070",
@@ -3896,7 +4042,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d8bb9f89323f_0071",
@@ -3916,7 +4063,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_bfe41fd0d6f3_0072",
@@ -3936,7 +4084,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_838995efd13e_0073",
@@ -3956,7 +4105,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b82fab9f3760_0074",
@@ -3976,7 +4126,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_dcac22d337f0_0075",
@@ -3996,7 +4147,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_79e325d9dc64_0076",
@@ -4016,7 +4168,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_911cd3b13a92_0077",
@@ -4036,7 +4189,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_79c9a920203e_0078",
@@ -4056,7 +4210,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2fc95c0c8e7b_0079",
@@ -4076,7 +4231,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_242426814ab2_0080",
@@ -4096,7 +4252,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b8ef2b2a5f1b_0081",
@@ -4116,7 +4273,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6c951dae6543_0082",
@@ -4136,7 +4294,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_00139b81a717_0083",
@@ -4156,7 +4315,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0addb87737d9_0084",
@@ -4176,7 +4336,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5ce07d7175c0_0085",
@@ -4196,7 +4357,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_cbcb2e64674b_0086",
@@ -4216,7 +4378,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_534d73a1459f_0087",
@@ -4236,7 +4399,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ccde0fe3ba3e_0088",
@@ -4256,7 +4420,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1dd26a38af1a_0089",
@@ -4276,7 +4441,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7fa405d09e2e_0090",
@@ -4296,7 +4462,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_be22d4fa6632_0091",
@@ -4316,7 +4483,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_26fce17d31c4_0092",
@@ -4336,7 +4504,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_82cb59d4e61b_0093",
@@ -4356,7 +4525,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_74121c3085ca_0094",
@@ -4376,7 +4546,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0dc358e12e69_0095",
@@ -4396,7 +4567,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b461bcbb5758_0096",
@@ -4416,7 +4588,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_43c6f17baeef_0097",
@@ -4436,7 +4609,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4d9763289acf_0098",
@@ -4456,7 +4630,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3021f0697c74_0099",
@@ -4476,7 +4651,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   }
  ]
 }

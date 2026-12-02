@@ -14,7 +14,7 @@
  },
  "llm": "Ollama on Kaggle GPU · gpt-oss-20b",
  "dl_threshold": 4.743223233222958,
- "duration_s": 615.299621,
+ "duration_s": 558.589203,
  "summary": {
   "total_units": 137,
   "total_logs": 21,
@@ -23,17 +23,18 @@
   "pending": 0,
   "processing": 131,
   "failed": 0,
-  "anomalies": 4,
-  "anomaly_candidates": 4,
+  "anomalies": 3,
+  "anomaly_candidates": 2,
   "non_anomalies": 2,
-  "needs_review": 0,
+  "needs_review": 1,
   "without_final_result": 131,
   "status_counts": {
    "completed": 6,
    "phase1_running": 131
   },
   "label_counts": {
-   "anomaly": 4,
+   "anomaly": 3,
+   "needs_review": 1,
    "non_anomaly": 2
   }
  },
@@ -57,6 +58,7 @@
    "dl_score": 25708441600.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-05T02:45:29",
@@ -181,6 +183,7 @@
    "dl_score": 86819979264.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-06T02:08:32",
@@ -305,6 +308,7 @@
    "dl_score": 86819987456.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-07T08:08:14",
@@ -429,6 +433,7 @@
    "dl_score": 86819987456.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-07T12:06:20",
@@ -553,6 +558,7 @@
    "dl_score": 61111549952.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-07T14:07:37",
@@ -677,6 +683,7 @@
    "dl_score": 0.3635847866535187,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-08T19:55:46",
@@ -801,6 +808,7 @@
    "dl_score": 0.21424144506454468,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-09T02:50:42",
@@ -925,6 +933,7 @@
    "dl_score": 0.2688351571559906,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-10T02:14:32",
@@ -1049,6 +1058,7 @@
    "dl_score": 0.38345977663993835,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-12T02:29:35",
@@ -1173,6 +1183,7 @@
    "dl_score": 0.5011196732521057,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-14T02:22:06",
@@ -1297,6 +1308,7 @@
    "dl_score": 0.5662407875061035,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-15T02:33:13",
@@ -1421,6 +1433,7 @@
    "dl_score": 0.6702150106430054,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-16T21:38:39",
@@ -1545,6 +1558,7 @@
    "dl_score": 0.578048050403595,
    "dl_is_anomaly": false,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-17T02:16:49",
@@ -1669,6 +1683,7 @@
    "dl_score": 54280699904.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-17T21:00:47",
@@ -1793,6 +1808,7 @@
    "dl_score": 119436632064.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-18T13:14:59",
@@ -1907,16 +1923,16 @@
    "source": "logs",
    "final_label": "anomaly",
    "processing_status": "completed",
-   "confidence": 0.9,
-   "reason": "DL and RAG agree on anomaly with sufficient confidence and knowledge.",
+   "confidence": 0.65,
+   "reason": "DL and RAG agree on an anomaly with sufficient confidence and knowledge.",
    "candidates": [
-    "Excessive authentication failures within one hour"
+    "Multiple consecutive authentication failures"
    ],
    "candidate_details": [
     {
-     "title": "Excessive authentication failures within one hour",
-     "issue_type": "spec_violation",
-     "rule": "VOLTA-REQ-SEC-01"
+     "title": "Multiple consecutive authentication failures",
+     "issue_type": "repeated_authentication_failures",
+     "rule": null
     }
    ],
    "evidence": "dl_detection_results.jsonl",
@@ -1926,7 +1942,22 @@
    "time": "",
    "dl_score": 189982457856.0,
    "dl_is_anomaly": true,
-   "iterations": 4,
+   "iterations": 2,
+   "judged": [
+    {
+     "title": "Multiple consecutive authentication failures",
+     "explanation": "The meter logs 14 consecutive Authentication failure (event 226) and Association authentication failure (event 46) events within a 5‑minute window, a pattern not described in the retrieved specifications or Jira issues. This repetition is atypical for normal operation and may indicate a security or configuration problem.",
+     "issue_type": "repeated_authentication_failures",
+     "severity": "medium",
+     "rule": null,
+     "evidence": [
+      "[event_index=81] timestamp=2026-01-20T14:09:08 | log_type=Fraud Event Log | event_id=46 | event_name=Association authentication failure\n[event_index=82] timestamp=2026-01-20T14:09:09 | log_type=Security Event Log | event_id=226 | event_name=Authentication failure\n... (repeated 14 times)"
+     ],
+     "verdict": "true_positive",
+     "reason": "The detection records 14 consecutive Authentication failure (event 226) and Association authentication failure (event 46) events within a 5‑minute window, which is not described in the retrieved specifications or Jira issues and is atypical for normal operation.",
+     "judge_confidence": 0.65
+    }
+   ],
    "events": [
     {
      "timestamp": "2026-01-19T02:42:24",
@@ -2044,11 +2075,11 @@
    "confidence": 0.9,
    "reason": "The supplied DL and RAG results agree with sufficient confidence and knowledge.",
    "candidates": [
-    "Excessive authentication failures within one hour"
+    "Excessive authentication failures in short interval"
    ],
    "candidate_details": [
     {
-     "title": "Excessive authentication failures within one hour",
+     "title": "Excessive authentication failures in short interval",
      "issue_type": "spec_violation",
      "rule": "VOLTA-REQ-SEC-01"
     }
@@ -2060,7 +2091,23 @@
    "time": "",
    "dl_score": 244263157760.0,
    "dl_is_anomaly": true,
-   "iterations": 3,
+   "iterations": 1,
+   "judged": [
+    {
+     "title": "Excessive authentication failures in short interval",
+     "explanation": "The meter logged 18 consecutive Association authentication failure (event 46) events within a 17‑minute window, exceeding the spec requirement of more than 3 failures in one hour that should trigger a brute‑force lock. This pattern is not described by any Jira issue in the retrieved evidence, making it an unknown spec violation.",
+     "issue_type": "spec_violation",
+     "severity": "high",
+     "rule": "VOLTA-REQ-SEC-01",
+     "evidence": [
+      "More than 3 Association authentication failure (46) events within one hour indicate a brute‑force attempt; the association shall be locked.",
+      "Event 46 repeated every second from 14:09:08 to 14:14:46."
+     ],
+     "verdict": "true_positive",
+     "reason": "The detection cites \"18 consecutive Association authentication failure (event 46) events within a 17‑minute window\" and \"Event 46 repeated every second from 14:09:08 to 14:14:46\", which directly violates the spec requirement of more than 3 failures in one hour. No surrounding context explains these failures as expected or benign.",
+     "judge_confidence": 0.9
+    }
+   ],
    "events": [
     {
      "timestamp": "2026-01-20T02:45:25",
@@ -2175,18 +2222,10 @@
    "source": "logs",
    "final_label": "anomaly",
    "processing_status": "completed",
-   "confidence": 0.9,
-   "reason": "DL and RAG agree on anomaly with sufficient confidence and knowledge.",
-   "candidates": [
-    "Unclosed remote communication session"
-   ],
-   "candidate_details": [
-    {
-     "title": "Unclosed remote communication session",
-     "issue_type": "spec_violation",
-     "rule": "VOLTA-REQ-COM-01"
-    }
-   ],
+   "confidence": 1.0,
+   "reason": "DL indicates a strong anomaly while RAG remains neutral; DL confidence exceeds the minimum threshold, so the DL verdict is adopted.",
+   "candidates": [],
+   "candidate_details": [],
    "evidence": "dl_detection_results.jsonl",
    "evidence_refs": [
     "dl_detection_results.jsonl"
@@ -2194,7 +2233,8 @@
    "time": "",
    "dl_score": 202949722112.0,
    "dl_is_anomaly": true,
-   "iterations": 2,
+   "iterations": 4,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-20T14:10:31",
@@ -2307,20 +2347,12 @@
    "start": 90,
    "end": 109,
    "source": "logs",
-   "final_label": "anomaly",
+   "final_label": "needs_review",
    "processing_status": "completed",
-   "confidence": 0.9,
-   "reason": "DL and RAG agree on anomaly with sufficient confidence and knowledge.",
-   "candidates": [
-    "Concurrent Power Down and Grid Failure Events"
-   ],
-   "candidate_details": [
-    {
-     "title": "Concurrent Power Down and Grid Failure Events",
-     "issue_type": "event_sequence",
-     "rule": "VOLTA-REQ-PWR-01"
-    }
-   ],
+   "confidence": 0.0,
+   "reason": "Both DL and RAG indicate anomaly but knowledge is insufficient to confirm the spec violation, and Phase 2 budget is exhausted.",
+   "candidates": [],
+   "candidate_details": [],
    "evidence": "dl_detection_results.jsonl",
    "evidence_refs": [
     "dl_detection_results.jsonl"
@@ -2328,7 +2360,23 @@
    "time": "",
    "dl_score": 137793814528.0,
    "dl_is_anomaly": true,
-   "iterations": 2,
+   "iterations": 4,
+   "judged": [
+    {
+     "title": "Missing Power Up after Power Down",
+     "explanation": "The meter logged a Power Down (event_id 1) at 2026‑01‑22T21:22:08 but did not record a subsequent Power Up (event_id 2) before the log ends. VOLTA‑REQ‑PWR‑01 requires every Power Down to be followed by a Power Up once supply is restored, so this sequence violates the specification and is not covered by any known Jira issue.",
+     "issue_type": "spec_violation",
+     "severity": "high",
+     "rule": "VOLTA-REQ-PWR-01",
+     "evidence": [
+      "Every Power Down (1) shall be followed by a Power Up (2) in the Standard Event Log once the supply is restored.",
+      "event_id 1 at 2026‑01‑22T21:22:08 with no subsequent event_id 2."
+     ],
+     "verdict": "true_positive",
+     "reason": "The detection states that a Power Down event (event_id 1) occurred at 2026‑01‑22T21:22:08 with no subsequent Power Up (event_id 2) before the log ends, violating VOLTA‑REQ‑PWR‑01. The evidence quotes confirm the rule requirement and the missing event: \"Every Power Down (1) shall be followed by a Power Up (2) in the Standard Event Log once the supply is restored.\" and \"event_id 1 at 2026‑01‑22T21:22:08 with no subsequent event_id 2.\" No surrounding context indicates an expected or benign scenario. Therefore the anomaly is a true positive.",
+     "judge_confidence": 0.9
+    }
+   ],
    "events": [
     {
      "timestamp": "2026-01-20T14:12:16",
@@ -2453,6 +2501,7 @@
    "dl_score": 67247976448.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-20T14:14:14",
@@ -2577,6 +2626,7 @@
    "dl_score": 26365825024.0,
    "dl_is_anomaly": true,
    "iterations": 1,
+   "judged": [],
    "events": [
     {
      "timestamp": "2026-01-21T02:06:31",
@@ -2700,7 +2750,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_9fbda50bd9f7_0000",
@@ -2720,7 +2771,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_30973bc6bd72_0000",
@@ -2740,7 +2792,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c415c8c55999_0001",
@@ -2760,7 +2813,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_03d4fdf643a2_0001",
@@ -2780,7 +2834,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1b274a8d6d0f_0001",
@@ -2800,7 +2855,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_234a7124b22a_0002",
@@ -2820,7 +2876,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2803f7750ffb_0002",
@@ -2840,7 +2897,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a8b915f67d9e_0003",
@@ -2860,7 +2918,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e0e605c8f985_0003",
@@ -2880,7 +2939,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5c0467f62525_0004",
@@ -2900,7 +2960,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_de3b1560966a_0004",
@@ -2920,7 +2981,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_451acddfe073_0005",
@@ -2940,7 +3002,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_adf2a666798a_0005",
@@ -2960,7 +3023,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_dc8bb5295290_0006",
@@ -2980,7 +3044,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_88b755ec7b16_0006",
@@ -3000,7 +3065,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_89848185f33f_0007",
@@ -3020,7 +3086,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_f1d7178ffc83_0007",
@@ -3040,7 +3107,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c60de06080b2_0008",
@@ -3060,7 +3128,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c8dcc6ec595d_0008",
@@ -3080,7 +3149,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_f8a6a11dee0d_0009",
@@ -3100,7 +3170,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8d580dafc15f_0009",
@@ -3120,7 +3191,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4ddf13e6b76c_0010",
@@ -3140,7 +3212,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_70c9940436a7_0010",
@@ -3160,7 +3233,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e3af2ac8fa67_0011",
@@ -3180,7 +3254,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_cd5303117aef_0011",
@@ -3200,7 +3275,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_83992b537e19_0012",
@@ -3220,7 +3296,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a5d98a3f924b_0012",
@@ -3240,7 +3317,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a39aa89e7a43_0013",
@@ -3260,7 +3338,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_207955684b3f_0014",
@@ -3280,7 +3359,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4442b94a86ac_0015",
@@ -3300,7 +3380,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5a953190e680_0016",
@@ -3320,7 +3401,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_51b4906c4d96_0017",
@@ -3340,7 +3422,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ec65e036533c_0018",
@@ -3360,7 +3443,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_65ea499b7325_0019",
@@ -3380,7 +3464,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b32b72bdcce3_0020",
@@ -3400,7 +3485,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1a09e8bdc21b_0021",
@@ -3420,7 +3506,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c26d8c05ae89_0022",
@@ -3440,7 +3527,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_115f5f9c5840_0023",
@@ -3460,7 +3548,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5cc8b9426b7a_0024",
@@ -3480,7 +3569,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5fe0a11dea68_0025",
@@ -3500,7 +3590,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_319a3326c5a6_0026",
@@ -3520,7 +3611,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_91965e6e8245_0027",
@@ -3540,7 +3632,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a4d84510e6cc_0028",
@@ -3560,7 +3653,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_35c6a140dadb_0029",
@@ -3580,7 +3674,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_abb163a9a5d0_0030",
@@ -3600,7 +3695,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2440d24255a5_0031",
@@ -3620,7 +3716,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_20a844f1e9fc_0032",
@@ -3640,7 +3737,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0d9d4eb63346_0033",
@@ -3660,7 +3758,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_72aa442dbafb_0034",
@@ -3680,7 +3779,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_f9a31b52e567_0035",
@@ -3700,7 +3800,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b40054a1c4bb_0036",
@@ -3720,7 +3821,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_00f94eb7110e_0037",
@@ -3740,7 +3842,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_68a246230a46_0038",
@@ -3760,7 +3863,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_31b01118ca20_0039",
@@ -3780,7 +3884,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e33be2f3bd4f_0040",
@@ -3800,7 +3905,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a03d8178e34b_0041",
@@ -3820,7 +3926,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_7ed5e12c4865_0042",
@@ -3840,7 +3947,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ac9a0778116c_0043",
@@ -3860,7 +3968,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_22fecfc1ff84_0044",
@@ -3880,7 +3989,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_59c039838ff1_0045",
@@ -3900,7 +4010,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d5544c2e486a_0046",
@@ -3920,7 +4031,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8341afa7fdc6_0047",
@@ -3940,7 +4052,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4bb4255e8d96_0048",
@@ -3960,7 +4073,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_bfd769f2d6a3_0049",
@@ -3980,7 +4094,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e317151787ce_0050",
@@ -4000,7 +4115,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3c7fe0166ca7_0051",
@@ -4020,7 +4136,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b004cf2f9d37_0052",
@@ -4040,7 +4157,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4a981da15b1d_0053",
@@ -4060,7 +4178,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_749703a3430c_0054",
@@ -4080,7 +4199,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_5d9582069f83_0055",
@@ -4100,7 +4220,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_8a4e7e172c92_0056",
@@ -4120,7 +4241,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_da392f1195de_0057",
@@ -4140,7 +4262,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_4bd5f45c9c6e_0058",
@@ -4160,7 +4283,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_e50e64ddecea_0059",
@@ -4180,7 +4304,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_afd08683adc7_0060",
@@ -4200,7 +4325,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_cf018af27d1b_0061",
@@ -4220,7 +4346,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a6e0b58d7a4d_0062",
@@ -4240,7 +4367,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_27564a3935b2_0063",
@@ -4260,7 +4388,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_58796cf42e0e_0064",
@@ -4280,7 +4409,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_584ce4726df6_0065",
@@ -4300,7 +4430,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ac31c13ccb72_0066",
@@ -4320,7 +4451,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3ac8bb8fd2d2_0067",
@@ -4340,7 +4472,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_eef7b18a27ae_0068",
@@ -4360,7 +4493,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_18dac440d547_0069",
@@ -4380,7 +4514,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_dbd4add4f719_0070",
@@ -4400,7 +4535,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6a3f092a212d_0071",
@@ -4420,7 +4556,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_a63b4498dd37_0072",
@@ -4440,7 +4577,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_654f4def87e1_0073",
@@ -4460,7 +4598,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_594f8c1605a8_0074",
@@ -4480,7 +4619,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c571cafad095_0075",
@@ -4500,7 +4640,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_fd484860f933_0076",
@@ -4520,7 +4661,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_24964196d284_0077",
@@ -4540,7 +4682,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b2de63ce7155_0078",
@@ -4560,7 +4703,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ff51118ae564_0079",
@@ -4580,7 +4724,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_1fe1db3777d3_0080",
@@ -4600,7 +4745,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_397c24678831_0081",
@@ -4620,7 +4766,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_27fd0c6f3938_0082",
@@ -4640,7 +4787,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c5ae764180d5_0083",
@@ -4660,7 +4808,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_b069fd8eb1e0_0084",
@@ -4680,7 +4829,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_563cfca18969_0085",
@@ -4700,7 +4850,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_bea1e0fa5830_0086",
@@ -4720,7 +4871,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_00b07f0b04b2_0087",
@@ -4740,7 +4892,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2030762af77d_0088",
@@ -4760,7 +4913,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_20b713a2dcb8_0089",
@@ -4780,7 +4934,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c9f5e4e27a65_0090",
@@ -4800,7 +4955,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_ac415afa4c39_0091",
@@ -4820,7 +4976,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_2d5b0b3e12ff_0092",
@@ -4840,7 +4997,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_3273324a32c6_0093",
@@ -4860,7 +5018,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_595f4a622e07_0094",
@@ -4880,7 +5039,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_bec338fd56a9_0095",
@@ -4900,7 +5060,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_d02fc4f2053b_0096",
@@ -4920,7 +5081,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_c5a5d63f84d0_0097",
@@ -4940,7 +5102,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_0768e7c10f6a_0098",
@@ -4960,7 +5123,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_45afc517d6f3_0099",
@@ -4980,7 +5144,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   },
   {
    "unit_id": "aux_6d6d3bc5b635_0100",
@@ -5000,7 +5165,8 @@
    "time": "",
    "dl_score": null,
    "dl_is_anomaly": null,
-   "iterations": 1
+   "iterations": 1,
+   "judged": []
   }
  ]
 }
